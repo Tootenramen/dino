@@ -1,0 +1,87 @@
+// DINO service worker: offline-first, cache-first, subpath-safe.
+// Bump VERSION whenever any file in PRECACHE changes.
+const VERSION = 'dino-cache-v1';
+const PRECACHE = [
+  './',
+  './index.html',
+  './styles.css',
+  './manifest.json',
+  './assets/icons/icon.svg',
+  './assets/icons/icon-192.png',
+  './assets/icons/icon-512.png',
+  './data/activities.json',
+  './data/curriculum.json',
+  './data/lines.json',
+  './data/readiness.json',
+  './data/rewards.json',
+  './data/stories.json',
+  './js/accessibility.js',
+  './js/adaptive.js',
+  './js/app.js',
+  './js/art.js',
+  './js/audio.js',
+  './js/backup.js',
+  './js/characters.js',
+  './js/curriculum.js',
+  './js/onboarding.js',
+  './js/parent.js',
+  './js/rewards.js',
+  './js/runner.js',
+  './js/speech.js',
+  './js/state.js',
+  './js/storage.js',
+  './js/utils.js',
+  './js/activities/choice-tap.js',
+  './js/activities/count-touch.js',
+  './js/activities/guided-action.js',
+  './js/activities/name-builder.js',
+  './js/activities/sequence-sort.js',
+  './js/activities/stamp-pad.js',
+  './js/activities/trace-path.js',
+];
+
+// Every path is resolved against the registration scope, never the domain root,
+// so the app works from a GitHub Pages project subpath (user.github.io/repo-name/).
+const scope = self.registration.scope;
+const abs = (path) => new URL(path, scope).toString();
+
+self.addEventListener('install', (event) => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(VERSION);
+    // 'reload' skips the HTTP cache so a new version is never built from stale files.
+    await cache.addAll(PRECACHE.map((p) => new Request(abs(p), { cache: 'reload' })));
+    // No skipWaiting(): a new version must never swap files in the middle of an activity.
+    // It waits until every DINO tab is closed and takes over on the next launch.
+  })());
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter((k) => k.startsWith('dino-cache-') && k !== VERSION).map((k) => caches.delete(k)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  // Only our own files. External requests are never handled or cached.
+  if (url.origin !== self.location.origin || !url.href.startsWith(scope)) return;
+  event.respondWith((async () => {
+    try {
+      const cache = await caches.open(VERSION);
+      const hit = await cache.match(req, { ignoreSearch: true });
+      if (hit) return hit;
+      return await fetch(req);
+    } catch (err) {
+      // Offline fallback: the app shell for page loads, a clear error otherwise.
+      if (req.mode === 'navigate') {
+        const shell = await caches.match(abs('./index.html'));
+        if (shell) return shell;
+      }
+      return new Response('Offline and not cached.', { status: 504, headers: { 'Content-Type': 'text/plain' } });
+    }
+  })());
+});

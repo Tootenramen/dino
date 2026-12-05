@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="DINO">
+  <rect width="512" height="512" rx="112" fill="#8fd3f4"/>
+  <circle cx="420" cy="92" r="46" fill="#f7d154"/>
+  <path d="M0 400 q130 -80 256 -30 q130 -60 256 20 v122 h-512 z" fill="#7ccf78"/>
+  <path d="M214 120 l22 -44 l22 38 l22 -44 l22 50 z" fill="#4aa64c"/>
+  <ellipse cx="256" cy="262" rx="160" ry="142" fill="#6cc56b"/>
+  <circle cx="160" cy="300" r="20" fill="#ff9a9a" opacity=".5"/><circle cx="352" cy="300" r="20" fill="#ff9a9a" opacity=".5"/>
+  <circle cx="200" cy="246" r="36" fill="#fff"/><circle cx="312" cy="246" r="36" fill="#fff"/>
+  <circle cx="204" cy="250" r="19" fill="#3b2f2f"/><circle cx="316" cy="250" r="19" fill="#3b2f2f"/>
+  <circle cx="211" cy="241" r="7" fill="#fff"/><circle cx="323" cy="241" r="7" fill="#fff"/>
+  <path d="M222 312 q34 34 68 0" fill="none" stroke="#3b2f2f" stroke-width="11" stroke-linecap="round"/>
+  <path d="M130 372 q126 62 252 0 l8 38 q-134 66 -268 0 z" fill="#ff7a59"/>
+</svg>

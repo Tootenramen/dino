@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "stories": [
+    { "id": "lost-egg", "title": "The Lost Egg",
+      "pages": [
+        { "say": "A little egg rolled out of its nest.", "art": "duo:egg:nest" },
+        { "say": "It rolled down the hill to the pond.", "art": "duo:egg:pond" },
+        { "say": "A kind duck pushed it back home.", "art": "duo:duck:egg" },
+        { "say": "Crack! A baby bird said hello.", "art": "duo:bird:nest" }
+      ],
+      "order": ["duo:egg:nest", "duo:duck:egg", "duo:bird:nest"],
+      "orderLabels": { "duo:egg:nest": "the egg rolled away", "duo:duck:egg": "the duck helped", "duo:bird:nest": "the baby bird hatched" },
+      "questions": [
+        { "kind": "predict", "lv": [3], "say": "This story has an egg in a nest. What might hatch from it?", "a": "bird", "d": ["car", "spoon"], "clue": "Birds lay eggs in nests." },
+        { "kind": "who", "lv": [1, 2, 3], "say": "Who helped the egg?", "a": "duck", "d": ["fox", "cat"], "clue": "A kind duck pushed it home." },
+        { "kind": "where", "lv": [1, 2, 3], "say": "Where did the egg roll to?", "a": "pond", "d": ["house", "cave"], "clue": "It rolled down to the pond." },
+        { "kind": "what", "lv": [2, 3], "say": "What rolled out of the nest?", "a": "egg", "d": ["car", "shoe"], "clue": "A little egg rolled out." },
+        { "kind": "what", "lv": [1, 2, 3], "say": "What came out of the egg?", "a": "bird", "d": ["frog", "fish"], "clue": "A baby bird said hello." }
+      ] },
+    { "id": "red-hat", "title": "Bear's Red Hat",
+      "pages": [
+        { "say": "Bear had a new red hat.", "art": "duo:bear:hat" },
+        { "say": "The wind blew it up into a tree.", "art": "duo:hat:tree" },
+        { "say": "A little bird dropped it back down.", "art": "duo:bird:hat" },
+        { "say": "Bear said thank you and shared his berries.", "art": "duo:bear:berry" }
+      ],
+      "order": ["duo:bear:hat", "duo:hat:tree", "duo:bear:berry"],
+      "orderLabels": { "duo:bear:hat": "Bear had a new hat", "duo:hat:tree": "the hat blew into a tree", "duo:bear:berry": "Bear shared his berries" },
+      "questions": [
+        { "kind": "predict", "lv": [3], "say": "Bear has a new hat. It is a windy day. What might happen?", "a": "duo:hat:tree", "d": ["cake"], "labels": { "duo:hat:tree": "the wind blows the hat away", "cake": "the hat turns into cake" }, "clue": "Wind can blow a hat away." },
+        { "kind": "who", "lv": [1, 2, 3], "say": "Who had a new hat?", "a": "bear", "d": ["frog", "pig"], "clue": "Bear had a new red hat." },
+        { "kind": "where", "lv": [1, 2, 3], "say": "Where did the hat land?", "a": "tree", "d": ["pond", "bed"], "clue": "The wind blew it into a tree." },
+        { "kind": "what", "lv": [2, 3], "say": "Who helped Bear?", "a": "bird", "d": ["fish", "dog"], "clue": "A little bird dropped the hat down." },
+        { "kind": "what", "lv": [1, 2, 3], "say": "What did Bear share?", "a": "berry", "d": ["cake", "pizza"], "clue": "Bear shared his berries." }
+      ] },
+    { "id": "frog-jump", "title": "Frog Wants to Jump",
+      "pages": [
+        { "say": "Little Frog wanted to jump over the log.", "art": "duo:frog:log" },
+        { "say": "He tried, and fell in a puddle. Splash!", "art": "duo:frog:puddle" },
+        { "say": "He tried again and again.", "art": "frog" },
+        { "say": "At last he sailed right over the log!", "art": "duo:frog:star" }
+      ],
+      "order": ["duo:frog:log", "duo:frog:puddle", "duo:frog:star"],
+      "orderLabels": { "duo:frog:log": "Frog wanted to jump the log", "duo:frog:puddle": "Frog fell in a puddle", "duo:frog:star": "Frog made it over" },
+      "questions": [
+        { "kind": "predict", "lv": [3], "say": "Frog wants to jump a big log. He keeps practicing. What might happen?", "a": "duo:frog:star", "d": ["moon"], "labels": { "duo:frog:star": "he jumps over the log", "moon": "he flies to the moon" }, "clue": "Practice helps us do hard things." },
+        { "kind": "who", "lv": [1, 2, 3], "say": "Who wanted to jump?", "a": "frog", "d": ["duck", "mouse"], "clue": "Little Frog wanted to jump." },
+        { "kind": "where", "lv": [1, 2, 3], "say": "What did Frog want to jump over?", "a": "log", "d": ["house", "boat"], "clue": "He wanted to jump over the log." },
+        { "kind": "what", "lv": [1, 2, 3], "say": "Where did Frog fall?", "a": "puddle", "d": ["bed", "nest"], "clue": "Splash! He fell in a puddle." },
+        { "kind": "what", "lv": [2, 3], "say": "What did Frog do after he fell?", "a": "duo:frog:log", "d": ["bed"], "labels": { "duo:frog:log": "he tried again", "bed": "he went to bed" }, "clue": "He tried again and again." }
+      ] },
+    { "id": "sleepy-moon", "title": "Good Night, Moon Friend",
+      "pages": [
+        { "say": "The sun went down behind the hill.", "art": "evening" },
+        { "say": "The moon came up, round and bright.", "art": "night" },
+        { "say": "Little Mouse yawned and climbed into bed.", "art": "duo:mouse:bed" },
+        { "say": "Good night, Moon, said Mouse.", "art": "duo:moon:mouse" }
+      ],
+      "order": ["evening", "night", "duo:mouse:bed"],
+      "orderLabels": { "evening": "the sun went down", "night": "the moon came up", "duo:mouse:bed": "Mouse went to bed" },
+      "questions": [
+        { "kind": "predict", "lv": [3], "say": "It is dark. Mouse is yawning. What might Mouse do?", "a": "bed", "d": ["boat"], "labels": { "bed": "go to bed", "boat": "sail a boat" }, "clue": "Yawning means sleepy." },
+        { "kind": "who", "lv": [1, 2, 3], "say": "Who went to bed?", "a": "mouse", "d": ["bear", "fox"], "clue": "Little Mouse climbed into bed." },
+        { "kind": "where", "lv": [1, 2, 3], "say": "Where did Mouse go to sleep?", "a": "bed", "d": ["boat", "tree"], "clue": "Mouse climbed into bed." },
+        { "kind": "what", "lv": [1, 2, 3], "say": "What came up in the sky?", "a": "moon", "d": ["fish", "car"], "clue": "The moon came up, round and bright." },
+        { "kind": "what", "lv": [2, 3], "say": "What did Mouse say?", "a": "moon", "d": ["sun"], "labels": { "moon": "good night, Moon", "sun": "good morning, Sun" }, "clue": "Mouse said, good night, Moon." }
+      ] }
+  ]
+}

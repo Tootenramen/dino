@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "en": {
+    "sounds": {
+      "a": "aah", "b": "buh", "c": "kuh", "d": "duh", "e": "eh", "f": "fff", "g": "guh", "h": "hhh", "i": "ih", "j": "juh",
+      "k": "kuh", "l": "lll", "m": "mmm", "n": "nnn", "o": "aw", "p": "puh", "r": "rrr", "s": "sss", "t": "tuh", "u": "uh",
+      "v": "vvv", "w": "wuh", "y": "yuh", "z": "zzz"
+    },
+    "letters": {
+      "A": "ay", "B": "bee", "C": "see", "D": "dee", "E": "ee", "F": "eff", "G": "jee", "H": "aitch", "I": "eye", "J": "jay",
+      "K": "kay", "L": "ell", "M": "em", "N": "en", "O": "oh", "P": "pee", "Q": "cue", "R": "ar", "S": "ess", "T": "tee",
+      "U": "you", "V": "vee", "W": "double you", "X": "ex", "Y": "why", "Z": "zee"
+    },
+    "say": { "DINO": "Dye no", "Rexi": "Rex ee", "Ptera": "Tair uh", "Stego": "Steg oh", "Bronto": "Bron toe", "Tri": "Try" },
+    "wake": ["Tap DINO to wake him up!"],
+    "greetings": [
+      "Hi, {name}! I am so glad you are here.", "Hello, {name}! Ready to explore?", "Good to see you, friend!",
+      "Hooray, you came to play!", "Hi there! Let's find out something new.", "Welcome back to Dino Valley!",
+      "Hello, hello! My tail is wagging.", "Hi, {name}! I saved you a spot."
+    ],
+    "encouragement": [
+      "You can do it. Take your time.", "Let's figure it out together.", "Keep going. You are thinking hard.",
+      "Trying is how we learn.", "Hmm, let's find out!", "I like how you keep trying.", "No rush. I will wait.",
+      "Let's try one more way."
+    ],
+    "celebrations": [
+      "You did it!", "Wow, you kept trying!", "You worked so hard!", "That was great thinking!", "Hooray for you!",
+      "You figured it out!", "My tail is wagging!", "High five, {name}!"
+    ],
+    "redirects": [
+      "Hmm, let's look again.", "Not that one. Here is a clue.", "Let's listen one more time.", "Oops! Try another one.",
+      "Good try. Look closely.", "Almost. Here is a hint.", "Let's think again together.", "That was a good guess. Try again."
+    ],
+    "together": [
+      "Let's tap it together!", "Here it is. Tap it with me.", "I will show you. Tap the glowing one.",
+      "We can do this one together.", "Look, it is glowing. Tap it!", "Let's do it as a team.", "Follow the glow with me.",
+      "This one is tricky. Let's tap it together."
+    ],
+    "help": [
+      "Tap a picture to hear it. Tap it again to pick it.", "Listen to me, then tap your answer.",
+      "The big speaker button says it again.", "Take your time. Look at each one.", "Can you help me find it?",
+      "Tap the one you think is right.", "If you are stuck, tap the speaker.", "You can ask a grown-up to play too."
+    ],
+    "idle": [
+      "I am right here. Tap when you are ready.", "Your turn, friend.", "Take your time.", "Want to hear it again? Tap the speaker.",
+      "I am waiting with you.", "Tap one when you are ready.", "No hurry at all.", "Still thinking? That is okay."
+    ],
+    "breaks": [
+      "Want a break? Tap the little house.", "We can stop any time.", "Time for a wiggle break soon!", "You can rest whenever you like.",
+      "Let's stretch after this one.", "Need a drink of water? Go ahead.", "Breaks are good for brains.", "We can play again later."
+    ],
+    "goodbyes": [
+      "Bye for now, {name}!", "See you next time, friend!", "I had fun with you today.", "Sleep tight, Dino Valley!",
+      "Come back soon. I will be here.", "Thanks for playing with me!", "What a good day. Bye bye!", "Wave goodbye with me!"
+    ],
+    "pebble": ["You earned a story pebble!", "A new pebble for the nest!", "Plop! One more pebble.", "Here is your pebble!"],
+    "switch": ["Let's try a different game.", "That one was tricky. Let's switch.", "Good trying! Time for something new."],
+    "tripped": ["Oops, DINO tripped over a pebble! Let's try another game!"],
+    "locked": ["That land is still sleeping.", "Shh. That land wakes up soon."],
+    "napping": ["DINO is napping now. See you tomorrow!", "Shh. DINO is resting. You can visit the babies."],
+    "dayDone": ["You finished your Dino Day!", "What a great Dino Day!"],
+    "hatch": ["Look! An egg is hatching!", "Crack, crack! A new baby dino!"],
+    "newLand": ["A new land woke up!", "Look! A new place to explore!"],
+    "yawn": ["I am getting sleepy. Good night, friend!", "Big yawn. Time for my nap. Bye bye!"],
+    "silly": ["Ah, ah, achoo! Excuse me!", "Roar! Oops, that was a squeak.", "My tail has the wiggles!", "Did you hear my tummy rumble?"],
+    "letsGo": ["Tap the big green button to play!", "Ready? Tap Let's Go!"],
+    "hatchery": ["These are your baby dinos. Tap one!", "Pick a berry or a leaf. Then tap a baby."],
+    "pick": ["Tap it one more time to pick it."],
+    "watch": ["Watch me first.", "I will show you how.", "My turn first. Then yours."],
+    "yourTurn": ["Now you try!", "Your turn!", "Now it is your turn."],
+    "oops": ["Oops, silly me! Not that one.", "Whoops! I made a mistake. Let me fix it."],
+    "howMany": ["How many?"],
+    "ididit": ["Tap the thumb when you did it!"],
+    "onboard": {
+      "hello": ["Hi! I am DINO.", "I am a little dinosaur. I love to learn."],
+      "tap": ["Can you tap the berry?", "Tap it with one finger."],
+      "tapAgain": ["Yum! Tap the next berry.", "One more berry. Tap it!"],
+      "replay": ["See the big speaker? It says my words again.", "Tap the speaker now."],
+      "replayDone": ["You found it! Tap it any time."],
+      "choose": ["Tap a picture to hear its name.", "Then tap it again to pick it. Pick the apple!"],
+      "home": ["The little house takes you home for a break.", "You can stop any time."],
+      "done": ["You are ready, {name}! Here is your first pebble.", "Let's go to Dino Valley!"]
+    }
+  }
+}

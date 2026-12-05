@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "babies": [
+    { "name": "Pip", "hue": 120, "kind": 0 }, { "name": "Nib", "hue": 28, "kind": 1 }, { "name": "Zuzu", "hue": 205, "kind": 2 },
+    { "name": "Momo", "hue": 275, "kind": 3 }, { "name": "Tiko", "hue": 48, "kind": 4 }, { "name": "Bibi", "hue": 170, "kind": 0 },
+    { "name": "Lulu", "hue": 330, "kind": 2 }, { "name": "Koko", "hue": 15, "kind": 3 }, { "name": "Rumi", "hue": 235, "kind": 1 },
+    { "name": "Dottie", "hue": 90, "kind": 4 }, { "name": "Fizz", "hue": 190, "kind": 3 }, { "name": "Nono", "hue": 300, "kind": 0 },
+    { "name": "Pogo", "hue": 60, "kind": 1 }, { "name": "Tumble", "hue": 145, "kind": 2 }, { "name": "Sprout", "hue": 105, "kind": 3 },
+    { "name": "Wink", "hue": 255, "kind": 4 }, { "name": "Bongo", "hue": 0, "kind": 0 }, { "name": "Mimi", "hue": 315, "kind": 1 },
+    { "name": "Zip", "hue": 180, "kind": 2 }, { "name": "Clover", "hue": 130, "kind": 4 }
+  ],
+  "nameParts": { "first": ["Pa", "Lo", "Mi", "Zu", "Ta", "Be", "Ki", "Ro", "Nu", "Fi"], "last": ["bo", "la", "zi", "mo", "pi", "ru", "ko", "na", "to", "li"] },
+  "treats": ["berry", "leaf"]
+}

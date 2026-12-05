@@ -1,0 +1,590 @@
+{
+  "version": 1,
+  "tables": {
+    "labels": {
+      "dino": "dinosaur", "drop": "water", "sprout": "little plant", "picpage": "picture", "page": "words",
+      "bookback": "back of the book", "book": "book", "ice": "ice", "mail": "mail", "firetruck": "fire truck",
+      "paw": "animals", "stop": "stop", "alarm": "smoke alarm", "medicine": "medicine",
+      "morning": "morning", "afternoon": "afternoon", "evening": "evening", "night": "night",
+      "person:teacher": "teacher", "person:doctor": "doctor", "person:firefighter": "firefighter", "person:mail": "mail carrier",
+      "person:helper": "a worker with a name tag", "person:parentkids": "a parent with kids", "person:grownup": "my grown-up", "person:kid": "just me",
+      "act:words": "use my words", "act:sorry": "say sorry", "act:yell": "yell", "act:grab": "grab it", "act:share": "share",
+      "act:wait": "wait for my turn", "act:help": "ask for help", "act:breath": "take belly breaths", "act:turn": "take turns",
+      "act:join": "ask to play", "act:hello": "say hello", "act:holdhand": "hold my grown-up's hand", "act:runoff": "run ahead",
+      "act:checkfirst": "check first with my grown-up", "act:tell": "tell a grown-up", "act:low": "get low and go",
+      "act:outside": "go outside", "act:hide": "hide", "act:no": "say no", "act:takeit": "take it", "act:stretch": "stretch",
+      "act:throw": "throw things", "act:push": "push", "act:hug": "ask for a hug", "act:stomp": "stomp", "act:flap": "flap", "act:clap": "clap",
+      "water:float:duck": "floats", "water:sink:rock": "sinks",
+      "season:spring": "spring", "season:summer": "summer", "season:fall": "fall", "season:winter": "winter",
+      "big:box": "big", "small:box": "small"
+    },
+    "plural": { "fish": "fish", "berry": "berries", "leaf": "leaves" },
+    "rhymes": {
+      "at": ["cat", "hat", "bat"], "og": ["dog", "log", "frog"], "ee": ["bee", "tree", "key"], "ar": ["star", "car", "jar"],
+      "ish": ["fish", "dish"], "ug": ["bug", "rug", "mug"], "oon": ["moon", "spoon"], "ake": ["cake", "snake"],
+      "ock": ["sock", "rock", "clock"], "ox": ["fox", "box"], "oat": ["boat", "goat", "coat"], "ouse": ["house", "mouse"],
+      "air": ["bear", "pear", "chair"]
+    },
+    "rhymeExtras": ["sun", "apple", "egg", "leaf", "duck", "pig"],
+    "onsets": {
+      "s": ["sun", "sock", "soap", "seed"], "m": ["moon", "mouse", "mug", "mail"],
+      "b": ["ball", "bee", "bug", "box", "boat", "bear", "bat", "bed", "bird", "book", "banana", "berry"],
+      "k": ["cat", "car", "cake", "key", "cup", "coat", "candy", "cave"], "d": ["dog", "dish", "duck", "door"],
+      "f": ["fish", "fox", "foot", "feather"], "h": ["hat", "house", "hand", "heart"],
+      "p": ["pig", "pear", "pizza", "pond", "puddle"], "r": ["rock", "rug", "rain", "rainbow"], "l": ["log", "leaf"],
+      "n": ["nest", "nose", "night"], "t": ["turtle", "table", "towel", "toothbrush"], "g": ["goat"], "j": ["jar"],
+      "a": ["apple", "ant"], "e": ["egg"], "u": ["umbrella"]
+    },
+    "onsetLetter": { "s": "S", "m": "M", "b": "B", "k": "C", "d": "D", "f": "F", "h": "H", "p": "P", "r": "R", "l": "L", "n": "N", "t": "T", "g": "G", "j": "J", "a": "A", "e": "E", "u": "U" },
+    "onsetByLevel": { "1": ["s", "m", "b", "t"], "2": ["s", "m", "b", "t", "k", "d", "f", "h", "p"], "3": ["s", "m", "b", "t", "k", "d", "f", "h", "p", "r", "l", "n", "a"] },
+    "syllables": {
+      "1": ["cat", "dog", "sun", "fish", "star", "moon", "tree", "frog", "bear"],
+      "2": ["apple", "turtle", "flower", "pizza", "feather", "window", "table", "rainbow", "candy"],
+      "3": ["banana", "umbrella", "butterfly", "dino"]
+    },
+    "categories": {
+      "animals": ["cat", "dog", "frog", "bear", "pig", "bird", "turtle", "fox", "goat", "mouse"],
+      "food": ["apple", "pear", "banana", "cake", "pizza", "berry"],
+      "clothes": ["hat", "sock", "shoe", "coat", "shirt"],
+      "sky": ["sun", "moon", "star", "cloud"]
+    },
+    "categoryWord": { "animals": "animals", "food": "things to eat", "clothes": "things to wear", "sky": "things in the sky" },
+    "confusable": {
+      "faces": [["mad", "frustrated"], ["scared", "worried", "surprised"], ["happy", "excited", "calm"], ["sad", "worried"], ["tired", "calm"], ["sad", "tired"]],
+      "upper": [["O", "Q"], ["M", "W"], ["E", "F"], ["P", "R"], ["I", "L"], ["U", "V"], ["C", "G"], ["C", "K"], ["C", "S"]],
+      "lower": [["b", "d"], ["p", "q"], ["n", "u"], ["m", "w"], ["i", "l"], ["n", "h"], ["c", "k"], ["c", "s"]],
+      "numerals": [["6", "9"]]
+    },
+    "names": ["DINO", "Rexi", "Tri", "Stego", "Ptera", "Bronto"],
+    "countPics": ["egg", "berry", "star", "apple", "leaf", "ball", "flower", "rock"],
+    "shapesByLevel": { "1": ["circle", "square", "triangle"], "2": ["circle", "square", "triangle", "rectangle", "oval", "star", "heart"], "3": ["circle", "square", "triangle", "rectangle", "oval", "star", "heart"] },
+    "colorsByLevel": { "1": ["red", "blue", "yellow", "green"], "2": ["red", "blue", "yellow", "green", "orange", "purple", "pink"], "3": ["red", "blue", "yellow", "green", "orange", "purple", "pink", "brown", "black", "white"] },
+    "facesByLevel": { "1": ["happy", "sad", "mad", "scared", "tired"], "2": ["happy", "sad", "mad", "scared", "tired", "surprised", "excited", "calm", "worried", "frustrated"], "3": ["happy", "sad", "mad", "scared", "tired", "surprised", "excited", "calm", "worried", "frustrated"] },
+    "patternUnits": {
+      "two": [["cs:red:circle", "cs:blue:circle"], ["star", "moon"], ["apple", "banana"], ["cs:green:square", "cs:yellow:triangle"], ["leaf", "rock"]],
+      "three": [["cs:red:circle", "cs:blue:square", "cs:yellow:triangle"], ["sun", "moon", "star"], ["apple", "pear", "banana"]]
+    },
+    "puzzlePics": ["house", "boat", "fish", "tree", "car", "butterfly", "cake", "turtle"],
+    "glyphs": {
+      "A": [[[20, 90], [50, 10], [80, 90]], [[32, 60], [68, 60]]],
+      "B": [[[25, 10], [25, 90]], [[25, 10], [60, 12], [70, 28], [60, 46], [25, 50]], [[25, 50], [65, 54], [75, 70], [65, 88], [25, 90]]],
+      "C": [[[78, 26], [62, 12], [40, 12], [24, 30], [22, 52], [28, 74], [44, 88], [64, 86], [78, 72]]],
+      "D": [[[25, 10], [25, 90]], [[25, 10], [55, 14], [74, 34], [76, 54], [70, 74], [52, 88], [25, 90]]],
+      "E": [[[72, 10], [25, 10], [25, 90], [72, 90]], [[25, 50], [62, 50]]],
+      "F": [[[72, 10], [25, 10], [25, 90]], [[25, 50], [62, 50]]],
+      "G": [[[78, 26], [62, 12], [40, 12], [24, 30], [22, 52], [28, 74], [44, 88], [64, 86], [78, 72], [78, 54], [54, 54]]],
+      "H": [[[22, 10], [22, 90]], [[78, 10], [78, 90]], [[22, 50], [78, 50]]],
+      "I": [[[50, 10], [50, 90]], [[30, 10], [70, 10]], [[30, 90], [70, 90]]],
+      "J": [[[66, 10], [66, 68], [58, 84], [44, 90], [30, 82], [26, 68]]],
+      "K": [[[25, 10], [25, 90]], [[74, 10], [25, 54]], [[40, 42], [76, 90]]],
+      "L": [[[26, 10], [26, 90], [74, 90]]],
+      "M": [[[16, 90], [16, 10], [50, 62], [84, 10], [84, 90]]],
+      "N": [[[22, 90], [22, 10], [78, 90], [78, 10]]],
+      "O": [[[50, 10], [30, 18], [20, 38], [20, 62], [30, 82], [50, 90], [70, 82], [80, 62], [80, 38], [70, 18], [50, 10]]],
+      "P": [[[25, 90], [25, 10]], [[25, 10], [60, 12], [74, 28], [62, 48], [25, 52]]],
+      "Q": [[[50, 10], [30, 18], [20, 38], [20, 62], [30, 82], [50, 90], [70, 82], [80, 62], [80, 38], [70, 18], [50, 10]], [[58, 68], [82, 92]]],
+      "R": [[[25, 90], [25, 10]], [[25, 10], [60, 12], [74, 28], [62, 48], [25, 52]], [[46, 52], [76, 90]]],
+      "S": [[[74, 24], [60, 12], [40, 12], [26, 24], [28, 40], [50, 50], [72, 60], [74, 76], [60, 88], [40, 88], [24, 76]]],
+      "T": [[[14, 10], [86, 10]], [[50, 10], [50, 90]]],
+      "U": [[[22, 10], [22, 62], [30, 82], [50, 90], [70, 82], [78, 62], [78, 10]]],
+      "V": [[[18, 10], [50, 90], [82, 10]]],
+      "W": [[[10, 10], [30, 90], [50, 30], [70, 90], [90, 10]]],
+      "X": [[[20, 10], [80, 90]], [[80, 10], [20, 90]]],
+      "Y": [[[18, 10], [50, 50], [82, 10]], [[50, 50], [50, 90]]],
+      "Z": [[[18, 10], [82, 10], [18, 90], [82, 90]]]
+    },
+    "paths": {
+      "1": [
+        { "id": "across", "say": "Slide across, left to right.", "strokes": [[[12, 50], [88, 50]]] },
+        { "id": "down", "say": "Slide down from the top.", "strokes": [[[50, 12], [50, 88]]] },
+        { "id": "slant", "say": "Climb up the slide.", "strokes": [[[14, 84], [86, 16]]] },
+        { "id": "hill", "say": "Go over the hill.", "strokes": [[[12, 72], [30, 42], [50, 28], [70, 42], [88, 72]]] }
+      ],
+      "2": [
+        { "id": "zigzag", "say": "Zig and zag like mountains.", "strokes": [[[10, 70], [26, 30], [42, 70], [58, 30], [74, 70], [90, 30]]] },
+        { "id": "wave", "say": "Ride the wave.", "strokes": [[[8, 50], [18, 34], [30, 34], [40, 50], [50, 66], [62, 66], [72, 50], [82, 34], [92, 34]]] },
+        { "id": "circle", "say": "Go all the way around.", "strokes": [[[50, 10], [30, 18], [20, 38], [20, 62], [30, 82], [50, 90], [70, 82], [80, 62], [80, 38], [70, 18], [50, 10]]] }
+      ],
+      "3": [
+        { "id": "spiral", "say": "Spin out like a snail shell.", "strokes": [[[50, 50], [58, 46], [60, 56], [50, 62], [40, 56], [38, 42], [50, 34], [64, 40], [68, 56], [58, 70], [40, 70], [28, 56], [30, 36], [46, 24], [66, 26], [78, 44], [76, 64]]] },
+        { "id": "square", "say": "Four sides make a square.", "strokes": [[[20, 20], [80, 20], [80, 80], [20, 80], [20, 20]]] },
+        { "id": "triangle", "say": "Three sides make a triangle.", "strokes": [[[50, 14], [86, 82], [14, 82], [50, 14]]] }
+      ]
+    },
+    "dots": {
+      "1": [
+        { "id": "house", "points": [[20, 82], [20, 42], [50, 16], [80, 42], [80, 82]] },
+        { "id": "mountain", "points": [[10, 80], [30, 40], [50, 64], [70, 24], [90, 80]] }
+      ],
+      "2": [
+        { "id": "fish", "points": [[12, 50], [35, 28], [60, 30], [78, 46], [92, 26], [92, 74], [78, 54], [60, 70]] },
+        { "id": "boat", "points": [[10, 60], [30, 86], [70, 86], [90, 60], [56, 60], [56, 14], [30, 50], [56, 50]] }
+      ],
+      "3": [
+        { "id": "star", "points": [[50, 8], [61, 36], [92, 38], [68, 58], [76, 90], [50, 72], [24, 90], [32, 58], [8, 38], [39, 36]] },
+        { "id": "heart", "points": [[50, 88], [20, 60], [10, 38], [20, 20], [38, 16], [50, 30], [62, 16], [80, 20], [90, 38], [80, 60]] }
+      ]
+    },
+    "mazes": {
+      "1": [{ "id": "trail1", "strokes": [[[10, 80], [42, 80], [42, 40], [86, 40]]] }, { "id": "trail2", "strokes": [[[12, 20], [12, 60], [60, 60], [60, 84], [88, 84]]] }],
+      "2": [{ "id": "trail3", "strokes": [[[10, 84], [34, 84], [34, 50], [62, 50], [62, 20], [90, 20]]] }, { "id": "trail4", "strokes": [[[88, 86], [60, 86], [60, 54], [30, 54], [30, 22], [10, 22]]] }],
+      "3": [{ "id": "trail5", "strokes": [[[8, 86], [30, 86], [30, 56], [14, 56], [14, 24], [50, 24], [50, 60], [76, 60], [76, 30], [92, 30]]] }]
+    }
+  },
+
+  "activities": [
+    { "id": "ll.name.find", "skill": "ll.name", "engine": "choice-tap", "mode": "find", "levels": [1, 2, 3], "quiet": true,
+      "intro": "Your name is special. Let's find it!", "build": { "type": "name-recognize" } },
+    { "id": "ll.name.build", "skill": "ll.name", "engine": "name-builder", "mode": "build", "levels": [1, 2, 3], "rounds": 1,
+      "intro": "Let's build your name, letter by letter.", "build": { "type": "name" } },
+    { "id": "ll.name.trace", "skill": "ll.name", "engine": "trace-path", "mode": "letter", "levels": [2, 3], "rounds": 2,
+      "intro": "Let's write with your finger.", "build": { "type": "letter-trace" } },
+
+    { "id": "ll.rhyme.pick", "skill": "ll.rhyme", "engine": "choice-tap", "mode": "pick", "levels": [1, 2, 3],
+      "intro": "Rhymes sound the same at the end.", "build": { "type": "rhyme" } },
+    { "id": "ll.rhyme.match", "skill": "ll.rhyme", "engine": "sequence-sort", "mode": "match", "levels": [1, 2, 3], "rounds": 1,
+      "intro": "Let's match the rhyming friends.", "say": "Tap a picture. Then tap its rhyme.", "build": { "type": "pairs", "from": "rhyme" } },
+
+    { "id": "ll.syl.count", "skill": "ll.syllables", "engine": "choice-tap", "mode": "count", "levels": [1, 2, 3], "quiet": true,
+      "intro": "Words have beats. Let's clap them!", "build": { "type": "syllables" } },
+    { "id": "ll.syl.sort", "skill": "ll.syllables", "engine": "sequence-sort", "mode": "sort", "levels": [1, 2, 3], "rounds": 1,
+      "intro": "Let's sort words by their claps.", "say": "Clap the word. Put it with its drums.", "build": { "type": "bins", "from": "syll" } },
+
+    { "id": "ll.initial.pick", "skill": "ll.initial", "engine": "choice-tap", "mode": "pick", "levels": [1, 2, 3],
+      "intro": "Listen for the very first sound.", "build": { "type": "onset" } },
+    { "id": "ll.initial.sort", "skill": "ll.initial", "engine": "sequence-sort", "mode": "sort", "levels": [1, 2, 3], "rounds": 1,
+      "intro": "Let's sort by first sounds.", "say": "Say the word. Put it with its first sound.", "build": { "type": "bins", "from": "onset" } },
+
+    { "id": "ll.letters.find", "skill": "ll.letters", "engine": "choice-tap", "mode": "find", "levels": [1, 2, 3], "quiet": true,
+      "intro": "Letters have names. Let's find some!", "build": { "type": "letter" } },
+    { "id": "ll.letters.match", "skill": "ll.letters", "engine": "sequence-sort", "mode": "match", "levels": [1, 2, 3], "rounds": 1, "quiet": true,
+      "intro": "Let's match the letters.", "say": "Tap a letter. Then tap its match.", "build": { "type": "pairs", "from": "letters" } },
+
+    { "id": "ll.sounds.letter", "skill": "ll.sounds", "engine": "choice-tap", "mode": "pick", "levels": [1, 2, 3], "quiet": true,
+      "intro": "Every letter makes a sound.", "build": { "type": "letter-sound" } },
+    { "id": "ll.sounds.match", "skill": "ll.sounds", "engine": "sequence-sort", "mode": "match", "levels": [1, 2, 3], "rounds": 1,
+      "intro": "Let's match letters to pictures.", "say": "Tap a picture. Then tap its first letter.", "build": { "type": "pairs", "from": "letterpic" } },
+
+    { "id": "ll.print.pick", "skill": "ll.print", "engine": "choice-tap", "mode": "pick", "levels": [1, 2, 3],
+      "intro": "Let's look at how books work.", "build": { "type": "items" },
+      "items": [
+        { "lv": [1, 2], "say": "Which one is the front of the book?", "a": "book", "d": ["bookback"], "clue": "The front has a picture on it." },
+        { "lv": [1, 2, 3], "say": "Which one has words to read?", "a": "page", "d": ["picpage", "ball"], "clue": "Words look like little rows of marks." },
+        { "lv": [1, 2], "say": "Which one tells a story?", "a": "book", "d": ["sock", "rock", "spoon"], "clue": "We open it and turn the pages." },
+        { "lv": [2, 3], "say": "Which one is only a picture?", "a": "picpage", "d": ["page", "bookback"], "clue": "A picture has no rows of words." },
+        { "lv": [3], "say": "We read words. Which one can we read?", "a": "page", "d": ["leaf", "cup", "picpage"], "clue": "Look for rows of words." },
+        { "lv": [3], "say": "Which side of the book do we open first?", "a": "book", "d": ["bookback"], "clue": "We start at the front cover." }
+      ] },
+    { "id": "ll.print.sweep", "skill": "ll.print", "engine": "trace-path", "mode": "read", "levels": [1, 2, 3], "rounds": 2,
+      "intro": "We read this way. Left to right.", "build": { "type": "read" } },
+
+    { "id": "ll.story.listen", "skill": "ll.story", "engine": "choice-tap", "mode": "story", "levels": [1, 2, 3],
+      "intro": "It is story time. Listen closely!", "build": { "type": "story-q" } },
+    { "id": "ll.story.order", "skill": "ll.story", "engine": "sequence-sort", "mode": "order", "levels": [1, 2, 3], "rounds": 1,
+      "intro": "It is story time. Listen closely!", "say": "What happened first? Put the story in order.", "build": { "type": "story-order" } },
+
+    { "id": "ll.vocab.find", "skill": "ll.vocab", "engine": "choice-tap", "mode": "pick", "levels": [1, 2, 3],
+      "intro": "Listen to my clue. Then find it!", "build": { "type": "items" },
+      "items": [
+        { "lv": [1, 2], "say": "Find something you can wear.", "a": "hat", "d": ["apple", "car", "fish"], "clue": "We wear it on our head." },
+        { "lv": [1, 2], "say": "Find something that flies.", "a": "bird", "d": ["dog", "rock", "sock"], "clue": "It has wings." },
+        { "lv": [1, 2], "say": "Find something you can eat.", "a": "apple", "d": ["shoe", "key", "chair"], "clue": "It is a crunchy fruit." },
+        { "lv": [1, 2], "say": "Find something that swims.", "a": "fish", "d": ["chair", "hat", "tree"], "clue": "It lives in water." },
+        { "lv": [1, 2], "say": "Find something with wheels.", "a": "car", "d": ["boat", "bed", "cat"], "clue": "It drives on the road." },
+        { "lv": [2, 3], "say": "Find something cold.", "a": "ice", "d": ["sun", "cake", "sock"], "clue": "It melts when it gets warm." },
+        { "lv": [2, 3], "say": "Find something soft and light.", "a": "feather", "d": ["rock", "key", "spoon"], "clue": "It comes from a bird." },
+        { "lv": [2, 3], "say": "Find something you sleep in.", "a": "bed", "d": ["cup", "car", "tree"], "clue": "It has a pillow." },
+        { "lv": [2, 3], "say": "Find the animal that hops.", "a": "frog", "d": ["fish", "snake", "turtle"], "clue": "It is green and jumps." },
+        { "lv": [3], "say": "Find something round you can eat.", "a": "apple", "d": ["ball", "banana"], "clue": "Round, and a fruit." },
+        { "lv": [3], "say": "Find something you wear on your feet.", "a": "shoe", "d": ["hat", "coat"], "clue": "Feet go inside it." },
+        { "lv": [3], "say": "Find an animal with wings.", "a": "bird", "d": ["dog", "car"], "clue": "An animal that can fly." },
+        { "lv": [3], "say": "Find something that grows in the ground.", "a": "tree", "d": ["rock", "key", "car"], "clue": "It has leaves." }
+      ] },
+    { "id": "ll.vocab.sort", "skill": "ll.vocab", "engine": "sequence-sort", "mode": "sort", "levels": [1, 2, 3], "rounds": 1,
+      "intro": "Some things go together.", "say": "Put each one where it belongs.", "build": { "type": "bins", "from": "category" } },
+    { "id": "ll.vocab.odd", "skill": "ll.vocab", "engine": "choice-tap", "mode": "odd", "levels": [3],
+      "intro": "One of these is different.", "build": { "type": "odd" } },
+
+    { "id": "nn.count.touch", "skill": "nn.count", "engine": "count-touch", "mode": "count", "levels": [1, 2, 3], "rounds": 2,
+      "intro": "Touch each one and count with me.", "build": { "type": "count", "byLevel": { "1": { "min": 1, "max": 5 }, "2": { "min": 4, "max": 10, "ask": true }, "3": { "min": 11, "max": 20 } } } },
+    { "id": "nn.count.which", "skill": "nn.count", "engine": "choice-tap", "mode": "pick", "levels": [1, 2, 3], "quiet": true,
+      "intro": "Let's find how many.", "build": { "type": "quantity", "byLevel": { "1": { "min": 1, "max": 4, "gap": 2 }, "2": { "min": 2, "max": 7, "gap": 1 }, "3": { "min": 5, "max": 10, "gap": 1 } } } },
+
+    { "id": "nn.num.find", "skill": "nn.numerals", "engine": "choice-tap", "mode": "find", "levels": [1, 2], "quiet": true,
+      "intro": "Numbers have names. Let's find some!", "build": { "type": "numeral", "byLevel": { "1": { "min": 0, "max": 5 }, "2": { "min": 0, "max": 10 } } } },
+    { "id": "nn.num.show", "skill": "nn.numerals", "engine": "choice-tap", "mode": "show", "levels": [2, 3], "quiet": true,
+      "intro": "A number tells how many.", "build": { "type": "numeral-quantity", "byLevel": { "2": { "min": 1, "max": 5 }, "3": { "min": 3, "max": 10 } } } },
+    { "id": "nn.num.match", "skill": "nn.numerals", "engine": "sequence-sort", "mode": "match", "levels": [1, 2, 3], "rounds": 1, "quiet": true,
+      "intro": "Let's match numbers to groups.", "say": "Count a group. Tap it, then tap its number.", "build": { "type": "pairs", "from": "numq", "byLevel": { "1": { "min": 1, "max": 3 }, "2": { "min": 1, "max": 5 }, "3": { "min": 4, "max": 10 } } } },
+
+    { "id": "nn.cmp.more", "skill": "nn.compare", "engine": "choice-tap", "mode": "pick", "levels": [1, 2], "quiet": true,
+      "intro": "Let's see which has more.", "build": { "type": "compare", "byLevel": { "1": { "min": 1, "max": 6, "gap": 3 }, "2": { "min": 2, "max": 9, "gap": 1 } } } },
+    { "id": "nn.cmp.order", "skill": "nn.compare", "engine": "sequence-sort", "mode": "order", "levels": [1, 2, 3], "rounds": 1, "quiet": true,
+      "intro": "Let's line them up, small to big.", "say": "Put the smallest group first.", "build": { "type": "group-order", "byLevel": { "1": { "min": 1, "max": 6, "gap": 2 }, "2": { "min": 1, "max": 8, "gap": 1 }, "3": { "min": 3, "max": 10, "gap": 1 } } } },
+    { "id": "nn.cmp.onemore", "skill": "nn.compare", "engine": "choice-tap", "mode": "onemore", "levels": [3], "quiet": true,
+      "intro": "One more. One less. Let's see!", "build": { "type": "onemore" } },
+
+    { "id": "nn.shape.find", "skill": "nn.shapes", "engine": "choice-tap", "mode": "find", "levels": [1, 2], "quiet": true,
+      "intro": "Shapes are everywhere!", "build": { "type": "find", "kind": "shape", "table": "shapesByLevel", "say": "Find the {x}." } },
+    { "id": "nn.shape.real", "skill": "nn.shapes", "engine": "choice-tap", "mode": "real", "levels": [3],
+      "intro": "Shapes hide in real things.", "build": { "type": "items" },
+      "items": [
+        { "lv": [3], "say": "Which one looks like a circle?", "a": "clock", "d": ["door", "pizza", "book"], "clue": "A circle is round all the way." },
+        { "lv": [3], "say": "Which one looks like a square?", "a": "window", "d": ["ball", "pizza", "egg"], "clue": "A square has four sides the same." },
+        { "lv": [3], "say": "Which one looks like a triangle?", "a": "pizza", "d": ["clock", "door", "window"], "clue": "A triangle has three sides." },
+        { "lv": [3], "say": "Which one looks like a rectangle?", "a": "door", "d": ["ball", "pizza", "clock"], "clue": "A rectangle has two long sides." },
+        { "lv": [3], "say": "Which one looks like an oval?", "a": "egg", "d": ["window", "door", "pizza"], "clue": "An oval is a stretched circle." }
+      ] },
+    { "id": "nn.shape.sort", "skill": "nn.shapes", "engine": "sequence-sort", "mode": "sort", "levels": [1, 2, 3], "rounds": 1, "quiet": true,
+      "intro": "Let's sort the shapes.", "say": "Put each shape with its match.", "build": { "type": "bins", "from": "shape" } },
+
+    { "id": "nn.pat.next", "skill": "nn.patterns", "engine": "choice-tap", "mode": "next", "levels": [1, 2, 3],
+      "intro": "Patterns repeat again and again.", "build": { "type": "pattern-next" } },
+    { "id": "nn.pat.fill", "skill": "nn.patterns", "engine": "sequence-sort", "mode": "fill", "levels": [1, 2, 3], "rounds": 2,
+      "intro": "Let's finish the pattern.", "say": "What comes next? Tap it, then tap the empty spot.", "build": { "type": "pattern-fill" } },
+
+    { "id": "nn.sort.bins", "skill": "nn.sorting", "engine": "sequence-sort", "mode": "sort", "levels": [1, 2, 3], "rounds": 1, "quiet": true,
+      "intro": "Let's put things that match together.", "say": "Put each one where it belongs.", "build": { "type": "bins", "from": "attr" } },
+    { "id": "nn.sort.odd", "skill": "nn.sorting", "engine": "choice-tap", "mode": "odd", "levels": [1, 2, 3], "quiet": true,
+      "intro": "One of these is different.", "build": { "type": "attr-odd" } },
+
+    { "id": "nn.meas.pick", "skill": "nn.measure", "engine": "choice-tap", "mode": "pick", "levels": [1, 2, 3], "quiet": true,
+      "intro": "Let's compare sizes.", "build": { "type": "items" },
+      "items": [
+        { "lv": [1], "say": "Which bear is big?", "a": "big:bear", "d": ["small:bear"], "clue": "Big takes up lots of room." },
+        { "lv": [1], "say": "Which ball is small?", "a": "small:ball", "d": ["big:ball"], "clue": "Small is little." },
+        { "lv": [1, 2], "say": "Which tree is tall?", "a": "tall:tree", "d": ["short:tree"], "clue": "Tall reaches up high." },
+        { "lv": [1, 2], "say": "Which tree is short?", "a": "short:tree", "d": ["tall:tree"], "clue": "Short stays down low." },
+        { "lv": [2], "say": "Which snake is long?", "a": "long:snake", "d": ["shortl:snake"], "clue": "Long stretches far." },
+        { "lv": [2], "say": "Which snake is short?", "a": "shortl:snake", "d": ["long:snake"], "clue": "Short does not stretch far." },
+        { "lv": [2], "say": "Which fish is small?", "a": "small:fish", "d": ["big:fish"], "clue": "Small is little." },
+        { "lv": [3], "say": "Which one is heavy?", "a": "rock", "d": ["feather", "leaf"], "clue": "Heavy is hard to lift." },
+        { "lv": [3], "say": "Which one is light?", "a": "feather", "d": ["rock", "car"], "clue": "Light is easy to lift." },
+        { "lv": [3], "say": "Which animal is biggest in real life?", "a": "bear", "d": ["mouse", "bee"], "clue": "Think about the real animals." },
+        { "lv": [3], "say": "Which animal is smallest in real life?", "a": "ant", "d": ["dog", "bear"], "clue": "Think about the real animals." }
+      ] },
+    { "id": "nn.meas.order", "skill": "nn.measure", "engine": "sequence-sort", "mode": "order", "levels": [1, 2, 3], "rounds": 1, "quiet": true,
+      "intro": "Let's line up by size.", "say": "Put the smallest one first.", "build": { "type": "size-order" } },
+
+    { "id": "nn.pos.pick", "skill": "nn.position", "engine": "choice-tap", "mode": "pick", "levels": [1, 2, 3], "quiet": true,
+      "intro": "Where is the ball? Listen!", "build": { "type": "items" },
+      "items": [
+        { "lv": [1], "say": "Find the ball on the table.", "a": "pos:on", "d": ["pos:under"], "clue": "On means it sits on top." },
+        { "lv": [1], "say": "Find the ball under the table.", "a": "pos:under", "d": ["pos:on"], "clue": "Under means down below it." },
+        { "lv": [1, 2], "say": "Find the ball in the box.", "a": "pos:in", "d": ["pos:under", "pos:next"], "clue": "In means inside." },
+        { "lv": [2], "say": "Find the ball next to the table.", "a": "pos:next", "d": ["pos:on", "pos:under"], "clue": "Next to means beside it." },
+        { "lv": [2], "say": "Find the ball between the boxes.", "a": "pos:between", "d": ["pos:in", "pos:on"], "clue": "Between means in the middle." },
+        { "lv": [2, 3], "say": "Find the ball above the table.", "a": "pos:above", "d": ["pos:under", "pos:next"], "clue": "Above means up over it." },
+        { "lv": [3], "say": "Find the ball near the tree.", "a": "pos:near", "d": ["pos:far"], "clue": "Near means close by." },
+        { "lv": [3], "say": "Find the ball far from the tree.", "a": "pos:far", "d": ["pos:near"], "clue": "Far means a long way away." },
+        { "lv": [3], "say": "Find the ball below the table.", "a": "pos:under", "d": ["pos:above", "pos:next"], "clue": "Below means underneath." }
+      ] },
+    { "id": "nn.pos.place", "skill": "nn.position", "engine": "sequence-sort", "mode": "place", "levels": [1, 2, 3], "quiet": true,
+      "intro": "Let's put the ball where I say.", "build": { "type": "place" } },
+
+    { "id": "nn.add.story", "skill": "nn.addsub", "engine": "count-touch", "mode": "story", "levels": [1, 2, 3], "rounds": 2,
+      "intro": "Here is an egg story.", "build": { "type": "addsub-count" } },
+    { "id": "nn.add.pick", "skill": "nn.addsub", "engine": "choice-tap", "mode": "pick", "levels": [1, 2, 3], "quiet": true,
+      "intro": "Here is an egg story.", "build": { "type": "addsub" } },
+
+    { "id": "ww.body.pick", "skill": "ww.body", "engine": "choice-tap", "mode": "pick", "levels": [1, 2, 3],
+      "intro": "Let's learn about our bodies.", "build": { "type": "items" },
+      "items": [
+        { "lv": [1], "quiet": true, "say": "Find the hand.", "a": "hand", "d": ["foot", "ear"], "clue": "Wiggle your fingers. That is your hand." },
+        { "lv": [1], "quiet": true, "say": "Find the foot.", "a": "foot", "d": ["hand", "nose"], "clue": "Feet are at the end of your legs." },
+        { "lv": [1], "quiet": true, "say": "Find the nose.", "a": "nose", "d": ["eye", "mouth"], "clue": "Your nose is in the middle of your face." },
+        { "lv": [1], "quiet": true, "say": "Find the ear.", "a": "ear", "d": ["hand", "mouth"], "clue": "Ears are on the sides of your head." },
+        { "lv": [2, 3], "say": "What do you see with?", "a": "eye", "d": ["ear", "foot", "nose"], "clue": "Blink them. You see with your eyes." },
+        { "lv": [2, 3], "say": "What do you hear with?", "a": "ear", "d": ["eye", "hand", "nose"], "clue": "Sounds go into your ears." },
+        { "lv": [2, 3], "say": "What do you smell with?", "a": "nose", "d": ["ear", "foot", "eye"], "clue": "Sniff, sniff. That is your nose." },
+        { "lv": [2, 3], "say": "What do you taste with?", "a": "mouth", "d": ["ear", "foot", "eye"], "clue": "Yum happens in your mouth." },
+        { "lv": [2, 3], "say": "What do you touch with?", "a": "hand", "d": ["ear", "nose", "eye"], "clue": "Your fingers feel things." }
+      ] },
+    { "id": "ww.body.match", "skill": "ww.body", "engine": "sequence-sort", "mode": "match", "levels": [1, 2, 3], "rounds": 1,
+      "intro": "Our senses notice things.", "say": "Which body part notices it? Match them.", "build": { "type": "pairs", "from": "sets" },
+      "sets": [{ "lv": [1, 2, 3], "pairs": [["eye", "rainbow"], ["ear", "drum"], ["nose", "flower"], ["mouth", "apple"], ["hand", "feather"]] }] },
+
+    { "id": "ww.habit.pick", "skill": "ww.habits", "engine": "choice-tap", "mode": "pick", "levels": [1, 2, 3],
+      "intro": "Let's take care of our bodies.", "build": { "type": "items" },
+      "items": [
+        { "lv": [1, 2], "say": "What do we use to wash hands?", "a": "soap", "d": ["sock", "spoon", "leaf"], "clue": "It makes bubbles." },
+        { "lv": [1, 2], "say": "What cleans your teeth?", "a": "toothbrush", "d": ["spoon", "key", "shoe"], "clue": "It has little bristles." },
+        { "lv": [1, 2], "say": "Where do we sleep?", "a": "bed", "d": ["car", "table", "box"], "clue": "It is soft, with a pillow." },
+        { "lv": [2, 3], "say": "What do we use to dry our hands?", "a": "towel", "d": ["leaf", "book", "rock"], "clue": "It is soft and soaks up water." },
+        { "lv": [3], "say": "Before we eat, what do we do?", "a": "soap", "d": ["bed", "shoe"], "labels": { "soap": "wash hands", "bed": "go to sleep", "shoe": "put on shoes" }, "clue": "Clean hands before food." },
+        { "lv": [3], "say": "Which one helps your body grow strong?", "a": "apple", "d": ["candy", "rock"], "clue": "Fruit helps bodies grow." },
+        { "lv": [3], "say": "What helps your body rest and grow?", "a": "bed", "d": ["candy", "shoe"], "labels": { "bed": "a good sleep" }, "clue": "Sleep helps you grow." }
+      ] },
+    { "id": "ww.habit.order", "skill": "ww.habits", "engine": "sequence-sort", "mode": "order", "levels": [1, 2, 3], "rounds": 1,
+      "intro": "Washing hands has steps.", "say": "What comes first? Put the steps in order.", "build": { "type": "order" },
+      "sets": [{ "lv": [1, 2, 3], "order": ["drop", "soap", "towel"], "labels": { "drop": "wet", "soap": "soap and scrub", "towel": "dry" }, "clue": "Wet. Then soap. Then dry." }] },
+    { "id": "ww.habit.wash", "skill": "ww.habits", "engine": "guided-action", "mode": "do", "levels": [1, 2, 3], "rounds": 1,
+      "intro": "Let's sing the hand-washing song!", "build": { "type": "guided" },
+      "sets": [{ "id": "wash", "steps": [
+        { "say": "Pretend to turn on the water.", "pic": "drop" },
+        { "say": "Rub, rub, rub the soap.", "pic": "soap" },
+        { "say": "Scrub the tops. Scrub between.", "pic": "hand" },
+        { "say": "Rinse the bubbles all away.", "pic": "drop" },
+        { "say": "Dry, dry, dry. All clean!", "pic": "towel" }
+      ] }] },
+
+    { "id": "ww.help.pick", "skill": "ww.helpers", "engine": "choice-tap", "mode": "pick", "levels": [1, 2, 3],
+      "intro": "Helpers take care of our town. Every family is special too.", "build": { "type": "items" },
+      "items": [
+        { "lv": [1, 2, 3], "say": "Who helps put out a fire?", "a": "person:firefighter", "d": ["person:teacher", "person:mail"], "clue": "This helper wears a red helmet." },
+        { "lv": [1, 2, 3], "say": "Who helps when you are sick?", "a": "person:doctor", "d": ["person:mail", "person:firefighter"], "clue": "This helper wears a white coat." },
+        { "lv": [1, 2, 3], "say": "Who helps you learn at school?", "a": "person:teacher", "d": ["person:firefighter", "person:doctor"], "clue": "This helper reads books with you." },
+        { "lv": [1, 2, 3], "say": "Who brings mail to your house?", "a": "person:mail", "d": ["person:doctor", "person:teacher"], "clue": "This helper carries letters." }
+      ] },
+    { "id": "ww.help.match", "skill": "ww.helpers", "engine": "sequence-sort", "mode": "match", "levels": [1, 2, 3], "rounds": 1,
+      "intro": "Helpers use special things.", "say": "Match each helper to what they use.", "build": { "type": "pairs", "from": "sets" },
+      "sets": [{ "lv": [1, 2, 3], "pairs": [["person:teacher", "book"], ["person:doctor", "bandage"], ["person:mail", "mail"], ["person:firefighter", "firetruck"]] }] },
+
+    { "id": "ww.sci.pick", "skill": "ww.science", "engine": "choice-tap", "mode": "pick", "levels": [1, 2, 3],
+      "intro": "Let's be scientists. Make a guess!", "build": { "type": "items" },
+      "items": [
+        { "lv": [1, 2], "say": "Will the rock sink or float?", "a": "water:sink:rock", "d": ["water:float:rock"], "labels": { "water:sink:rock": "sink", "water:float:rock": "float" }, "clue": "A rock is heavy. It sinks down." },
+        { "lv": [1, 2], "say": "Will the leaf sink or float?", "a": "water:float:leaf", "d": ["water:sink:leaf"], "labels": { "water:float:leaf": "float", "water:sink:leaf": "sink" }, "clue": "A leaf is light. It floats on top." },
+        { "lv": [1, 2], "say": "Which one rolls?", "a": "ball", "d": ["box", "book"], "clue": "Round things roll." },
+        { "lv": [2, 3], "say": "What does a plant need to grow?", "a": "drop", "d": ["candy", "sock"], "clue": "Plants drink water." },
+        { "lv": [2, 3], "say": "What else does a plant need?", "a": "sun", "d": ["shoe", "key"], "clue": "Plants need sunlight." },
+        { "lv": [2, 3], "say": "The sun warms the ice. What happens?", "a": "puddle", "d": ["ice"], "labels": { "puddle": "it melts into water", "ice": "it stays ice" }, "clue": "Warm ice melts into water." },
+        { "lv": [3], "say": "A seed gets water and sun. What grows?", "a": "sprout", "d": ["rock", "key"], "clue": "A little plant pops up." },
+        { "lv": [3], "say": "What makes your shadow?", "a": "sun", "d": ["sock", "cup"], "clue": "Light makes shadows." },
+        { "lv": [3], "say": "Will the key sink or float?", "a": "water:sink:key", "d": ["water:float:key"], "labels": { "water:sink:key": "sink", "water:float:key": "float" }, "clue": "Metal keys sink down." }
+      ] },
+    { "id": "ww.sci.order", "skill": "ww.science", "engine": "sequence-sort", "mode": "order", "levels": [1, 2, 3], "rounds": 1,
+      "intro": "Things change over time.", "say": "What happens first? Put them in order.", "build": { "type": "order" },
+      "sets": [
+        { "lv": [1, 2, 3], "order": ["seed", "sprout", "flower"], "labels": { "seed": "seed", "sprout": "little plant", "flower": "flower" }, "clue": "First a seed. Then a little plant. Then a flower." },
+        { "lv": [1, 2, 3], "order": ["cloud", "rain", "puddle"], "clue": "First a cloud. Then rain. Then a puddle." }
+      ] },
+    { "id": "ww.sci.sort", "skill": "ww.science", "engine": "sequence-sort", "mode": "sort", "levels": [1, 2, 3], "rounds": 1,
+      "intro": "Some things float. Some things sink.", "say": "Does it float or sink? Put it there.", "build": { "type": "bins", "from": "sets" },
+      "sets": [{ "lv": [1, 2, 3], "bins": [["water:float:duck", ["leaf", "feather", "boat", "ball"]], ["water:sink:rock", ["key", "spoon"]]] }] },
+
+    { "id": "ww.wea.pick", "skill": "ww.weather", "engine": "choice-tap", "mode": "pick", "levels": [1, 2, 3],
+      "intro": "Let's look at the weather.", "build": { "type": "items" },
+      "items": [
+        { "lv": [1], "quiet": true, "say": "Which one shows rain?", "a": "rain", "d": ["sun", "snow"], "clue": "Rain drops fall from the cloud." },
+        { "lv": [1], "quiet": true, "say": "Which one shows a sunny day?", "a": "sun", "d": ["rain", "snow"], "clue": "The sun is bright and yellow." },
+        { "lv": [1], "quiet": true, "say": "Which one shows snow?", "a": "snow", "d": ["sun", "rain"], "clue": "Snow falls in soft flakes." },
+        { "lv": [2, 3], "say": "It is raining. What do you need?", "a": "umbrella", "d": ["spoon", "key"], "clue": "It keeps the rain off you." },
+        { "lv": [2, 3], "say": "It is snowing. What do you wear?", "a": "coat", "d": ["cup", "book"], "clue": "It keeps you warm." },
+        { "lv": [2, 3], "say": "It is sunny and hot. What do you wear?", "a": "hat", "d": ["coat"], "clue": "It shades your face." },
+        { "lv": [3], "quiet": true, "say": "Leaves turn orange and fall. Which tree is it?", "a": "season:fall", "d": ["season:summer", "season:winter"], "clue": "Look for orange leaves." },
+        { "lv": [3], "quiet": true, "say": "Snow is on the ground. Which tree is it?", "a": "season:winter", "d": ["season:summer", "season:fall"], "clue": "Look for bare branches." },
+        { "lv": [3], "quiet": true, "say": "Little flowers bloom. Which tree is it?", "a": "season:spring", "d": ["season:winter", "season:fall"], "clue": "Look for pink blossoms." },
+        { "lv": [3], "quiet": true, "say": "It is hot. The tree is full and green.", "a": "season:summer", "d": ["season:winter", "season:fall"], "clue": "Look for dark green leaves." }
+      ] },
+    { "id": "ww.wea.match", "skill": "ww.weather", "engine": "sequence-sort", "mode": "match", "levels": [1, 2, 3], "rounds": 1,
+      "intro": "We dress for the weather.", "say": "Match the weather to what you need.", "build": { "type": "pairs", "from": "sets" },
+      "sets": [{ "lv": [1, 2, 3], "pairs": [["rain", "umbrella"], ["snow", "coat"], ["sun", "hat"]] }] },
+
+    { "id": "ww.ani.pick", "skill": "ww.animals", "engine": "choice-tap", "mode": "pick", "levels": [1, 2, 3],
+      "intro": "Animals have homes too.", "build": { "type": "items" },
+      "items": [
+        { "lv": [1, 2], "say": "Where does a fish live?", "a": "pond", "d": ["nest", "house", "cave"], "clue": "Fish need water." },
+        { "lv": [1, 2], "say": "Where does a bird live?", "a": "nest", "d": ["pond", "cave"], "clue": "Birds build with twigs." },
+        { "lv": [1, 2], "say": "Where does a bear sleep?", "a": "cave", "d": ["pond", "nest"], "clue": "A big rocky home." },
+        { "lv": [2, 3], "say": "Where do people live?", "a": "house", "d": ["pond", "nest"], "clue": "It has a door and a roof." },
+        { "lv": [3], "say": "Which animal has feathers?", "a": "bird", "d": ["fish", "frog"], "clue": "Feathers help it fly." },
+        { "lv": [3], "say": "Which animal lives in water?", "a": "fish", "d": ["cat", "bee"], "clue": "It has fins to swim." },
+        { "lv": [3], "say": "Which animal carries its home on its back?", "a": "turtle", "d": ["dog", "bird"], "clue": "It has a hard shell." }
+      ] },
+    { "id": "ww.ani.match", "skill": "ww.animals", "engine": "sequence-sort", "mode": "match", "levels": [1, 2, 3], "rounds": 1,
+      "intro": "Let's take the animals home.", "say": "Match each animal to its home.", "build": { "type": "pairs", "from": "sets" },
+      "sets": [{ "lv": [1, 2, 3], "pairs": [["pond", "fish"], ["nest", "bird"], ["cave", "bear"]] }] },
+
+    { "id": "ww.col.find", "skill": "ww.colors", "engine": "choice-tap", "mode": "find", "levels": [1, 2, 3], "quiet": true,
+      "intro": "The woods are full of colors.", "build": { "type": "find", "kind": "color", "table": "colorsByLevel", "say": "Find {x}." } },
+    { "id": "ww.col.sort", "skill": "ww.colors", "engine": "sequence-sort", "mode": "sort", "levels": [1, 2, 3], "rounds": 1, "quiet": true,
+      "intro": "Let's sort by color.", "say": "Put each one with its color.", "build": { "type": "bins", "from": "color" } },
+
+    { "id": "ww.time.pick", "skill": "ww.time", "engine": "choice-tap", "mode": "pick", "levels": [1, 2, 3],
+      "intro": "Let's think about our day.", "build": { "type": "items" },
+      "items": [
+        { "lv": [1, 2], "say": "When does the sun come up?", "a": "morning", "d": ["night"], "clue": "The day begins in the morning." },
+        { "lv": [1, 2], "say": "When do we see the moon and stars?", "a": "night", "d": ["morning", "afternoon"], "clue": "The sky is dark at night." },
+        { "lv": [1, 2], "say": "When do we go to sleep?", "a": "night", "d": ["morning"], "clue": "We sleep when it is dark." },
+        { "lv": [2, 3], "say": "When do we eat breakfast?", "a": "morning", "d": ["night", "evening"], "clue": "Breakfast is the first meal." },
+        { "lv": [3], "say": "Night is over. What comes next?", "a": "morning", "d": ["evening"], "clue": "After night, the sun comes up." },
+        { "lv": [3], "say": "The sun goes down. What is it called?", "a": "evening", "d": ["morning", "afternoon"], "clue": "Evening is when the sun sets." }
+      ] },
+    { "id": "ww.time.order", "skill": "ww.time", "engine": "sequence-sort", "mode": "order", "levels": [1, 2, 3], "rounds": 1,
+      "intro": "A day has parts.", "say": "What comes first in a day? Put them in order.", "build": { "type": "order" },
+      "sets": [{ "lv": [1, 2, 3], "order": ["morning", "afternoon", "night"], "clue": "Morning. Then afternoon. Then night." }] },
+    { "id": "ww.time.song", "skill": "ww.time", "engine": "guided-action", "mode": "do", "levels": [1, 2, 3], "rounds": 1,
+      "intro": "Let's sing the days of the week!", "build": { "type": "guided" },
+      "sets": [{ "id": "days", "steps": [
+        { "say": "Sunday. Monday. Tuesday.", "pic": "morning", "auto": true },
+        { "say": "Wednesday. Thursday.", "pic": "afternoon", "auto": true },
+        { "say": "Friday. Saturday. Seven days!", "pic": "night", "auto": true },
+        { "say": "Yesterday is done. Today is now. Tomorrow comes next.", "pic": "sun", "auto": true },
+        { "say": "Now sing the days with me! Clap for each day.", "pic": "act:clap" }
+      ] }] },
+
+    { "id": "ww.safe.out.pick", "skill": "ww.safe.out", "engine": "choice-tap", "mode": "pick", "levels": [1, 2, 3],
+      "intro": "Let's practice staying safe together.", "build": { "type": "items" },
+      "items": [
+        { "lv": [1, 2], "topic": "Street and parking lots", "say": "You are in a parking lot. What do you do?", "a": "act:holdhand", "d": ["act:runoff"], "clue": "Cars are big. We hold hands." },
+        { "lv": [1, 2], "topic": "Street and parking lots", "say": "You want to cross the street. What do you do?", "a": "act:holdhand", "d": ["act:runoff"], "clue": "We cross holding a grown-up's hand." },
+        { "lv": [1, 2], "topic": "Staying with your grown-up", "say": "At the store, where do you stay?", "a": "act:holdhand", "d": ["act:hide", "act:runoff"], "labels": { "act:holdhand": "close to my grown-up", "act:runoff": "far away" }, "clue": "We stay where our grown-up can see us." },
+        { "lv": [2, 3], "topic": "If you get separated", "say": "You cannot find your grown-up. What do you do first?", "a": "stop", "d": ["act:runoff"], "labels": { "stop": "stop and stay where I am", "act:runoff": "run and look everywhere" }, "clue": "Stop and stay. Your grown-up will look for you." },
+        { "lv": [2, 3], "topic": "If you get separated", "say": "You cannot find your grown-up. Who can help?", "a": "person:helper", "d": ["act:runoff"], "labels": { "act:runoff": "leave the store alone" }, "clue": "A worker with a name tag can help." },
+        { "lv": [2, 3], "topic": "If you get separated", "say": "You are lost at the park. Who is a good helper?", "a": "person:parentkids", "d": ["act:hide"], "clue": "A parent with kids can help you." },
+        { "lv": [3], "topic": "Check first", "say": "Someone says, come with me. What do you do first?", "a": "act:checkfirst", "d": ["act:runoff"], "labels": { "act:runoff": "just go" }, "clue": "Always check first with your grown-up." },
+        { "lv": [3], "topic": "Check first", "say": "Someone you know wants to take you somewhere. What do you do first?", "a": "act:checkfirst", "d": ["act:runoff"], "labels": { "act:runoff": "just go" }, "clue": "Even with people we know, we check first." },
+        { "lv": [3], "topic": "Check first", "say": "A neighbor offers you a treat. What do you do first?", "a": "act:checkfirst", "d": ["act:takeit"], "clue": "Check first before taking anything." },
+        { "lv": [3], "topic": "Street and parking lots", "say": "Your ball rolls into the street. What do you do?", "a": "act:tell", "d": ["act:runoff"], "labels": { "act:runoff": "run after it" }, "clue": "Stop. A grown-up gets the ball." }
+      ] },
+    { "id": "ww.safe.out.order", "skill": "ww.safe.out", "engine": "sequence-sort", "mode": "order", "levels": [1, 2, 3], "rounds": 1,
+      "intro": "Here is the plan if you get lost.", "say": "What do you do first? Put the plan in order.", "build": { "type": "order" },
+      "sets": [{ "lv": [1, 2, 3], "topic": "If you get separated", "order": ["stop", "person:helper", "act:words"], "labels": { "stop": "stop and stay", "person:helper": "find a helper with a name tag", "act:words": "say I need my grown-up" }, "clue": "Stop. Find a helper. Use your words." }] },
+
+    { "id": "ww.safe.home.pick", "skill": "ww.safe.home", "engine": "choice-tap", "mode": "pick", "levels": [1, 2, 3],
+      "intro": "Let's practice staying safe at home.", "build": { "type": "items" },
+      "items": [
+        { "lv": [1, 2], "topic": "Medicine", "say": "You find medicine on the table. What do you do?", "a": "act:tell", "d": ["act:takeit"], "labels": { "act:takeit": "taste it" }, "clue": "Medicine only comes from a grown-up." },
+        { "lv": [1, 2], "topic": "Medicine", "say": "Who gives you medicine?", "a": "person:grownup", "d": ["person:kid"], "clue": "Only a grown-up gives medicine." },
+        { "lv": [1, 2], "topic": "Fire safety", "say": "The smoke alarm goes beep, beep, beep. What do you do?", "a": "act:outside", "d": ["act:hide"], "labels": { "act:outside": "go outside with my grown-up", "act:hide": "hide under the bed" }, "clue": "We go outside. We never hide." },
+        { "lv": [2, 3], "topic": "Fire safety", "say": "There is smoke in the room. How do you move?", "a": "act:low", "d": ["act:stretch"], "labels": { "act:stretch": "stand up tall" }, "clue": "Clean air is down low. Get low and go." },
+        { "lv": [3], "topic": "My body", "say": "Someone wants a hug. You do not want one. What can you say?", "a": "act:no", "d": ["act:hide"], "labels": { "act:no": "no thank you", "act:hide": "say nothing" }, "clue": "It is your body. You can say no thank you." },
+        { "lv": [3], "topic": "My body", "say": "A touch feels wrong. What do you do?", "a": "act:tell", "d": ["act:hide"], "labels": { "act:tell": "say no and tell a grown-up", "act:hide": "keep quiet" }, "clue": "Say no. Then tell a grown-up you trust." },
+        { "lv": [3], "topic": "Telling a trusted grown-up", "say": "Something feels wrong or confusing. What do you do?", "a": "act:tell", "d": ["act:hide"], "labels": { "act:tell": "tell a trusted grown-up", "act:hide": "keep it a secret" }, "clue": "You can always tell a grown-up you trust." },
+        { "lv": [3], "topic": "Telling a trusted grown-up", "say": "Someone you know says, keep this a secret. It feels bad. What do you do?", "a": "act:tell", "d": ["act:hide"], "labels": { "act:tell": "tell a trusted grown-up", "act:hide": "keep the secret" }, "clue": "Secrets that feel bad get told to a grown-up." }
+      ] },
+    { "id": "ww.safe.home.order", "skill": "ww.safe.home", "engine": "sequence-sort", "mode": "order", "levels": [1, 2, 3], "rounds": 1,
+      "intro": "Here is the fire plan.", "say": "What comes first? Put the fire plan in order.", "build": { "type": "order" },
+      "sets": [{ "lv": [1, 2, 3], "topic": "Fire safety", "order": ["alarm", "act:low", "act:outside"], "labels": { "alarm": "hear the alarm" }, "clue": "Hear the alarm. Get low. Go outside." }] },
+    { "id": "ww.safe.home.say", "skill": "ww.safe.home", "engine": "guided-action", "mode": "say", "levels": [1, 2, 3], "rounds": 1, "needs": "safetyInfo",
+      "intro": "Let's practice some important words.", "build": { "type": "callresponse" } },
+
+    { "id": "ff.feel.face", "skill": "ff.feelings", "engine": "choice-tap", "mode": "find", "levels": [1, 2], "quiet": true,
+      "intro": "All feelings are okay. Let's look at faces.", "build": { "type": "find", "kind": "face", "table": "facesByLevel", "say": "Find the {x} face." } },
+    { "id": "ff.feel.story", "skill": "ff.feelings", "engine": "choice-tap", "mode": "story", "levels": [3], "quiet": true,
+      "intro": "Friends can feel different ways. That is okay.", "build": { "type": "items" },
+      "items": [
+        { "lv": [3], "say": "Rexi hears loud thunder. Rexi wants to hide. How might Rexi feel?", "a": "face:scared", "d": ["face:happy", "face:tired"], "clue": "Wanting to hide can mean scared." },
+        { "lv": [3], "say": "Tri gets a birthday surprise. Tri jumps up and down! How might Tri feel?", "a": "face:excited", "d": ["face:sad", "face:tired"], "clue": "Jumping up and down can mean excited." },
+        { "lv": [3], "say": "Ptera stayed up late. Ptera yawns. How might Ptera feel?", "a": "face:tired", "d": ["face:excited", "face:mad"], "clue": "Yawning can mean tired." },
+        { "lv": [3], "say": "Bronto's toy broke. Bronto cries. How might Bronto feel?", "a": "face:sad", "d": ["face:happy", "face:excited"], "clue": "Crying can mean sad." },
+        { "lv": [3], "say": "A friend took Stego's toy. Stego stomps his feet. How might Stego feel?", "a": "face:mad", "d": ["face:happy", "face:calm"], "clue": "Stomping can mean mad." },
+        { "lv": [3], "say": "DINO takes slow breaths. His body feels still. How might DINO feel?", "a": "face:calm", "d": ["face:mad", "face:scared"], "clue": "A still body can mean calm." },
+        { "lv": [3], "say": "A balloon pops! Ptera jumps. How might Ptera feel?", "a": "face:surprised", "d": ["face:tired", "face:calm"], "clue": "A sudden pop can be a surprise." },
+        { "lv": [3], "say": "Rexi's puzzle will not fit. He tries and tries. How might Rexi feel?", "a": "face:frustrated", "d": ["face:happy", "face:calm"], "clue": "Trying and trying can feel frustrating." }
+      ] },
+    { "id": "ff.feel.same", "skill": "ff.feelings", "engine": "sequence-sort", "mode": "match", "levels": [1, 2, 3], "rounds": 1, "quiet": true,
+      "intro": "Let's match the feeling faces.", "say": "Tap a face. Then tap the same feeling.", "build": { "type": "pairs", "from": "faces" } },
+
+    { "id": "ff.calm.breath", "skill": "ff.calm", "engine": "guided-action", "mode": "breath", "levels": [1, 2, 3], "rounds": 1,
+      "intro": "Let's do balloon belly breaths.", "build": { "type": "breath" } },
+    { "id": "ff.calm.pick", "skill": "ff.calm", "engine": "choice-tap", "mode": "pick", "levels": [1, 2, 3],
+      "intro": "Big feelings come and go. Here are calm ideas.", "build": { "type": "items" },
+      "items": [
+        { "lv": [1, 2, 3], "say": "DINO feels mad. What can help?", "a": "act:breath", "d": ["act:throw", "act:yell"], "clue": "Slow breaths cool a mad feeling." },
+        { "lv": [1, 2, 3], "say": "Stego feels sad. What can help?", "a": "act:hug", "d": ["act:throw", "act:push"], "clue": "A hug can help a sad feeling." },
+        { "lv": [1, 2, 3], "say": "Rexi feels too wiggly. What can help?", "a": "act:stretch", "d": ["act:push", "act:throw"], "clue": "Stretching lets the wiggles out." },
+        { "lv": [1, 2, 3], "say": "Tri is stuck on a puzzle. What can Tri do?", "a": "act:help", "d": ["act:throw", "act:yell"], "clue": "Asking for help is a smart idea." },
+        { "lv": [3], "say": "Ptera needs a quiet minute. What can help?", "a": "act:breath", "d": ["act:yell", "act:grab"], "labels": { "act:breath": "take a break and breathe" }, "clue": "A quiet break can help." },
+        { "lv": [3], "say": "Bronto feels worried. What can help?", "a": "act:tell", "d": ["act:throw", "act:hide"], "labels": { "act:tell": "tell a grown-up how I feel" }, "clue": "Telling someone helps a worry feel smaller." }
+      ] },
+    { "id": "ff.calm.stretch", "skill": "ff.calm", "engine": "guided-action", "mode": "do", "levels": [1, 2, 3], "rounds": 1,
+      "intro": "Let's stretch our bodies calm.", "build": { "type": "guided" },
+      "sets": [{ "id": "stretch", "steps": [
+        { "say": "Reach up high like a tall tree.", "pic": "act:stretch" },
+        { "say": "Bend down low and touch your toes.", "pic": "foot" },
+        { "say": "Give yourself a big, slow hug.", "pic": "act:hug" }
+      ] }] },
+
+    { "id": "ff.class.pick", "skill": "ff.classroom", "engine": "choice-tap", "mode": "pick", "levels": [1, 2, 3],
+      "intro": "Let's practice being a kind friend.", "build": { "type": "items" },
+      "items": [
+        { "lv": [1, 2], "say": "You want a turn with the ball. What can you do?", "a": "act:words", "d": ["act:grab", "act:push"], "labels": { "act:words": "ask for a turn" }, "clue": "We can ask, can I have a turn?" },
+        { "lv": [1, 2], "say": "A friend says hello. What can you do?", "a": "act:hello", "d": ["act:hide", "act:yell"], "clue": "We can wave and say hello." },
+        { "lv": [1, 2], "say": "You have lots of crackers. Your friend has none. What can you do?", "a": "act:share", "d": ["act:hide", "act:runoff"], "labels": { "act:runoff": "run away" }, "clue": "Sharing is kind." },
+        { "lv": [1, 2], "say": "Snack time! Pick one you like.", "any": true, "options": ["apple", "banana", "pear"], "clue": "You get to choose." },
+        { "lv": [1, 2, 3], "say": "You need help with your coat. What can you do?", "a": "act:help", "d": ["act:throw", "act:yell"], "labels": { "act:help": "ask the teacher" }, "clue": "Teachers love to help." },
+        { "lv": [2, 3], "say": "You bumped a friend by mistake. What can you say?", "a": "act:sorry", "d": ["act:yell", "act:runoff"], "labels": { "act:runoff": "run away" }, "clue": "We can say, sorry. Are you okay?" },
+        { "lv": [2, 3], "say": "Friends are playing blocks. You want to play. What can you do?", "a": "act:join", "d": ["act:grab", "act:push"], "clue": "We can ask, can I play too?" },
+        { "lv": [2, 3], "say": "The teacher is talking. What can you do?", "a": "ear", "d": ["act:yell", "act:runoff"], "labels": { "ear": "listen", "act:runoff": "run around" }, "clue": "We listen with quiet ears." },
+        { "lv": [2, 3], "say": "You have to wait for the slide. What can you do?", "a": "act:wait", "d": ["act:push", "act:yell"], "clue": "Waiting is hard. You can do it." },
+        { "lv": [3], "say": "Two friends want the same toy. What can they do?", "a": "act:turn", "d": ["act:grab", "act:push"], "clue": "Taking turns is fair." },
+        { "lv": [3], "say": "A friend is sad. What can you do?", "a": "act:hug", "d": ["act:runoff", "act:yell"], "labels": { "act:hug": "help my friend", "act:runoff": "walk away" }, "clue": "We can ask, are you okay?" },
+        { "lv": [3], "say": "You do not like a game. What can you say?", "a": "act:words", "d": ["act:throw", "act:push"], "labels": { "act:words": "no thank you" }, "clue": "We can say, no thank you." },
+        { "lv": [3], "say": "You feel upset with a friend. What can you do?", "a": "act:words", "d": ["act:throw", "act:push"], "labels": { "act:words": "use my words" }, "clue": "We can say, I do not like that." }
+      ] },
+    { "id": "ff.class.order", "skill": "ff.classroom", "engine": "sequence-sort", "mode": "order", "levels": [1, 2, 3], "rounds": 1,
+      "intro": "Taking turns has steps.", "say": "What comes first? Put the steps in order.", "build": { "type": "order" },
+      "sets": [
+        { "lv": [1, 2, 3], "order": ["act:words", "act:wait", "act:share"], "labels": { "act:words": "ask for a turn", "act:wait": "wait", "act:share": "play together" }, "clue": "Ask. Then wait. Then play." },
+        { "lv": [3], "order": ["act:hello", "act:join", "act:share"], "labels": { "act:hello": "say hello", "act:join": "ask to play", "act:share": "play together" }, "clue": "Say hello. Ask to play. Then play." }
+      ] },
+
+    { "id": "ff.dir.follow", "skill": "ff.directions", "engine": "choice-tap", "mode": "follow", "levels": [1, 2, 3],
+      "intro": "Listen with your whole body. Then tap.", "build": { "type": "follow" } },
+    { "id": "ff.dir.put", "skill": "ff.directions", "engine": "sequence-sort", "mode": "direct", "levels": [1, 2, 3], "rounds": 2,
+      "intro": "Listen. Then put things where I say.", "build": { "type": "direct" } },
+
+    { "id": "bh.trace.path", "skill": "bh.trace", "engine": "trace-path", "mode": "path", "levels": [1, 2, 3], "rounds": 2,
+      "intro": "Let's draw with one finger.", "build": { "type": "paths" } },
+    { "id": "bh.trace.dots", "skill": "bh.trace", "engine": "trace-path", "mode": "dots", "levels": [1, 2, 3], "rounds": 1,
+      "intro": "Join the dots. Start at number 1.", "build": { "type": "dots" } },
+    { "id": "bh.trace.maze", "skill": "bh.trace", "engine": "trace-path", "mode": "maze", "levels": [1, 2, 3], "rounds": 1,
+      "intro": "Help DINO walk to the berry.", "build": { "type": "maze" } },
+
+    { "id": "bh.spat.puzzle", "skill": "bh.spatial", "engine": "sequence-sort", "mode": "puzzle", "levels": [1, 2, 3], "rounds": 1, "quiet": true,
+      "intro": "Let's build a puzzle.", "say": "Tap a piece. Then tap where it goes.", "build": { "type": "puzzle" } },
+    { "id": "bh.spat.tower", "skill": "bh.spatial", "engine": "sequence-sort", "mode": "tower", "levels": [1, 2, 3], "rounds": 1, "quiet": true,
+      "intro": "Let's copy my block tower.", "say": "Build it just like mine. Start at the bottom.", "build": { "type": "tower" } },
+    { "id": "bh.spat.same", "skill": "bh.spatial", "engine": "choice-tap", "mode": "same", "levels": [1, 2, 3], "quiet": true,
+      "intro": "Look closely. Find the same one.", "build": { "type": "same" } },
+
+    { "id": "bh.create.stamp", "skill": "bh.create", "engine": "stamp-pad", "mode": "free", "levels": [1, 2, 3], "rounds": 1, "closer": true,
+      "intro": "Time to make something!", "build": { "type": "stamp" } },
+    { "id": "bh.move.break", "skill": "bh.move", "engine": "guided-action", "mode": "do", "levels": [1, 2, 3], "rounds": 1, "closer": true,
+      "intro": "Stand up! Time to move.", "build": { "type": "guided" },
+      "sets": [
+        { "id": "stomp", "steps": [
+          { "say": "Stomp, stomp, stomp like a dinosaur!", "pic": "act:stomp", "sfx": "stomp" },
+          { "say": "Now stomp very, very slowly.", "pic": "act:stomp", "sfx": "stomp" },
+          { "say": "Stomp fast! Then stop like a statue.", "pic": "act:stomp", "sfx": "stomp" }
+        ] },
+        { "id": "flap", "steps": [
+          { "say": "Flap your wings like Ptera!", "pic": "act:flap", "sfx": "ptera" },
+          { "say": "Now stand on one foot. Wobble, wobble!", "pic": "foot" },
+          { "say": "Try the other foot. You can hold a chair.", "pic": "chair" }
+        ] },
+        { "id": "stretchy", "steps": [
+          { "say": "Stretch your neck up tall like Bronto.", "pic": "act:stretch", "sfx": "bronto" },
+          { "say": "Swing your tail side to side.", "pic": "act:stomp" },
+          { "say": "Curl up small like an egg. Now hatch!", "pic": "egg", "sfx": "crack" }
+        ] },
+        { "id": "freeze", "mode": "freeze", "steps": [
+          { "say": "Dance when you hear music. Freeze when it stops!", "pic": "drum" }
+        ] }
+      ] },
+    { "id": "bh.move.silly", "skill": "bh.move", "engine": "guided-action", "mode": "silly", "levels": [1, 2, 3], "rounds": 1, "closer": true,
+      "intro": "Want to hear something silly?", "build": { "type": "guided" },
+      "sets": [
+        { "id": "sock", "steps": [
+          { "say": "One day, I put a sock on my nose.", "pic": "sock", "auto": true },
+          { "say": "Then I put a hat on my tail.", "pic": "hat", "auto": true },
+          { "say": "Ah, ah, achoo! Everything flew off!", "pic": "nose", "auto": true, "sfx": "sneeze" },
+          { "say": "Can you show me a silly face?", "pic": "face:excited" }
+        ] },
+        { "id": "roar", "steps": [
+          { "say": "I practiced my big, scary roar.", "pic": "dino", "auto": true },
+          { "say": "I took a deep, deep breath.", "pic": "act:breath", "auto": true },
+          { "say": "And out came a tiny squeak!", "pic": "mouse", "auto": true, "sfx": "squeak" },
+          { "say": "Can you do a big roar for me?", "pic": "dino" }
+        ] },
+        { "id": "cake", "steps": [
+          { "say": "I baked a cake for my friend the frog.", "pic": "cake", "auto": true },
+          { "say": "But I used mud instead of flour.", "pic": "puddle", "auto": true },
+          { "say": "Frog said, yum! Frogs love mud!", "pic": "frog", "auto": true },
+          { "say": "Can you hop like a happy frog?", "pic": "frog" }
+        ] }
+      ] }
+  ]
+}

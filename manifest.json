@@ -1,0 +1,18 @@
+{
+  "name": "DINO: a dinosaur learning adventure",
+  "short_name": "DINO",
+  "description": "A voice-led, offline-first learning adventure for young children.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#d9f2ff",
+  "theme_color": "#8fd3f4",
+  "lang": "en",
+  "categories": ["education", "kids"],
+  "icons": [
+    { "src": "assets/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
