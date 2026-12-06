@@ -452,6 +452,10 @@ export function defineTests(env) {
     const cats = Object.values(T.categories).flat();
     eq(new Set(cats).size, cats.length, 'a picture is in two categories');
     for (const L of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') ok(T.glyphs[L] && T.glyphs[L].length, `no tracing strokes for ${L}`);
+    for (const lv of [1, 2, 3]) for (const d of T.dots[lv]) {
+      ok(d.points.length <= 10, `${d.id}: dot-to-dot goes to 10`);
+      for (let i = 0; i < d.points.length; i++) for (let j = i + 1; j < d.points.length; j++) ok(Math.hypot(d.points[i][0] - d.points[j][0], d.points[i][1] - d.points[j][1]) >= 12, `${d.id}: dots ${i + 1} and ${j + 1} are too close to tell apart`);
+    }
   });
   add('content', 'stories: 4 short sentences, 3 cards in order, clear questions', () => {
     ok(cur.stories.length >= 3);

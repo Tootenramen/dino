@@ -63,7 +63,7 @@ export async function run(ctx, r, { demo = false } = {}) {
     root.append(grid);
   } else if (r.layout === 'tower') {
     const room = ctx.play.getBoundingClientRect();
-    const bh = Math.round(Math.max(24, Math.min(r.model.length > 4 ? 52 : 62, (room.height * (room.height < 380 ? 0.9 : 0.62) - 70) / r.model.length - 8)));
+    const bh = Math.round(Math.max(24, Math.min(r.model.length > 4 ? 52 : 62, (room.height * (room.height < 380 ? 0.94 : 0.62) - 52) / r.model.length - 8)));
     const model = el('div', { class: 'tower', 'aria-label': `My tower, from the bottom: ${r.model.join(', ')}` });
     for (const c of r.model) { const blk = el('div', { class: 'blk' }); blk.style.background = COLORS[c]; model.append(blk); }
     const build = el('div', { class: 'tower' });

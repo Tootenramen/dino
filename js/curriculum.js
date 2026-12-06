@@ -556,7 +556,7 @@ export function createCurriculum(data) {
       const n = grid[0] * grid[1];
       const slots = Array.from({ length: n }, (_, i) => ({ id: `c${i}`, accept: [`piece${i}`], piece: i }));
       const tray = shuffle(Array.from({ length: n }, (_, i) => i), env.rnd).map((i) => ({ id: `t${i}`, key: `piece${i}`, spec: picKey, piece: i }));
-      return [seqRound(act, { layout: 'puzzle', slots, tray, extra: { pic: picKey, cols: grid[0], rows: grid[1], ghost: env.level === 1 || !!env.support }, clue: 'Look at the shapes and colors on the piece.', key: `${picKey}${n}` })];
+      return [seqRound(act, { layout: 'puzzle', slots, tray, extra: { pic: picKey, cols: grid[0], rows: grid[1], ghost: env.level <= 2 || !!env.support }, clue: 'Look at the shapes and colors on the piece.', key: `${picKey}${n}` })];
     },
 
     tower(act, env) {
