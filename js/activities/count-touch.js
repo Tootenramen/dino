@@ -10,7 +10,16 @@ const eggs = (n) => `${numWord(n)} ${n === 1 ? 'egg' : 'eggs'}`;
 export async function run(ctx, r, { demo = false } = {}) {
   const total = r.mode === 'take' ? r.a : r.n;
   const field = el('div', { class: `count-field${total > 10 ? ' many' : ''}` });
-  field.style.setProperty('--sz', `${total <= 3 ? 150 : total <= 6 ? 128 : total <= 10 ? 108 : 96}px`);
+  // Size the objects to the space on this device: as big as fits, up to 150px.
+  const room = ctx.play.getBoundingClientRect();
+  const gap = room.width < 520 || room.height < 300 ? 10 : 24;
+  const cols = total > 10 ? 5 : Math.min(total, Math.max(2, Math.floor(room.width / 150)), 5);
+  const rows = Math.ceil(total / cols);
+  const byW = (Math.min(room.width, 900) - (cols - 1) * gap - 12) / cols;
+  const byH = (room.height * (r.ask ? 0.86 : 0.8) - 50 - (rows - 1) * gap) / rows;
+  const want = total <= 3 ? 150 : total <= 6 ? 128 : total <= 10 ? 108 : 96;
+  field.style.setProperty('--sz', `${Math.round(Math.max(40, Math.min(want, byW, byH)))}px`);
+  field.style.setProperty('--cg', `${gap}px`);
   const big = el('div', { class: 'count-say', 'aria-hidden': 'true' });
   ctx.play.append(field, big);
   const items = Array.from({ length: total }, (_, i) => {
@@ -36,7 +45,7 @@ export async function run(ctx, r, { demo = false } = {}) {
 
   const live = items.filter((b) => !b.classList.contains('gone'));
   const n = live.length;
-  let counted = 0;
+  let counted = 0; let demoing = false;
   let finish; const done = new Promise((res) => { finish = res; });
   const mark = (b) => {
     counted++;
@@ -48,14 +57,16 @@ export async function run(ctx, r, { demo = false } = {}) {
   const clear = () => { counted = 0; big.textContent = ''; live.forEach((b) => { b.classList.remove('counted'); b.querySelector('.badge')?.remove(); }); };
 
   if (demo && n >= 2) {
+    demoing = true;
     await ctx.say(ctx.line('watch'));
     for (const b of live.slice(0, 2)) { await ctx.point(b); mark(b); await ctx.say(numWord(counted)); }
-    ctx.pointOff(); clear();
+    ctx.pointOff(); clear(); demoing = false;
     await ctx.say(ctx.line('yourTurn'));
   }
 
   for (const b of live) {
     ctx.tap(b, () => {
+      if (demoing) return;
       if (b.classList.contains('counted') || counted >= n) { ctx.sfx('tap'); return; }   // one touch each
       mark(b);
       ctx.say(numWord(counted));
@@ -72,8 +83,8 @@ export async function run(ctx, r, { demo = false } = {}) {
   await ctx.say(`${cap(numWord(n))}! ${cap(numWord(n))} in all.`);
   if (!r.ask) return ctx.usedHelp() ? 'retry' : 'independent';
 
-  field.style.setProperty('--sz', '58px');
-  field.style.gap = '8px';
+  field.style.setProperty('--sz', `${room.height < 380 ? 30 : 58}px`);
+  field.style.setProperty('--cg', '8px');
   live.forEach((b) => { b.disabled = true; });
   ctx.guide('idle');
   return choose(ctx, { say: 'How many?', options: r.options, answer: `N:${n}`, quiet: true, clue: `We counted ${numWord(n)}.`, labels: null }, ctx.play);

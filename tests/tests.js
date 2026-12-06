@@ -2,7 +2,7 @@
 // and in Node via tools/run-tests.mjs (everything that does not need a browser).
 import { seeded, dayKey, addDays, daysBetween, shuffle } from '../js/utils.js';
 import { KEY, SCHEMA, defaultState, validate, migrate, repair, parseState, createStore, makeBackup, readBackup } from '../js/storage.js';
-import { newRecord, recordOutcome, meetsBar, scheduleReview, statusOf, buildPlan, chooseActivity, pickForLand, nextLand, REVIEW_DAYS } from '../js/adaptive.js';
+import { newRecord, recordOutcome, meetsBar, scheduleReview, statusOf, buildPlan, chooseActivity, pickForLand, nextLand, earnedLand, landProgress, UNLOCK_NEED, REVIEW_DAYS } from '../js/adaptive.js';
 import { createCurriculum } from '../js/curriculum.js';
 
 const results = [];
@@ -272,6 +272,20 @@ export function defineTests(env) {
     eq(nextLand(p), 'ww'); p.lands.push('ww'); eq(nextLand(p), 'ff'); p.lands.push('ff', 'bh'); eq(nextLand(p), null);
   });
 
+  add('planner', 'a new land is EARNED: it wakes only after enough finished activities in the newest land', () => {
+    const p = freshProfile();
+    eq(earnedLand(p), null, 'nothing earned at the start');
+    p.explored.ll = UNLOCK_NEED - 1;
+    eq(earnedLand(p), null, 'one short is not enough');
+    eq(landProgress(p).have, UNLOCK_NEED - 1);
+    p.explored.ll = UNLOCK_NEED;
+    eq(earnedLand(p), 'nn');
+    p.lands.push('nn');
+    eq(earnedLand(p), null, 'the next land needs work in the newest land, not old credit');
+    p.explored.nn = UNLOCK_NEED; eq(earnedLand(p), 'ww');
+    p.lands.push('ww', 'ff', 'bh'); p.explored.bh = 99; eq(earnedLand(p), null, 'all lands open');
+  });
+
   // ------------------------------------------------------------ content
   const ENGINE_IDS = ['choice-tap', 'count-touch', 'trace-path', 'sequence-sort', 'name-builder', 'guided-action', 'stamp-pad'];
   const scored = (a) => !(a.engine === 'stamp-pad' || (a.engine === 'guided-action' && a.mode !== 'breath'));
@@ -455,7 +469,7 @@ export function defineTests(env) {
     for (const cat of ['greetings', 'encouragement', 'celebrations', 'redirects', 'help', 'idle', 'breaks', 'goodbyes']) {
       ok(L[cat].length >= 8, `${cat} has ${L[cat].length}`);
       eq(new Set(L[cat]).size, L[cat].length, `${cat} has repeats`);
-      for (const line of L[cat]) for (const sentence of line.split(/(?<=[.!?])\s+/)) ok(sentence.split(/\s+/).length <= 8, `too long: "${sentence}"`);
+      for (const line of L[cat]) for (const sentence of (line.match(/[^.!?]+[.!?]*/g) || [])) ok(sentence.trim().split(/\s+/).length <= 8, `too long: "${sentence}"`);
     }
     ok(Object.keys(env.data.lines).includes('en'), 'keyed by locale');
     for (const s of Object.keys(T.onsetLetter)) ok(L.sounds[s], `no spoken sound for ${s}`);

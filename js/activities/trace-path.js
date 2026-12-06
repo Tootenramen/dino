@@ -57,7 +57,7 @@ export async function run(ctx, r, { demo = false } = {}) {
   const nextDot = svg.querySelector('.next-dot');
   const demoDot = svg.querySelector('.demo-dot');
 
-  let si = 0; let ci = 0; let misses = 0; let drawing = false; let over = false;
+  let si = 0; let ci = 0; let misses = 0; let drawing = false; let over = false; let demoing = false;
   const reached = strokes.map(() => []);
   let finish; const done = new Promise((res) => { finish = res; });
   const next = () => (si < strokes.length ? strokes[si][ci] : null);
@@ -65,7 +65,7 @@ export async function run(ctx, r, { demo = false } = {}) {
 
   function advance() {
     const p = next();
-    if (!p || over) return;
+    if (!p || over || demoing) return;
     reached[si].push(p);
     prog[si].setAttribute('points', pts(reached[si]));
     if (dotsMode) { svg.querySelector(`.dot[data-i="${ci}"] circle`)?.setAttribute('fill', '#3fae52'); ctx.sfx('count', ci + 1); } else if (ci % 3 === 0) ctx.sfx('tap');
@@ -100,10 +100,12 @@ export async function run(ctx, r, { demo = false } = {}) {
   ctx.onHelp(() => { nextDot.classList.add('glow-dot'); ctx.say(['Start at the green dot.', 'Go slow and steady.']); });
   await ctx.instruct(r.say);
   if (demo) {
+    demoing = true;
     await ctx.say(ctx.line('watch'));
     demoDot.setAttribute('visibility', 'visible');
     for (const s of strokes) for (const p of s) { demoDot.setAttribute('cx', p[0]); demoDot.setAttribute('cy', p[1]); await ctx.sleep(ctx.reduced ? 15 : dotsMode ? 380 : 85); }
     demoDot.setAttribute('visibility', 'hidden');
+    demoing = false;
     await ctx.say(ctx.line('yourTurn'));
   }
   ctx.idle(dotsMode ? 'Tap the next number.' : 'Follow the path. Start at the green dot.', () => nextDot.classList.add('glow-dot'));

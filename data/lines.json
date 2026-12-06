@@ -53,6 +53,12 @@
       "Bye for now, {name}!", "See you next time, friend!", "I had fun with you today.", "Sleep tight, Dino Valley!",
       "Come back soon. I will be here.", "Thanks for playing with me!", "What a good day. Bye bye!", "Wave goodbye with me!"
     ],
+    "keepGoing": [
+      "Almost there! Let's finish this one.", "You can do it! One more try?", "Don't stop now. The pebble is close!",
+      "I believe in you. Let's keep going!", "We are so close, {name}!", "Let's finish together. Then we rest.",
+      "Just a little more. You've got this!", "The nest wants this pebble. Keep going!"
+    ],
+    "earned": ["You earned it! A new land woke up!", "You did the work. Look what woke up!", "Wow! You woke up a new land!"],
     "pebble": ["You earned a story pebble!", "A new pebble for the nest!", "Plop! One more pebble.", "Here is your pebble!"],
     "switch": ["Let's try a different game.", "That one was tricky. Let's switch.", "Good trying! Time for something new."],
     "tripped": ["Oops, DINO tripped over a pebble! Let's try another game!"],

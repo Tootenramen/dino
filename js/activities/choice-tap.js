@@ -25,7 +25,7 @@ export async function choose(ctx, r, host, { demo = false } = {}) {
     return b;
   });
 
-  let selected = null; let misses = 0; let step = 0; let locked = false;
+  let selected = null; let misses = 0; let step = 0; let locked = false; let demoing = false;
   let finish; const done = new Promise((res) => { finish = res; });
   const target = () => btns.find((b) => b.dataset.spec === (r.seq ? r.seq[step] : r.answer));
   const select = (b) => { selected = b; btns.forEach((x) => x.classList.toggle('sel', x === b)); confirm.hidden = !b; };
@@ -67,17 +67,18 @@ export async function choose(ctx, r, host, { demo = false } = {}) {
 
   for (const b of btns) {
     ctx.tap(b, () => {
-      if (locked || b.classList.contains('dim')) return;
+      if (locked || demoing || b.classList.contains('dim')) return;
       if (r.seq || b.classList.contains('glow') || selected === b) return commit(b);
       select(b);
       if (r.quiet) ctx.sfx('pop'); else ctx.say(ctx.label(b.dataset.spec, r.labels));
     }, { answer: true });
   }
-  ctx.tap(confirm, () => { if (selected) commit(selected); }, { answer: true });
+  ctx.tap(confirm, () => { if (selected && !demoing) commit(selected); }, { answer: true });
   ctx.onHelp(() => ctx.say([ctx.line('help'), r.clue]));
 
   await ctx.instruct(r.say);
   if (demo && !r.any) {
+    demoing = true; select(null);       // taps wait while DINO shows how
     await ctx.say(ctx.line('watch'));
     const wrong = btns.find((b) => b !== target());
     if (wrong && Math.random() < 0.4) {
@@ -87,6 +88,7 @@ export async function choose(ctx, r, host, { demo = false } = {}) {
     }
     await ctx.point(target()); ctx.sfx('pop'); target().classList.add('glow');
     ctx.pointOff();
+    demoing = false;
     await ctx.say(ctx.line('yourTurn'));
   }
   startIdle();

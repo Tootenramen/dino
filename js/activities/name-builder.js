@@ -26,7 +26,7 @@ export async function run(ctx, r, { demo = false } = {}) {
     return b;
   });
 
-  let misses = 0; let glowUsed = false;
+  let misses = 0; let glowUsed = false; let demoing = false;
   let finish; const done = new Promise((res) => { finish = res; });
   const nextIndex = () => slots.findIndex((s) => !s.dataset.done);
   const markNext = () => slots.forEach((s, i) => s.classList.toggle('next', i === nextIndex()));
@@ -50,7 +50,7 @@ export async function run(ctx, r, { demo = false } = {}) {
   for (const t of tiles) {
     ctx.tap(t, async () => {
       const i = nextIndex();
-      if (i === -1 || t.classList.contains('used')) return;
+      if (i === -1 || demoing || t.classList.contains('used')) return;
       if (t.dataset.c === chars[i]) return place(t);
       misses++;
       t.classList.add('shake'); setTimeout(() => t.classList.remove('shake'), 400);
@@ -62,10 +62,12 @@ export async function run(ctx, r, { demo = false } = {}) {
   markNext();
   await ctx.instruct(r.say);
   if (demo && rightTile()) {
+    demoing = true;
     await ctx.say(ctx.line('watch'));
     const t = rightTile();
     await ctx.point(t); await ctx.point(slots[nextIndex()]);
-    place(t); ctx.pointOff();
+    if (nextIndex() >= 0 && !t.classList.contains('used')) place(t);
+    ctx.pointOff(); demoing = false;
     await ctx.say(ctx.line('yourTurn'));
   }
   if (nextIndex() === -1) return done;

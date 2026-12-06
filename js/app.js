@@ -4,11 +4,11 @@ import { el, dayKey, pick } from './utils.js';
 import { initState, getState, profile, settings, update, storeInfo } from './state.js';
 import { initAudio, unlockAudio, sfx, stopMusic } from './audio.js';
 import * as speech from './speech.js';
-import { initAccessibility, onTap } from './accessibility.js';
+import { initAccessibility, onTap, setDebounce } from './accessibility.js';
 import { characterSVG, landSVG } from './characters.js';
 import { optionHTML, ICONS } from './art.js';
 import { loadData, createCurriculum } from './curriculum.js';
-import { buildPlan, pickForLand, nextLand } from './adaptive.js';
+import { buildPlan, pickForLand, earnedLand, landProgress, newRecord } from './adaptive.js';
 import { runActivity } from './runner.js';
 import { runOnboarding } from './onboarding.js';
 import { showHatchery, hatchBaby } from './rewards.js';
@@ -149,6 +149,7 @@ async function runDay() {
     const result = await runActivity(kit, item);
     if (result === 'aborted') return valley();
     update((st) => { st.profiles[st.active].session.index++; });   // 'error' skips to a different game
+    if (result === 'done' && !(await celebrateEarned())) return;
     const i = profile().session.index;
     if (i < profile().session.plan.length && i % 2 === 0) { if (!(await sillyBeat())) return; }
   }
@@ -156,7 +157,7 @@ async function runDay() {
 }
 
 function dayComplete() {
-  let babyIndex = -1; let woke = null;
+  let babyIndex = -1;
   update((st) => {
     const pr = st.profiles[st.active];
     const sess = pr.session;
@@ -165,18 +166,15 @@ function dayComplete() {
     sess.lastLands = [...new Set(sess.plan.map((it) => kit.cur.skill(it.skill)?.land).filter(Boolean))];
     sess.lastCloser = sess.plan[sess.plan.length - 1]?.act || '';
     babyIndex = hatchBaby(pr, dayKey());
-    if (!sess.extra) {
-      sess.count = (sess.count || 0) + 1;
-      woke = nextLand(pr);
-      if (woke) pr.lands.push(woke);
-    }
+    if (!sess.extra) sess.count = (sess.count || 0) + 1;
   });
-  hatchery({ celebrate: { babyIndex, woke } });
+  hatchery({ celebrate: { babyIndex } });
 }
 
 async function runLand(landId) {
   const item = pickForLand(kit.cur, profile(), landId);
-  await runActivity(kit, item);
+  const result = await runActivity(kit, item);
+  if (result === 'done' && !(await celebrateEarned())) return;
   valley();
 }
 
@@ -241,19 +239,29 @@ function setup() {
   kit.setHome(() => {});
 }
 
-const LAND_POS = { ll: [14, 31], nn: [36, 18], ww: [62, 19], ff: [85, 32], bh: [78, 60] };
+const LAND_POS = {
+  l: { ll: [14, 31], nn: [36, 18], ww: [62, 19], ff: [85, 32], bh: [78, 60] },   // landscape (matches styles.css)
+  p: { ll: [24, 12], nn: [74, 17], ww: [28, 33], ff: [76, 40], bh: [48, 55] },   // portrait
+};
 
-function valleyBackground(p) {
-  // Footprint trail between the lands, in unlock order. Explored steps are darker.
+/** Footprint trail between the lands. Each finished activity fills one footprint toward the next land. */
+function trail(p, pos, cls) {
+  const prog = landProgress(p);
   const steps = [];
   for (let i = 0; i < LAND_ORDER.length - 1; i++) {
-    const a = LAND_POS[LAND_ORDER[i]]; const b = LAND_POS[LAND_ORDER[i + 1]];
-    const walked = p.lands.includes(LAND_ORDER[i + 1]) && (p.explored[LAND_ORDER[i]] || 0) > 0;
-    for (let k = 1; k < 6; k++) {
-      const x = a[0] + ((b[0] - a[0]) * k) / 6; const y = a[1] + ((b[1] - a[1]) * k) / 6 + (k % 2 ? 1.2 : -1.2);
-      steps.push(`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="1.1" ry="1.7" fill="${walked ? '#8a5a2b' : '#ffffff'}" opacity="${walked ? 0.75 : 0.55}"/>`);
+    const a = pos[LAND_ORDER[i]]; const b = pos[LAND_ORDER[i + 1]];
+    const filled = p.lands.includes(LAND_ORDER[i + 1]) ? prog.need : LAND_ORDER[i] === prog.from ? prog.have : 0;
+    for (let k = 1; k <= prog.need; k++) {
+      const t = k / (prog.need + 1);
+      const x = a[0] + (b[0] - a[0]) * t; const y = a[1] + (b[1] - a[1]) * t + (k % 2 ? 1.2 : -1.2);
+      const on = k <= filled;
+      steps.push(`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="1.1" ry="1.7" fill="${on ? '#8a5a2b' : '#ffffff'}" opacity="${on ? 0.8 : 0.55}"/>`);
     }
   }
+  return `<svg class="valley-bg ${cls}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${steps.join('')}</svg>`;
+}
+
+function valleyBackground(p) {
   return `<svg class="valley-bg" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <circle cx="900" cy="80" r="56" fill="#f7d154"/><circle cx="900" cy="80" r="76" fill="#f7d154" opacity=".25"/>
       <g fill="#fff" opacity=".9"><ellipse cx="180" cy="70" rx="70" ry="22"/><ellipse cx="230" cy="54" rx="46" ry="22"/><ellipse cx="560" cy="50" rx="60" ry="18"/></g>
@@ -263,8 +271,24 @@ function valleyBackground(p) {
       <path d="M40 300 q120 60 60 140 q-50 80 120 150" fill="none" stroke="#8fd3f4" stroke-width="26" stroke-linecap="round" opacity=".85"/>
       <g fill="#f48fb1"><circle cx="330" cy="470" r="7"/><circle cx="700" cy="520" r="7"/><circle cx="560" cy="440" r="6"/></g>
       <g fill="#fff"><circle cx="420" cy="540" r="6"/><circle cx="860" cy="470" r="6"/><circle cx="130" cy="560" r="6"/></g>
-    </svg>
-    <svg class="valley-bg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${steps.join('')}</svg>`;
+    </svg>${trail(p, LAND_POS.l, 'trail-l')}${trail(p, LAND_POS.p, 'trail-p')}`;
+}
+
+/** If the newest land's work is done, wake the next land and celebrate it. Resolves false if the screen was left. */
+async function celebrateEarned() {
+  const woke = earnedLand(profile());
+  if (!woke) return true;
+  update((s) => { s.profiles[s.active].lands.push(woke); });
+  const land = kit.cur.land(woke);
+  const id = kit.enter();
+  const art = el('div', { class: 'splash-dino', 'aria-hidden': 'true', html: landSVG(woke) });
+  const host = el('div', { 'aria-hidden': 'true', html: characterSVG(land.host, 'happy') });
+  host.style.width = 'min(24vh, 26vw, 180px)';
+  kit.show(el('div', { class: 'screen' }, art, host));
+  kit.sfx('cheer');
+  await kit.say([kit.line('earned'), `${land.name}!`, land.hello]);
+  kit.sfx(land.host);
+  return kit.alive(id);
 }
 
 function valley({ greet = false } = {}) {
@@ -277,7 +301,7 @@ function valley({ greet = false } = {}) {
   for (const land of kit.cur.lands) {
     const open = p.lands.includes(land.id);
     const b = el('button', { class: `land${open ? '' : ' locked'}`, type: 'button', 'aria-label': `${land.name}${open ? '' : ', still sleeping'}`, html: landSVG(land.id) });
-    b.style.left = `${LAND_POS[land.id][0]}%`; b.style.top = `${LAND_POS[land.id][1]}%`;
+    b.dataset.land = land.id;
     if (open) b.append(el('div', { class: 'host', 'aria-hidden': 'true', html: characterSVG(land.host, 'idle') }));
     onTap(b, () => {
       if (!kit.alive(id)) return;
@@ -345,7 +369,20 @@ async function boot() {
   if (storeInfo().recovered) console.warn('[DINO] saved progress was damaged and has been reset. A copy was kept under dino.app.v1.corrupt.');
   window.addEventListener('error', (e) => console.error('[DINO] error:', e.error || e.message));
   splash();
-  window.__dino = { kit, getState };   // handy for manual testing in DevTools; holds no secrets
+  // Developer hooks for manual testing in DevTools. They hold no secrets.
+  //   __dino.play('nn.count.touch', 2)  runs one activity at a level
+  //   __dino.fast()                     removes speech pauses and tap debouncing
+  window.__dino = {
+    kit, getState,
+    fast() { speech.setFast(true); setDebounce(false); },
+    async play(actId, level = 1) {
+      const act = kit.cur.activity(actId);
+      update((s) => { const p = s.profiles[s.active]; const r = p.skills[act.skill] || (p.skills[act.skill] = newRecord()); r.level = level; r.attempts = Math.max(1, r.attempts); r.support = false; });
+      const result = await runActivity(kit, { slot: 'test', skill: act.skill, act: actId });
+      valley();
+      return result;
+    },
+  };
 }
 
 boot();

@@ -203,7 +203,7 @@ export function openParent(kit) {
       <label for="ct-end">When the Dino Day is finished</label>
       <select id="ct-end" data-act="setting-str" data-k="ending"><option value="nap"${s.ending === 'nap' ? ' selected' : ''}>DINO naps (the Hatchery stays open)</option><option value="free"${s.ending === 'free' ? ' selected' : ''}>Keep playing freely</option></select>
       <div class="pc-row"><button class="btn" data-act="bonus"${p.session.done && !(p.session.bonus > 0) ? '' : ' disabled'}>Unlock a Bonus Adventure (+5)</button><span class="s">${p.session.done ? (p.session.bonus > 0 ? 'Bonus is unlocked for today.' : 'Today is finished. This wakes DINO for one more round.') : 'Available after today\'s Dino Day is finished.'}</span></div>
-      <div class="pc-row"><button class="btn alt" data-act="unlock"${nextLand(p) ? '' : ' disabled'}>Wake up the next land now</button><span class="s">Lands normally wake one per finished Dino Day. Open: ${p.lands.map((l) => esc(kit.cur.land(l).name)).join(', ')}.</span></div>
+      <div class="pc-row"><button class="btn alt" data-act="unlock"${nextLand(p) ? '' : ' disabled'}>Wake up the next land now</button><span class="s">Lands are earned: each one wakes after 5 finished activities in the newest open land (the footprint trail on the map shows progress). Leaving an activity early earns nothing. Open: ${p.lands.map((l) => esc(kit.cur.land(l).name)).join(', ')}.</span></div>
       <h2>Sound and voice</h2>
       <label>Narration volume</label>${range('narrationVol', 0, 1, 0.05)}
       <label>Sound effects volume</label>${range('sfxVol', 0, 1, 0.05)}

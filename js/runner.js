@@ -154,7 +154,16 @@ export async function runActivity(kit, item) {
 
     let abort; const aborted = new Promise((res) => { abort = res; });
     let fail; const failed = new Promise((_, rej) => { fail = rej; });
-    kit.setHome(() => abort('aborted'));
+    // Leaving early never earns the pebble. The first tap on Home gets a playful
+    // "keep going!" from DINO; a second tap really goes home (he can always stop).
+    let nudged = false;
+    kit.setHome(() => {
+      if (nudged) return abort('aborted');
+      nudged = true;
+      ctx.guide('encouraging');
+      kit.sfx('dino');
+      kit.say(kit.line('keepGoing'));
+    });
     onError = (e) => fail(e.error || new Error(e.message));
     onReject = (e) => fail(e.reason instanceof Error ? e.reason : new Error(String(e.reason)));
     window.addEventListener('error', onError);
@@ -202,7 +211,7 @@ export async function runActivity(kit, item) {
         const p = s.profiles[s.active];
         const rec = p.skills[skill.id] || (p.skills[skill.id] = newRecord());
         if (tracked) scheduleReview(rec, day, nInd > 0 && !stop);
-        p.explored[land.id] = (p.explored[land.id] || 0) + 1;
+        if (!act.closer || p.lands.includes(land.id)) p.explored[land.id] = (p.explored[land.id] || 0) + 1;
         p.rewards.pebbles++;
         p.history.push({ d: day, skill: skill.id, act: act.id, f: cur.formatOf(act), lv: level, n: played, ind: nInd, help: nHelped });
         if (p.history.length > 400) p.history = p.history.slice(-400);

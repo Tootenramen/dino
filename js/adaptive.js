@@ -218,3 +218,20 @@ export function pickForLand(cur, profile, landId, rnd = Math.random, prevEngine 
 export function nextLand(profile) {
   return LAND_ORDER.find((l) => !profile.lands.includes(l)) || null;
 }
+
+/** Lands are earned: finish this many activities in the newest open land to wake the next one. */
+export const UNLOCK_NEED = 5;
+
+/** Progress toward the next land: { from, next, have, need }. next is null when all are open. */
+export function landProgress(profile) {
+  const next = nextLand(profile);
+  const open = LAND_ORDER.filter((l) => profile.lands.includes(l));
+  const from = open[open.length - 1] || 'll';
+  return { from, next, have: Math.min(UNLOCK_NEED, (profile.explored && profile.explored[from]) || 0), need: UNLOCK_NEED };
+}
+
+/** The land that has just been earned, or null. Leaving an activity early earns nothing. */
+export function earnedLand(profile) {
+  const pr = landProgress(profile);
+  return pr.next && pr.have >= pr.need ? pr.next : null;
+}

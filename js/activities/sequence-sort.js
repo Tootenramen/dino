@@ -19,7 +19,8 @@ export async function run(ctx, r, { demo = false } = {}) {
   let pz = 0;
   if (r.layout === 'puzzle') {
     const box = ctx.play.getBoundingClientRect();
-    pz = Math.round(Math.max(210, Math.min(box.height * 0.62, box.width * 0.5, 340)));
+    const side = box.height < 380;   // short screens put the tray beside the puzzle
+    pz = Math.round(Math.max(150, Math.min(side ? box.height * 0.92 : box.height * 0.5, side ? box.width * 0.48 : box.width * 0.9, 340)));
   }
 
   // ---- slots, by layout
@@ -38,7 +39,7 @@ export async function run(ctx, r, { demo = false } = {}) {
     root.append(row);
   } else if (r.layout === 'row') {
     const row = el('div', { class: 'slots' });
-    row.style.setProperty('--tile', '96px'); row.style.gap = '10px';
+    row.style.setProperty('--tile', 'clamp(46px, 12.5vmin, 96px)'); row.style.gap = 'clamp(4px, 1.2vmin, 10px)';
     for (const s of r.slots) {
       if (s.fixed) row.append(el('div', { class: 'slot fixed', html: optionHTML(s.show), 'aria-label': name(s.show) }));
       else row.append(mkSlot(s));
@@ -61,7 +62,8 @@ export async function run(ctx, r, { demo = false } = {}) {
     for (const s of r.slots) grid.append(mkSlot(s, 'slot', `puzzle spot ${s.piece + 1}`));
     root.append(grid);
   } else if (r.layout === 'tower') {
-    const bh = r.model.length > 4 ? 52 : 62;
+    const room = ctx.play.getBoundingClientRect();
+    const bh = Math.round(Math.max(24, Math.min(r.model.length > 4 ? 52 : 62, (room.height * (room.height < 380 ? 0.9 : 0.62) - 70) / r.model.length - 8)));
     const model = el('div', { class: 'tower', 'aria-label': `My tower, from the bottom: ${r.model.join(', ')}` });
     for (const c of r.model) { const blk = el('div', { class: 'blk' }); blk.style.background = COLORS[c]; model.append(blk); }
     const build = el('div', { class: 'tower' });
@@ -82,13 +84,13 @@ export async function run(ctx, r, { demo = false } = {}) {
   const tiles = r.tray.map((t) => {
     const isPiece = r.layout === 'puzzle';
     const b = el('button', { class: `tile${isPiece ? ' piece' : ''}`, type: 'button', 'aria-label': isPiece ? `puzzle piece ${t.piece + 1}` : name(t.spec), html: isPiece ? pieceSVG(X.pic, t.piece, X.cols, X.rows) : optionHTML(t.spec) });
-    if (isPiece) { b.style.width = `${Math.round(pz / X.cols)}px`; b.style.height = `${Math.round(pz / X.rows)}px`; }
-    if (r.layout === 'tower') b.style.setProperty('--tile', '100px');
+    if (isPiece) { b.style.width = `${Math.round((pz / X.cols) * 0.85)}px`; b.style.height = `${Math.round((pz / X.rows) * 0.85)}px`; }
+    if (r.layout === 'tower') b.style.setProperty('--tile', 'clamp(62px, 14vmin, 100px)');
     tray.append(b);
     return { ...t, el: b, placed: false };
   });
 
-  let selected = null; let step = 0; let misses = 0; let glowUsed = false; let over = false;
+  let selected = null; let step = 0; let misses = 0; let glowUsed = false; let over = false; let demoing = false;
   let finish; const done = new Promise((res) => { finish = res; });
   const select = (t) => { selected = t; tiles.forEach((x) => x.el.classList.toggle('sel', x === t)); };
   const canPlace = (t, id) => {
@@ -129,13 +131,14 @@ export async function run(ctx, r, { demo = false } = {}) {
     glowUsed = true;
     const move = [...slots.keys()].some((id) => canPlace(t, id)) ? { t, s: [...slots.values()].find((s) => canPlace(t, s.def.id)) } : firstMove();
     select(null);
+    clearGlow();
     if (move) { move.t.el.classList.add('glow'); move.s.el.classList.add('glow'); }
     await ctx.miss(2);
   }
 
   for (const t of tiles) {
     ctx.tap(t.el, () => {
-      if (over || t.placed) return;
+      if (over || demoing || t.placed) return;
       if (selected === t) { select(null); return; }
       select(t);
       if (r.quiet) ctx.sfx('pop'); else ctx.say(ctx.label(t.spec, r.labels));
@@ -143,7 +146,7 @@ export async function run(ctx, r, { demo = false } = {}) {
   }
   for (const s of slots.values()) {
     ctx.tap(s.el, () => {
-      if (over) return;
+      if (over || demoing) return;
       if (!selected) {
         if (s.def.show && !r.quiet) ctx.say(ctx.label(s.def.show, r.labels)); else { ctx.sfx('tap'); tray.classList.remove('pulse'); void tray.offsetWidth; tray.classList.add('pulse'); }
         return;
@@ -158,11 +161,12 @@ export async function run(ctx, r, { demo = false } = {}) {
   if (demo) {
     const m = firstMove();
     if (m) {
+      demoing = true; select(null);
       await ctx.say(ctx.line('watch'));
       await ctx.point(m.t.el); m.t.el.classList.add('sel'); ctx.sfx('pop');
       await ctx.point(m.s.el); m.s.el.classList.add('glow');
       await ctx.sleep(400);
-      m.t.el.classList.remove('sel'); ctx.pointOff();
+      m.t.el.classList.remove('sel'); clearGlow(); ctx.pointOff(); demoing = false;
       await ctx.say(ctx.line('yourTurn'));
     }
   }

@@ -1,6 +1,8 @@
 // accessibility.js: touch guards, tap debouncing and motion preferences.
 const pointers = new Map();     // pointerId -> time it went down
-let lastAnswerTap = 0;
+let lastAnswerTap = -1e9;
+let debounce = true;            // tests can switch this off
+export function setDebounce(on) { debounce = !!on; }
 
 const inChildArea = (target) => !!(target && target.closest && target.closest('#app'));
 
@@ -28,12 +30,12 @@ export function palmDown() {
  * answer: true uses a shared 400ms debounce so an excited double tap never skips ahead.
  */
 export function onTap(node, fn, { answer = false, gap } = {}) {
-  let last = 0;
+  let last = -1e9;
   node.addEventListener('click', (e) => {
     if (palmDown()) return;
     const now = performance.now();
     const need = gap ?? (answer ? 400 : 250);
-    if (now - (answer ? lastAnswerTap : last) < need) return;
+    if (debounce && now - (answer ? lastAnswerTap : last) < need) return;
     if (answer) lastAnswerTap = now; else last = now;
     fn(e);
   });

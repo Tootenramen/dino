@@ -116,7 +116,6 @@ export function showHatchery(kit, { celebrate = null, onLeave }) {
     if (eggBtn) { eggBtn.innerHTML = babySVG(r); eggBtn.classList.remove('egg'); eggBtn.classList.add('new'); delete eggBtn.dataset.egg; }
     chirpFor(celebrate.babyIndex);
     await kit.say(`This is ${r.name}!`);
-    if (celebrate.woke && kit.alive(id)) await kit.say(kit.line('newLand'));
     if (!kit.alive(id)) return;
     if (settings().ending === 'nap') {
       kit.sfx('yawn');

@@ -11,6 +11,8 @@ let tables = { sounds: {}, letters: {}, say: {} };
 let names = { display: 'Friend', spoken: 'Friend' };
 let replayParts = null;
 let unlocked = false;
+let fast = false;               // test mode: no reading pauses
+export function setFast(on) { fast = !!on; }
 
 export function initSpeech(opts) {
   getSettings = opts.getSettings;
@@ -78,7 +80,8 @@ export function render(text) {
   return { caption, spoken };
 }
 
-const sentences = (text) => String(text).split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter(Boolean);
+// Split into sentences without regex lookbehind, which older Safari does not support.
+export const sentences = (text) => (String(text).match(/[^.!?]+[.!?]*/g) || []).map((s) => s.trim()).filter(Boolean);
 
 function speakOne(spoken, my) {
   return new Promise((resolve) => {
@@ -121,9 +124,9 @@ export async function say(parts, opts = {}) {
       const r = render(sentence);
       if (!opts.noCaption) onCaption(r.caption);
       if (canSpeak) await speakOne(r.spoken, my);
-      else await wait(Math.min(2600, 500 + r.caption.length * 45));   // reading time for captions
+      else if (!fast) await wait(Math.min(2600, 500 + r.caption.length * 45));   // reading time for captions
       if (my !== token) return false;
-      await wait(canSpeak ? 400 : 150);
+      await wait(fast ? 0 : canSpeak ? 400 : 150);
     }
   }
   return my === token;
