@@ -1,10 +1,11 @@
 // DINO service worker: offline-first, cache-first, subpath-safe.
 // Bump VERSION whenever any file in PRECACHE changes.
-const VERSION = 'dino-cache-v1';
+const VERSION = 'dino-cache-v2';
 const PRECACHE = [
   './',
   './index.html',
   './styles.css',
+  './theme.css',
   './manifest.json',
   './assets/icons/icon.svg',
   './assets/icons/icon-192.png',
@@ -22,6 +23,7 @@ const PRECACHE = [
   './js/audio.js',
   './js/backup.js',
   './js/characters.js',
+  './js/clipkey.js',
   './js/curriculum.js',
   './js/onboarding.js',
   './js/parent.js',
@@ -74,7 +76,10 @@ self.addEventListener('fetch', (event) => {
       const cache = await caches.open(VERSION);
       const hit = await cache.match(req, { ignoreSearch: true });
       if (hit) return hit;
-      return await fetch(req);
+      const res = await fetch(req);
+      // Recorded voices are cached the first time they are heard, so they work offline later.
+      if (res.ok && /\/audio\/.+\.(mp3|json)$/.test(url.pathname)) cache.put(req, res.clone());
+      return res;
     } catch (err) {
       // Offline fallback: the app shell for page loads, a clear error otherwise.
       if (req.mode === 'navigate') {
@@ -83,5 +88,25 @@ self.addEventListener('fetch', (event) => {
       }
       return new Response('Offline and not cached.', { status: 504, headers: { 'Content-Type': 'text/plain' } });
     }
+  })());
+});
+
+// The app asks once, while online, to keep every recorded voice for offline play.
+self.addEventListener('message', (event) => {
+  if (!event.data || event.data.type !== 'warm-audio') return;
+  event.waitUntil((async () => {
+    try {
+      const cache = await caches.open(VERSION);
+      const res = await fetch(abs('./audio/manifest.json'), { cache: 'no-cache' });
+      if (!res.ok) return;
+      await cache.put(abs('./audio/manifest.json'), res.clone());
+      const keys = Object.keys(await res.json());
+      for (let i = 0; i < keys.length; i += 6) {
+        await Promise.all(keys.slice(i, i + 6).map(async (k) => {
+          const u = abs('./audio/' + k + '.mp3');
+          if (!(await cache.match(u))) { try { const r = await fetch(u); if (r.ok) await cache.put(u, r); } catch { /* offline: try next launch */ } }
+        }));
+      }
+    } catch { /* never break the app */ }
   })());
 });

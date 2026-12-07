@@ -1,0 +1,87 @@
+/* theme.css: the Apple-clean, Leapfrog-warm skin. Loaded after styles.css, so it only restyles. */
+:root {
+  --ink: #26324a; --paper: #fffaf0; --card: #ffffff; --line: #e6ebf5;
+  --sky1: #7cc7ff; --sky2: #eaf6ff; --go: #34c759; --go-d: #1f9d43; --warm: #ff7a59; --sun: #ffd23f;
+  --r: 34px; --blue: #2f7df6;
+  --shadow: 0 2px 4px rgba(38, 50, 74, .06), 0 14px 34px rgba(38, 50, 74, .14);
+  --shadow-up: 0 4px 8px rgba(38, 50, 74, .08), 0 22px 44px rgba(38, 50, 74, .2);
+  font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", "Avenir Next Rounded", "Trebuchet MS", system-ui, sans-serif;
+}
+#app { background: radial-gradient(120% 70% at 50% 0%, #bfe6ff 0%, #e6f5ff 45%, #f4fbe9 100%); }
+#bar { padding: 10px 18px; }
+.ctl {
+  background: rgba(255, 255, 255, .72); -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .9) inset, var(--shadow); border: 1px solid rgba(255, 255, 255, .8);
+  transition: transform .22s cubic-bezier(.34, 1.56, .64, 1), box-shadow .2s;
+}
+.ctl:active, .ctl.pressed { transform: scale(.9); box-shadow: var(--shadow); }
+.ctl-big { background: linear-gradient(180deg, #5aa2ff, #2f7df6); border-color: rgba(255, 255, 255, .4); }
+#caption {
+  background: rgba(255, 255, 255, .78); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(38, 50, 74, .06); font-weight: 700; letter-spacing: .1px; color: var(--ink);
+}
+
+/* big buttons: glossy, springy */
+.big-btn {
+  background: linear-gradient(180deg, #55d97a, var(--go) 55%, #2bb04f);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .55) inset, 0 10px 0 var(--go-d), 0 18px 34px rgba(31, 157, 67, .38);
+  transition: transform .2s cubic-bezier(.34, 1.56, .64, 1), box-shadow .2s;
+}
+.big-btn:active { transform: translateY(7px) scale(.98); box-shadow: 0 1px 0 rgba(255, 255, 255, .4) inset, 0 3px 0 var(--go-d), 0 8px 16px rgba(31, 157, 67, .3); }
+.big-btn.blue { background: linear-gradient(180deg, #6aaeff, #2f7df6); box-shadow: 0 10px 0 #1f5fc0, 0 18px 34px rgba(47, 125, 246, .35); }
+.btn { border-radius: 18px; background: linear-gradient(180deg, #4bd16f, var(--go)); box-shadow: 0 4px 0 var(--go-d); }
+
+/* cards, tiles: soft lifted glass */
+.tile, .card, .slot, .bin {
+  background: linear-gradient(180deg, #fff, #f7faff); border: 0; border-radius: 34px; box-shadow: var(--shadow);
+  transition: transform .22s cubic-bezier(.34, 1.56, .64, 1), box-shadow .2s, background .2s;
+}
+.card:active { transform: scale(.94); }
+.card.sel, .tile.sel { box-shadow: 0 0 0 7px rgba(47, 125, 246, .3), var(--shadow-up); transform: translateY(-8px) scale(1.03); }
+.card.right, .slot.right { background: linear-gradient(180deg, #f1fff3, #d9f7df); box-shadow: 0 0 0 7px rgba(52, 199, 89, .35), var(--shadow); }
+.setup { border-radius: 30px; box-shadow: var(--shadow-up); }
+.setup input { border-radius: 16px; border: 2px solid #dbe5f5; }
+
+/* valley */
+.valley .land { filter: drop-shadow(0 12px 18px rgba(38, 50, 74, .22)); transition: transform .25s cubic-bezier(.34, 1.56, .64, 1); }
+.valley .land:active { transform: scale(.94); }
+.valley .land::after {
+  content: attr(aria-label); position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); white-space: nowrap;
+  background: rgba(255, 255, 255, .92); color: var(--ink); font-weight: 800; font-size: clamp(.62rem, 1.9vmin, .95rem);
+  padding: 4px 12px; border-radius: 999px; box-shadow: var(--shadow); letter-spacing: .2px;
+}
+.valley .land { position: absolute; }
+.valley .nest { border: 0; background: linear-gradient(180deg, #fff, #f3f8ff); box-shadow: var(--shadow-up); }
+.valley .go { border-radius: 999px; }
+.valley .me .char, .valley .land .char { filter: drop-shadow(0 8px 10px rgba(38, 50, 74, .25)); }
+.char { filter: drop-shadow(0 8px 10px rgba(38, 50, 74, .22)); }
+.char .char-body { animation: breathe 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.015, 1.03); } }
+.char .acc { transform-box: fill-box; }
+
+/* mentor stage in an activity */
+.guide { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; }
+.nameplate {
+  display: flex; flex-direction: column; align-items: center; line-height: 1.15; text-align: center;
+  background: rgba(255, 255, 255, .9); padding: 6px 16px 7px; border-radius: 18px; box-shadow: var(--shadow); margin-top: -4px;
+}
+.nameplate b { font-size: 1.05rem; letter-spacing: .3px; }
+.nameplate span { font-size: .72rem; font-weight: 700; opacity: .65; }
+.act .guide .char { transform-origin: 50% 100%; animation: walkin .7s cubic-bezier(.34, 1.56, .64, 1) both; }
+@keyframes walkin { from { transform: translateX(-60px) scale(.9); opacity: 0; } to { transform: none; opacity: 1; } }
+.act.land-ll { background: radial-gradient(90% 60% at 20% 100%, rgba(255, 170, 90, .22), transparent 70%); }
+.act.land-nn { background: radial-gradient(90% 60% at 20% 100%, rgba(80, 150, 230, .22), transparent 70%); }
+.act.land-ww { background: radial-gradient(90% 60% at 20% 100%, rgba(247, 209, 84, .28), transparent 70%); }
+.act.land-ff { background: radial-gradient(90% 60% at 20% 100%, rgba(150, 120, 220, .22), transparent 70%); }
+.act.land-bh { background: radial-gradient(90% 60% at 20% 100%, rgba(77, 182, 172, .26), transparent 70%); }
+.pips i { box-shadow: 0 1px 3px rgba(38, 50, 74, .2); }
+@media (prefers-reduced-motion: reduce) { .char .char-body, .act .guide .char { animation: none; } }
+@media (max-width: 640px), (max-height: 520px) { .nameplate { padding: 3px 10px 4px; } .nameplate b { font-size: .85rem; } .nameplate span { display: none; } }
+.land .host { width: 80%; right: -36%; bottom: -30%; }
+.land .host .char { animation: none; }
+.valley .me { width: clamp(110px, 29vmin, 260px); }
+.act { grid-template-columns: minmax(150px, 24%) 1fr; }
+.guide .char { max-height: 46vh; }
+.guide-holder { width: 100%; }
+.act.wide { grid-template-columns: 1fr; }
+@media (max-width: 640px) and (orientation: portrait) { .guide { width: 96px; } }

@@ -6,6 +6,7 @@ import { optionHTML, ICONS } from './art.js';
 import { characterSVG, CHARACTERS } from './characters.js';
 import { onTap, reducedMotion } from './accessibility.js';
 import { stopMusic } from './audio.js';
+import { setSpeaker } from './speech.js';
 import { profile, update } from './state.js';
 import { newRecord, recordOutcome, scheduleReview } from './adaptive.js';
 import * as choiceTap from './activities/choice-tap.js';
@@ -139,6 +140,7 @@ export async function runActivity(kit, item) {
     const rec0 = profile().skills[skill.id] || newRecord();
     const level = act.levels.includes(rec0.level) ? rec0.level : act.levels.reduce((best, l) => (Math.abs(l - rec0.level) < Math.abs(best - rec0.level) ? l : best), act.levels[0]);
     const host = act.closer ? 'dino' : land.host;
+    setSpeaker(host);
     const day = dayKey();
     const built = cur.buildRounds(act, level, { name: profile().name, support: rec0.support, lastStory: profile().lastStory, safety: profile().safety });
     const pre = built.rounds.filter((r) => r.pre);
@@ -147,7 +149,7 @@ export async function runActivity(kit, item) {
     const id = kit.enter();
     const pips = el('div', { class: 'pips', 'aria-hidden': 'true' }, ...built.rounds.map(() => el('i')));
     const frame = el('div', { class: `act land-${act.closer ? 'dino' : land.id}` },
-      el('div', { class: 'guide' }, pips, el('div', { class: 'guide-holder', html: characterSVG(host, 'happy') })),
+      el('div', { class: 'guide' }, pips, el('div', { class: 'guide-holder', html: characterSVG(host, 'happy') }), el('div', { class: 'nameplate' }, el('b', {}, CHARACTERS[host].name), el('span', {}, CHARACTERS[host].role || ''))),
       el('div', { class: 'play' }));
     kit.show(frame);
     ctx = makeCtx(kit, id, frame);
@@ -220,7 +222,7 @@ export async function runActivity(kit, item) {
       ctx.guide('happy');
       celebrate(ctx);
       kit.sfx('cheer');
-      await ctx.say([kit.line('celebrations'), kit.line('pebble')]);
+      await ctx.say([kit.line('celebrations'), kit.line('pebble'), Math.random() < 0.6 ? kit.line('mentor_' + host) : null]);
       kit.sfx('pebble');
       await ctx.sleep(500);
       return 'done';
@@ -235,5 +237,6 @@ export async function runActivity(kit, item) {
     if (onError) window.removeEventListener('error', onError);
     if (onReject) window.removeEventListener('unhandledrejection', onReject);
     ctx?.dispose();
+    setSpeaker('dino');
   }
 }

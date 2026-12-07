@@ -12,6 +12,12 @@
       "U": "you", "V": "vee", "W": "double you", "X": "ex", "Y": "why", "Z": "zee"
     },
     "say": { "DINO": "Dye no", "Rexi": "Rex ee", "Ptera": "Tair uh", "Stego": "Steg oh", "Bronto": "Bron toe", "Tri": "Try" },
+    "mentor_dino": ["I am so proud of you. Let's keep growing together!", "Every day you learn something new. I love that.", "That is what a good friend does. You keep going!"],
+    "mentor_rexi": ["Sounds are my superpower, and now they are yours too!", "Listen close. Words are made of little sounds.", "Rawr-some reading, friend!"],
+    "mentor_tri": ["One, two, three. Math is everywhere. Look at you go!", "Counting is just making friends with numbers.", "Three cheers for you! One, two, three!"],
+    "mentor_ptera": ["The world is full of wonders, and you just found one!", "Good explorers look closely. Just like you did.", "Up, up, and away, little explorer!"],
+    "mentor_stego": ["Feelings are all okay. I am here with you.", "Being kind makes the whole forest glow.", "You have a big, brave heart. I can tell."],
+    "mentor_bronto": ["Great making! Your hands can do so many things.", "Let's wiggle, build and create something new!", "Big hands, big heart, big job. Well done!"],
     "wake": ["Tap DINO to wake him up!"],
     "greetings": [
       "Hi, {name}! I am so glad you are here.", "Hello, {name}! Ready to explore?", "Good to see you, friend!",

@@ -347,7 +347,7 @@ function fatal(message, err) {
 
 async function registerServiceWorker() {
   if (!('serviceWorker' in navigator)) return;
-  try { await navigator.serviceWorker.register('./sw.js', { scope: './' }); } catch (e) { console.warn('[DINO] offline mode is not available:', e); }
+  try { await navigator.serviceWorker.register('./sw.js', { scope: './' }); navigator.serviceWorker.ready.then((r) => { if (navigator.onLine && r.active) r.active.postMessage({ type: 'warm-audio' }); }).catch(() => {}); } catch (e) { console.warn('[DINO] offline mode is not available:', e); }
 }
 
 async function boot() {

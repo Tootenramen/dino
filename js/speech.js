@@ -1,6 +1,7 @@
 // speech.js: one cancellable narration queue with captions. If speech is missing,
 // muted or broken, the caption bar and demonstrations carry the instructions.
 import { wait } from './utils.js';
+import { clipKey } from './clipkey.js';
 
 let synth = null;
 let voices = [];
@@ -11,6 +12,12 @@ let tables = { sounds: {}, letters: {}, say: {} };
 let names = { display: 'Friend', spoken: 'Friend' };
 let replayParts = null;
 let unlocked = false;
+let speaker = 'dino';           // which dinosaur is talking: picks the recorded voice
+let manifest = null;            // recorded clips: key -> seconds (audio/manifest.json)
+let player = null;              // one reused <audio> element (iOS unlocks it once)
+let playing = null;             // finish() of the clip now playing
+export const missed = [];       // test aid: sentences that fell back to the device voice
+export function setSpeaker(id) { speaker = id || 'dino'; }
 let fast = false;               // test mode: no reading pauses
 export function setFast(on) { fast = !!on; }
 
@@ -20,6 +27,9 @@ export function initSpeech(opts) {
   try {
     synth = 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function' ? window.speechSynthesis : null;
   } catch { synth = null; }
+  try {
+    fetch('audio/manifest.json').then((r) => (r.ok ? r.json() : null)).then((m) => { manifest = m; }).catch(() => {});
+  } catch { /* no recordings: device voice only */ }
   if (synth) {
     loadVoices();
     // Voices often arrive late in Chrome.
@@ -37,6 +47,11 @@ export function setNames(display, phonetic) { names = { display: display || 'Fri
 /** Call inside the wake-up tap so Chrome allows speech afterwards. */
 export function unlockSpeech() {
   unlocked = true;
+  try {
+    if (!player) player = new Audio();
+    player.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+    const p = player.play(); if (p && p.catch) p.catch(() => {});
+  } catch { /* ignore */ }
   if (!synth) return;
   try {
     const u = new SpeechSynthesisUtterance(' ');
@@ -83,6 +98,40 @@ export function render(text) {
 // Split into sentences without regex lookbehind, which older Safari does not support.
 export const sentences = (text) => (String(text).match(/[^.!?]+[.!?]*/g) || []).map((s) => s.trim()).filter(Boolean);
 
+function playClip(key, my) {
+  return new Promise((resolve) => {
+    let done = false;
+    const finish = (ok) => { if (!done) { done = true; clearTimeout(guard); playing = null; resolve(ok); } };
+    const guard = setTimeout(() => finish(false), 1500 + (manifest[key] || 3) * 1000 + 1500);
+    try {
+      if (!player) player = new Audio();
+      if (my !== token) return finish(true);
+      playing = () => finish(true);
+      player.onended = () => finish(true);
+      player.onerror = () => finish(false);
+      player.volume = Math.min(1, Math.max(0, getSettings().narrationVol));
+      player.src = key + '.mp3';
+      const p = player.play(); if (p && p.catch) p.catch(() => finish(false));
+    } catch { finish(false); }
+  });
+}
+
+/** Say one sentence: recorded clips around the child's name, device voice for the name or any gap. */
+async function speakSentence(raw, my) {
+  const pieces = String(raw).split(/\{name\}/);
+  for (let i = 0; i < pieces.length; i++) {
+    if (my !== token) return;
+    const text = render(pieces[i]).spoken.replace(/^[\s,!.?]+|[\s,]+$/g, '');
+    if (/[A-Za-z]/.test(text)) {
+      const key = clipKey(speaker, text);
+      let ok = false;
+      if (manifest && manifest[key] !== undefined) ok = await playClip(key, my);
+      if (!ok && my === token) { missed.push(speaker + ': ' + text); if (synth) await speakOne(text, my); }
+    }
+    if (i < pieces.length - 1 && my === token && synth) await speakOne(names.spoken, my);
+  }
+}
+
 function speakOne(spoken, my) {
   return new Promise((resolve) => {
     const s = getSettings();
@@ -123,7 +172,7 @@ export async function say(parts, opts = {}) {
       if (my !== token) return false;
       const r = render(sentence);
       if (!opts.noCaption) onCaption(r.caption);
-      if (canSpeak) await speakOne(r.spoken, my);
+      if (canSpeak) await speakSentence(sentence, my);
       else if (!fast) await wait(Math.min(2600, 500 + r.caption.length * 45));   // reading time for captions
       if (my !== token) return false;
       await wait(fast ? 0 : canSpeak ? 400 : 150);
@@ -134,6 +183,7 @@ export async function say(parts, opts = {}) {
 
 export function cancel() {
   token++;
+  try { if (player) { player.pause(); if (playing) playing(); } } catch { /* ignore */ }
   if (synth) { try { synth.cancel(); } catch { /* ignore */ } }
 }
 

@@ -103,18 +103,36 @@ const BODIES = {
     </g>`,
 };
 
+
+// Teacher accessories: each mentor wears something that says what they teach.
+const INKC = '#3b2f2f';
+const ACC = {
+  dino: `<g class="acc"><path d="M62 54 l38 -18 l38 18 l-38 16 z" fill="#2b3a67"/><path d="M80 62 v14 q20 10 40 0 v-14 l-20 8 z" fill="#2b3a67"/><path d="M138 54 v26" stroke="#f7c948" stroke-width="3" stroke-linecap="round"/><circle cx="138" cy="84" r="4.5" fill="#f7c948"/></g>`,
+  rexi: `<g class="acc" fill="none" stroke="${INKC}" stroke-width="4.2"><circle cx="75" cy="62" r="17" fill="#fff" fill-opacity=".18"/><circle cx="125" cy="62" r="17" fill="#fff" fill-opacity=".18"/><path d="M92 60 q8 -6 16 0" stroke-linecap="round"/><path d="M58 60 l-10 -4 M142 60 l10 -4" stroke-linecap="round"/></g>`,
+  tri: `<g class="acc"><path d="M82 118 l18 10 l18 -10 l-6 18 l-12 -6 l-12 6 z" fill="#ff6b6b"/><circle cx="100" cy="124" r="5" fill="#d94a4a"/><g font-weight="900" font-size="15" fill="#fff" text-anchor="middle"><circle cx="152" cy="40" r="16" fill="#f2a93b"/><text x="152" y="46">3</text></g></g>`,
+  stego: `<g class="acc"><path d="M60 138 q40 22 80 0 l2 14 q-42 26 -84 0 z" fill="#ff8fb1"/><path d="M100 152 c-9 -9 -18 -1 -10 8 l10 9 l10 -9 c8 -9 -1 -17 -10 -8 z" fill="#ff5f8e" transform="translate(0 -6)"/></g>`,
+  ptera: `<g class="acc"><path d="M62 62 q38 -34 76 0 l-4 10 q-34 -22 -68 0 z" fill="#8a5a2b"/><rect x="68" y="56" width="64" height="9" rx="4" fill="#a9713a"/><circle cx="82" cy="52" r="9" fill="#9fd4f0" stroke="#5a7d93" stroke-width="3"/><circle cx="118" cy="52" r="9" fill="#9fd4f0" stroke="#5a7d93" stroke-width="3"/></g>`,
+  bronto: `<g class="acc"><path d="M42 36 q32 -34 64 -4 q-30 -10 -64 4 z" fill="#e5484d"/><circle cx="74" cy="20" r="5" fill="#e5484d"/><g transform="rotate(35 108 40)"><rect x="104" y="16" width="6" height="40" rx="3" fill="#f2c14e"/><path d="M104 56 h6 l-3 10 z" fill="#d94a4a"/></g></g>`,
+};
+function withAccessory(id, body) {
+  const a = ACC[id];
+  if (!a) return body;
+  if (id === 'dino') return body.replace('<path d="M56 118', `${a}<path d="M56 118`);   // sits on the head, before the scarf
+  return body.replace(/<\/g>\s*$/, `${a}</g>`);
+}
+
 export const CHARACTERS = {
-  dino: { name: 'DINO', sound: 'dino' },
-  rexi: { name: 'Rexi', sound: 'rexi' },
-  tri: { name: 'Tri', sound: 'tri' },
-  stego: { name: 'Stego', sound: 'stego' },
-  ptera: { name: 'Ptera', sound: 'ptera' },
-  bronto: { name: 'Bronto', sound: 'bronto' },
+  dino: { name: 'DINO', role: 'Head mentor', sound: 'dino' },
+  rexi: { name: 'Rexi', role: 'Reading and sounds', sound: 'rexi' },
+  tri: { name: 'Tri', role: 'Numbers and shapes', sound: 'tri' },
+  stego: { name: 'Stego', role: 'Feelings and friends', sound: 'stego' },
+  ptera: { name: 'Ptera', role: 'Nature and wonder', sound: 'ptera' },
+  bronto: { name: 'Bronto', role: 'Making and moving', sound: 'bronto' },
 };
 
 /** SVG markup for a character in a given state. */
 export function characterSVG(id, state = 'idle') {
-  const body = (BODIES[id] || BODIES.dino)();
+  const body = withAccessory(BODIES[id] ? id : 'dino', (BODIES[id] || BODIES.dino)());
   return `<svg class="char char-${id}" data-state="${state}" viewBox="0 0 200 220" role="img" aria-label="${CHARACTERS[id]?.name || 'DINO'}"><g class="char-body">${body}</g><g class="zzz" aria-hidden="true"><path d="M150 40 h14 l-14 14 h14" fill="none" stroke="#6b8fb5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M172 18 h10 l-10 10 h10" fill="none" stroke="#6b8fb5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;
 }
 
