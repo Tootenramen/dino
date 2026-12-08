@@ -6,6 +6,7 @@ import { initAudio, unlockAudio, sfx, stopMusic } from './audio.js';
 import * as speech from './speech.js';
 import { initAccessibility, onTap, setDebounce } from './accessibility.js';
 import { characterSVG, landSVG } from './characters.js';
+import { initLife } from './life.js';
 import { optionHTML, ICONS } from './art.js';
 import { loadData, createCurriculum } from './curriculum.js';
 import { buildPlan, pickForLand, earnedLand, landProgress, newRecord } from './adaptive.js';
@@ -353,6 +354,7 @@ async function registerServiceWorker() {
 async function boot() {
   initState();
   initAccessibility();
+  initLife();
   initAudio(() => (settings().muted ? 0 : settings().sfxVol));
   speech.initSpeech({ getSettings: settings, onCaption: (text) => { $('caption').textContent = text; } });
   setupBar();

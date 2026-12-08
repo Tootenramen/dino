@@ -124,3 +124,6 @@ export function stopMusic() {
   if (musicTimer) clearInterval(musicTimer);
   musicTimer = null;
 }
+
+/** The shared audio context (null until the wake-up tap). Used for mouth sync. */
+export const getAudioContext = () => ctx;

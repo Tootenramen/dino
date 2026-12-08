@@ -1,6 +1,7 @@
 // speech.js: one cancellable narration queue with captions. If speech is missing,
 // muted or broken, the caption bar and demonstrations carry the instructions.
 import { wait } from './utils.js';
+import { talkStart, talkStop } from './life.js';
 import { clipKey } from './clipkey.js';
 
 let synth = null;
@@ -101,12 +102,13 @@ export const sentences = (text) => (String(text).match(/[^.!?]+[.!?]*/g) || []).
 function playClip(key, my) {
   return new Promise((resolve) => {
     let done = false;
-    const finish = (ok) => { if (!done) { done = true; clearTimeout(guard); playing = null; resolve(ok); } };
+    const finish = (ok) => { if (!done) { done = true; clearTimeout(guard); playing = null; talkStop(); resolve(ok); } };
     const guard = setTimeout(() => finish(false), 1500 + (manifest[key] || 3) * 1000 + 1500);
     try {
       if (!player) player = new Audio();
       if (my !== token) return finish(true);
       playing = () => finish(true);
+      talkStart(player);
       player.onended = () => finish(true);
       player.onerror = () => finish(false);
       player.volume = Math.min(1, Math.max(0, getSettings().narrationVol));
@@ -144,8 +146,9 @@ function speakOne(spoken, my) {
       const v = chooseVoice();
       if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
       u.rate = s.rate; u.pitch = 1.05; u.volume = s.narrationVol;
-      u.onend = finish;
-      u.onerror = finish;      // interrupted or failed narration must not break the flow
+      u.onstart = () => talkStart(null);
+      u.onend = () => { talkStop(); finish(); };
+      u.onerror = () => { talkStop(); finish(); };      // interrupted or failed narration must not break the flow
       if (my !== token) return finish();
       synth.speak(u);
     } catch (e) {
