@@ -1,5 +1,6 @@
 # DINO
-n![DINO: learn it, hatch it, love it](docs/hero.png)
+
+![DINO: learn it, hatch it, love it](docs/hero.png)
 
 The design mockups (home, Duolingo-style lesson path with a hatching Tamagotchi dino, room) live in [`mockups/`](mockups/review.html).
 
