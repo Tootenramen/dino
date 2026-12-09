@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Friend + DINO mockup</title>
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  body { background: #0b0b10; font-family: system-ui, sans-serif; height: 100dvh; display: flex; flex-direction: column; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 16px; background: #14141c; }
+  .tabs button { border: 0; border-radius: 999px; padding: 10px 20px; font-weight: 600; font-size: 14px; background: #24243a; color: #cfd0ff; cursor: pointer; }
+  .tabs button.on { background: #fff; color: #111; }
+  iframe { flex: 1; width: 100%; border: 0; }
+</style>
+</head>
+<body>
+<div class="tabs">
+  <button class="on" data-src="home.html">1 · Friend home</button>
+  <button data-src="map.html">2 · DINO map</button>
+  <button data-src="room.html">3 · Friend's room</button>
+</div>
+<iframe id="f" src="home.html"></iframe>
+<script>
+  document.querySelectorAll('.tabs button').forEach((b) => b.onclick = () => {
+    document.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('on', x === b));
+    document.getElementById('f').src = b.dataset.src;
+  });
+</script>
+</body>
+</html>

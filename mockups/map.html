@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DINO Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #201E1D; --grey: #9B9797; --tick: #D7D3D3; --pill: #F1F0F0; --accent: #009739; --gold: #FEDD00; --blue: #012169; }
+  html, body { margin: 0; height: 100%; -webkit-font-smoothing: antialiased; }
+  body { font-family: "Archivo", system-ui, sans-serif; color: var(--ink); background: #e9efee; overflow: hidden; }
+  a { color: var(--ink); text-decoration: none; }
+  #bg { position: fixed; inset: 0; overflow: hidden; z-index: 0; background: #eef1f0; }
+  #bg video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; z-index: 1; }
+  #bg::after { content: ""; position: absolute; inset: 0; z-index: 3; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); background: rgba(140,140,140,.06);
+    -webkit-mask: linear-gradient(90deg,#000,transparent 5%,transparent 95%,#000), linear-gradient(#000,transparent 5%,transparent 95%,#000);
+    mask: linear-gradient(90deg,#000,transparent 5%,transparent 95%,#000), linear-gradient(#000,transparent 5%,transparent 95%,#000); }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; padding: 16px clamp(14px, 4vw, 48px); }
+  .glass { background: rgba(255,255,255,.66); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.85); }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 18px; letter-spacing: -.02em; padding: 8px 14px 8px 10px; border-radius: 999px; }
+  .chips { display: flex; gap: 8px; }
+  .chip { height: 40px; display: inline-flex; align-items: center; gap: 6px; padding: 0 16px; border-radius: 999px; font-weight: 800; font-size: 13px; box-sizing: border-box; }
+  .chip.room { background: var(--ink); color: #fff; border: 0; }
+
+  #scroll { position: fixed; inset: 0; z-index: 10; overflow-y: auto; overflow-x: hidden; scroll-behavior: smooth; padding: 92px 0 120px; box-sizing: border-box; }
+  #path { position: relative; width: min(440px, 100%); margin: 0 auto; }
+  .sec { position: sticky; top: 8px; z-index: 5; margin: 8px 16px 34px; padding: 14px 20px; border-radius: 22px; color: #fff; display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(135deg, rgba(0,151,57,.92), rgba(0,120,60,.92)); backdrop-filter: blur(12px); box-shadow: 0 6px 0 rgba(0,90,40,.55), 0 20px 40px -18px rgba(1,33,105,.4); }
+  .sec small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+  .sec b { font-size: 20px; letter-spacing: -.03em; }
+  .sec .badge { font-size: 13px; font-weight: 800; background: rgba(255,255,255,.22); padding: 7px 12px; border-radius: 999px; }
+  .sec.s2 { background: linear-gradient(135deg, rgba(1,33,105,.92), rgba(58,123,213,.92)); box-shadow: 0 6px 0 rgba(1,20,70,.6), 0 20px 40px -18px rgba(1,33,105,.4); }
+  .sec.s3 { background: linear-gradient(135deg, rgba(242,183,5,.95), rgba(254,221,0,.95)); color: var(--ink); box-shadow: 0 6px 0 rgba(170,125,0,.55), 0 20px 40px -18px rgba(1,33,105,.4); }
+  .sec.s3 .badge { background: rgba(0,0,0,.1); }
+
+  .row { position: relative; height: 128px; }
+  .node { position: absolute; top: 0; left: 50%; width: 84px; margin-left: -42px; text-align: center; }
+  .btn { width: 84px; height: 78px; border-radius: 50%; border: 0; cursor: pointer; position: relative; font-size: 34px; display: grid; place-items: center; color: #fff;
+    transition: transform .12s; font-family: inherit; -webkit-tap-highlight-color: transparent; }
+  .btn:active { transform: translateY(6px); }
+  .btn .face { position: absolute; inset: 0; border-radius: 50%; display: grid; place-items: center; }
+  .btn .face::after { content: ""; position: absolute; left: 18%; right: 34%; top: 10%; height: 18%; border-radius: 50%; background: rgba(255,255,255,.35); }
+  .lbl { margin-top: 12px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; text-shadow: 0 1px 10px rgba(255,255,255,.95); }
+  .stars { font-size: 12px; margin-top: 2px; letter-spacing: 1px; }
+  .done .btn { box-shadow: 0 8px 0 #00692a; } .done .face { background: linear-gradient(160deg, #22c35e, #009739); }
+  .done .face span.ck { position: absolute; right: -4px; top: -4px; width: 28px; height: 28px; border-radius: 50%; background: var(--gold); color: var(--ink); font-size: 16px; font-weight: 900; display: grid; place-items: center; box-shadow: 0 2px 0 #b89800; }
+  .cur .btn { box-shadow: 0 8px 0 rgba(0,0,0,.25); }
+  .cur .ring { position: absolute; left: 50%; top: 39px; width: 112px; height: 112px; margin: -56px 0 0 -56px; border-radius: 50%; border: 7px solid rgba(255,255,255,.75); box-sizing: border-box; animation: pulse 1.8s ease-in-out infinite; pointer-events: none; }
+  @keyframes pulse { 50% { transform: scale(1.07); border-color: rgba(254,221,0,.9); } }
+  .start { position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, -14px); background: #fff; color: var(--accent); font-weight: 900; font-size: 15px; letter-spacing: .08em; padding: 10px 16px; border-radius: 14px;
+    border: 2px solid #e5e5e5; box-shadow: 0 4px 0 #e5e5e5; white-space: nowrap; animation: bob 1.4s ease-in-out infinite; pointer-events: none; }
+  .start::after { content: ""; position: absolute; left: 50%; top: 100%; margin-left: -9px; border: 9px solid transparent; border-top-color: #fff; }
+  @keyframes bob { 50% { transform: translate(-50%, -20px); } }
+  .lock .btn { background: #d9dcdb; box-shadow: 0 8px 0 #b3b7b6; color: #a3a8a6; cursor: not-allowed; } .lock .face { filter: grayscale(1); opacity: .5; }
+  .lock .lbl { color: #6c716f; }
+  .extra .btn { font-size: 40px; border-radius: 22px; }
+  .extra.lock .btn { opacity: .85; }
+  .shake { animation: shake .4s; } @keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+  .mascot { position: absolute; top: -6px; font-size: 64px; animation: hop 2.4s ease-in-out infinite; filter: drop-shadow(0 10px 10px rgba(0,0,0,.18)); pointer-events: none; }
+  @keyframes hop { 0%, 70%, 100% { transform: translateY(0); } 80% { transform: translateY(-16px); } }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 30px); z-index: 60; padding: 14px 22px; border-radius: 999px; font-weight: 800; opacity: 0; transition: all .35s; pointer-events: none; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+  #ch { position: fixed; inset: 0; z-index: 50; display: none; place-items: center; background: rgba(1, 33, 105, .3); backdrop-filter: blur(10px); }
+  #ch.open { display: grid; }
+  .card { width: min(640px, 92vw); box-sizing: border-box; border-radius: 34px; padding: clamp(20px, 4vw, 36px); background: rgba(255,255,255,.94); box-shadow: 0 40px 90px -30px rgba(1,33,105,.5); text-align: center; animation: up .5s cubic-bezier(.2,.7,.2,1); }
+  @keyframes up { from { opacity: 0; transform: translateY(14px); } }
+  .bar { height: 16px; border-radius: 8px; background: #e5e5e5; overflow: hidden; margin-bottom: 18px; }
+  .bar i { display: block; height: 100%; background: linear-gradient(90deg, #22c35e, #009739); border-radius: 8px; transition: width .5s; }
+  .q { font-weight: 800; letter-spacing: -.04em; font-size: clamp(24px, 3.4vw, 34px); line-height: 1.1; }
+  .show { font-size: clamp(34px, 6vw, 56px); margin: 16px 0 4px; letter-spacing: .08em; line-height: 1.2; }
+  .opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 20px; }
+  .opts button { min-height: clamp(84px, 14vh, 120px); border-radius: 24px; border: 2px solid #e5e5e5; box-shadow: 0 5px 0 #e5e5e5; background: #fff; font: 800 clamp(30px, 5vw, 48px) "Archivo", system-ui, sans-serif; color: var(--ink); cursor: pointer; transition: transform .15s, background .2s; }
+  .opts button:active { transform: translateY(4px); box-shadow: 0 1px 0 #e5e5e5; }
+  .opts button.ok { background: var(--accent); border-color: #00692a; box-shadow: 0 5px 0 #00692a; color: #fff; animation: pop .45s; }
+  .opts button.no { animation: shake .4s; background: #ffe1dc; border-color: #f3b3a8; box-shadow: 0 5px 0 #f3b3a8; }
+  @keyframes pop { 50% { transform: scale(1.08); } }
+  .won .big { font-size: 90px; animation: pop .8s; } .won h3 { font-size: 34px; letter-spacing: -.05em; margin: 8px 0; } .won p { color: var(--grey); font-weight: 600; }
+  .won button { margin-top: 20px; height: 54px; padding: 0 34px; border-radius: 18px; border: 0; background: var(--accent); box-shadow: 0 5px 0 #00692a; color: #fff; font: 900 16px "Archivo", sans-serif; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div id="bg"><video id="v" class="amb-video" autoplay loop muted playsinline src="https://cdn.sceneai.art/Hero%20Section%20Video/aa476a86-3c53-4229-b946-84f699108e53.mp4"></video></div>
+<nav>
+  <div class="brand glass"><svg viewBox="0 0 40 48" height="22"><path d="m27.6627 4h-15.3253l-12.3374 12.3373v15.3253l12.3374 12.3374h15.3253l12.3373-12.3374v-15.3253zm-13.2049 27.8554-7.90357-7.9036 7.90357-7.9036c2.988-2.988 7.9037-2.988 10.8916 0l7.9036 7.9036-7.9036 7.9036c-2.9879 2.988-7.8072 2.988-10.8916 0z" fill="#009739"/></svg>DINO Academy</div>
+  <div class="chips"><span class="chip glass" id="stars">⭐ 0</span><a class="chip room" href="room.html">🏠 My Room</a></div>
+</nav>
+<div id="scroll"><div id="path"></div></div>
+<div id="ch"><div class="card" id="chCard"></div></div>
+<div class="toast glass" id="toast"></div>
+
+<script src="ambient.js"></script>
+<script>
+ambient(document.getElementById('v'), document.getElementById('bg'));
+
+// ---------- lessons ----------
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const others = (pool, ans, n = 3) => shuffle(pool.filter((x) => x !== ans)).slice(0, n);
+const mk = (q, ans, wrong, show = '') => ({ q, show, opts: shuffle([ans, ...wrong]), ans });
+const AZ = 'ABCDEFGHIJKLMNOPRSTW'.split('');
+const SOUNDS = { A: '🍎', B: '🐻', C: '🐱', D: '🐶', F: '🐟', M: '🌙', S: '☀️', T: '🐢', P: '🐷', H: '🎩' };
+const COLORS = { red: '🔴', blue: '🔵', green: '🟢', yellow: '🟡', purple: '🟣', orange: '🟠' };
+const SHAPES = { circle: '●', square: '■', triangle: '▲', star: '★', heart: '♥' };
+const RHYME = [['cat', '🎩'], ['dog', '🐸'], ['bee', '🌳'], ['car', '⭐'], ['moon', '🥄'], ['bug', '☕']];
+const FEEL = { happy: '😀', sad: '😢', angry: '😠', surprised: '😮', sleepy: '😴', scared: '😨' };
+const OPP = [['hot', '🔥', '❄️'], ['big', '🐘', '🐭'], ['day', '☀️', '🌙'], ['up', '⬆️', '⬇️'], ['fast', '🐆', '🐢'], ['wet', '🌊', '🏜️']];
+const FRUIT = ['🍌', '🍎', '🍓', '🍇', '🍉', '🍐'], NOT_FRUIT = ['🚗', '🐶', '🪑', '⚽', '👟', '📚', '🧸'];
+const SAFE = [['stop sign', '🛑'], ['police officer', '👮'], ['fire truck', '🚒'], ['doctor', '🧑‍⚕️']];
+const LESSONS = [
+  { t: 'Letters', g: '🔤', c: ['#22c35e', '#009739', '#00692a'], gen: () => { const a = pick(AZ); return mk(`Tap the letter ${a}`, a, others(AZ, a)); } },
+  { t: 'Letter Sounds', g: '🐻', c: ['#3a7bd5', '#012169', '#00133f'], gen: () => { const k = pick(Object.keys(SOUNDS)); return mk(`Which one starts with ${k}?`, SOUNDS[k], others(Object.values(SOUNDS), SOUNDS[k])); } },
+  { t: 'Counting', g: '🔢', c: ['#FEDD00', '#f2b705', '#b88a00'], gen: () => { const n = 2 + Math.floor(Math.random() * 8); return mk('How many dinos?', String(n), others(['1','2','3','4','5','6','7','8','9','10'], String(n)), '🦕'.repeat(n)); } },
+  { t: 'Numbers', g: '7️⃣', c: ['#22c35e', '#009739', '#00692a'], gen: () => { const n = String(1 + Math.floor(Math.random() * 20)); return mk(`Tap the number ${n}`, n, others(Array.from({ length: 20 }, (_, i) => String(i + 1)), n)); } },
+  { t: 'Shapes', g: '🔺', c: ['#3a7bd5', '#012169', '#00133f'], gen: () => { const k = pick(Object.keys(SHAPES)); return mk(`Tap the ${k}`, SHAPES[k], others(Object.values(SHAPES), SHAPES[k])); } },
+  { t: 'Colors', g: '🎨', c: ['#FEDD00', '#f2b705', '#b88a00'], gen: () => { const k = pick(Object.keys(COLORS)); return mk(`Tap ${k}`, COLORS[k], others(Object.values(COLORS), COLORS[k])); } },
+  { t: 'Patterns', g: '🟢', c: ['#22c35e', '#009739', '#00692a'], gen: () => { const [a, b] = shuffle(Object.values(COLORS)).slice(0, 2); return mk('What comes next?', a, others(Object.values(COLORS), a), `${a}${b}${a}${b}❔`); } },
+  { t: 'More or Less', g: '⚖️', c: ['#3a7bd5', '#012169', '#00133f'], gen: () => { const a = 2 + Math.floor(Math.random() * 3), b = a + 2 + Math.floor(Math.random() * 3); const m = '🍎'.repeat(b), l = '🍎'.repeat(a); return { q: 'Which has MORE?', show: '', opts: shuffle([m, l]), ans: m, small: 1 }; } },
+  { t: 'Rhymes', g: '🎩', c: ['#FEDD00', '#f2b705', '#b88a00'], gen: () => { const r = pick(RHYME); return mk(`What rhymes with ${r[0]}?`, r[1], others(RHYME.map((x) => x[1]), r[1])); } },
+  { t: 'Feelings', g: '😀', c: ['#22c35e', '#009739', '#00692a'], gen: () => { const k = pick(Object.keys(FEEL)); return mk(`Who feels ${k}?`, FEEL[k], others(Object.values(FEEL), FEEL[k])); } },
+  { t: 'Opposites', g: '🔥', c: ['#3a7bd5', '#012169', '#00133f'], gen: () => { const o = pick(OPP); return mk(`What is the opposite of ${o[0]}?`, o[2], others(OPP.map((x) => x[2]), o[2]), o[1]); } },
+  { t: 'Sorting', g: '🍌', c: ['#FEDD00', '#f2b705', '#b88a00'], gen: () => { const f = pick(FRUIT); return mk('Which one is a FRUIT?', f, others(NOT_FRUIT, null)); } },
+  { t: 'Big & Small', g: '🐘', c: ['#22c35e', '#009739', '#00692a'], gen: () => { const big = Math.random() < .5; const ans = big ? '🐘' : '🐭'; return mk(`Which animal is ${big ? 'BIG' : 'SMALL'}?`, ans, big ? ['🐭', '🐞', '🐤'] : ['🐘', '🦒', '🐋']); } },
+  { t: 'Stay Safe', g: '🛑', c: ['#3a7bd5', '#012169', '#00133f'], gen: () => { const s = pick(SAFE); return mk(`Tap the ${s[0]}`, s[1], others(SAFE.map((x) => x[1]), s[1])); } },
+];
+const SECTIONS = [
+  { n: 1, name: 'Rookie', cls: '', from: 0, to: 5, prize: '🎁' },
+  { n: 2, name: 'Explorer', cls: 's2', from: 5, to: 10, prize: '🎁' },
+  { n: 3, name: 'Kinder Ready', cls: 's3', from: 10, to: 14, prize: '🏆' },
+];
+const N = LESSONS.length, ROUNDS = 3;
+const done = JSON.parse(localStorage.getItem('dino.academy.done') || '{}');
+const save = () => localStorage.setItem('dino.academy.done', JSON.stringify(done));
+const nextIdx = () => { for (let i = 0; i < N; i++) if (!done[i]) return i; return N; };
+
+// ---------- the path ----------
+const path = document.getElementById('path'), scroller = document.getElementById('scroll');
+const toast = (msg) => { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 1800); };
+function render() {
+  const nx = nextIdx(); let k = 0; let html = '';
+  document.getElementById('stars').textContent = `⭐ ${Object.keys(done).length}`;
+  for (const s of SECTIONS) {
+    const got = Array.from({ length: s.to - s.from }, (_, j) => done[s.from + j]).filter(Boolean).length;
+    html += `<div class="sec ${s.cls}"><div><small>Section ${s.n}</small><b>${s.name}</b></div><span class="badge">${got} / ${s.to - s.from}</span></div>`;
+    const items = []; for (let i = s.from; i < s.to; i++) items.push(i); items.push('prize');
+    for (const it of items) {
+      const x = Math.round(Math.sin(k * .85) * 92); k++;
+      if (it === 'prize') {
+        const open = got === s.to - s.from;
+        html += `<div class="row"><div class="node extra ${open ? 'done' : 'lock'}" style="transform:translateX(${x}px)"><button class="btn" data-prize="${s.n}" aria-label="Prize"><span class="face">${open ? s.prize : '🔒'}</span></button><div class="lbl">${open ? 'Prize!' : 'Prize'}</div></div></div>`;
+        continue;
+      }
+      const L = LESSONS[it], st = done[it] ? 'done' : it === nx ? 'cur' : 'lock';
+      const face = st === 'lock' ? `<span class="face">${L.g}</span>` : `<span class="face" style="background:linear-gradient(160deg,${L.c[0]},${L.c[1]})">${L.g}${st === 'done' ? '<span class="ck">✓</span>' : ''}</span>`;
+      const shadow = st === 'cur' ? `style="box-shadow:0 8px 0 ${L.c[2]}"` : '';
+      html += `<div class="row"><div class="node ${st}" style="transform:translateX(${x}px)">${st === 'cur' ? '<div class="ring"></div><div class="start">START</div>' : ''}
+        <button class="btn" data-i="${it}" ${shadow} aria-label="${L.t}">${face}</button><div class="lbl">${L.t}</div>${st === 'done' ? '<div class="stars">⭐⭐⭐</div>' : ''}</div>
+        ${st === 'cur' ? `<div class="mascot" style="left:calc(50% + ${x > 0 ? x - 150 : x + 80}px)">🦕</div>` : ''}</div>`;
+    }
+  }
+  if (nx === N) html += `<div class="sec s3" style="position:relative"><div><small>All done</small><b>You're Kinder Ready, Friend! 🎉</b></div></div>`;
+  path.innerHTML = html;
+  path.querySelectorAll('[data-i]').forEach((b) => b.onclick = () => {
+    const i = +b.dataset.i;
+    if (done[i] || i === nextIdx()) startCh(i);
+    else { b.parentElement.classList.remove('shake'); void b.offsetWidth; b.parentElement.classList.add('shake'); toast('🔒 Finish the one before first!'); }
+  });
+  path.querySelectorAll('[data-prize]').forEach((b) => b.onclick = () => toast(b.closest('.lock') ? '🔒 Finish this section to open it!' : '🎉 You opened the prize! Great work!'));
+}
+function scrollToCurrent(smooth) {
+  const el = path.querySelector('.cur') || path.lastElementChild; if (!el) return;
+  scroller.style.scrollBehavior = smooth ? 'smooth' : 'auto';
+  scroller.scrollTop = el.getBoundingClientRect().top + scroller.scrollTop - innerHeight * .45;
+}
+
+// ---------- challenge: no way out until it's finished ----------
+const ch = document.getElementById('ch'), chCard = document.getElementById('chCard');
+let chLesson = 0, chRound = 0;
+function startCh(i) { chLesson = i; chRound = 0; ch.classList.add('open'); round(); }
+function round() {
+  const r = LESSONS[chLesson].gen();
+  chCard.innerHTML = `<div class="bar"><i style="width:${(chRound / ROUNDS) * 100}%"></i></div>
+    <div class="q">${r.q}</div>${r.show ? `<div class="show">${r.show}</div>` : ''}
+    <div class="opts">${r.opts.map((o) => `<button style="${r.small ? 'font-size:28px;letter-spacing:.05em' : ''}">${o}</button>`).join('')}</div>`;
+  chCard.querySelectorAll('.opts button').forEach((b, j) => b.onclick = () => {
+    if (r.opts[j] === r.ans) { b.classList.add('ok'); chCard.querySelector('.bar i').style.width = `${((chRound + 1) / ROUNDS) * 100}%`; setTimeout(() => { chRound++; if (chRound < ROUNDS) round(); else win(); }, 650); }
+    else { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); }
+  });
+}
+function win() {
+  const first = !done[chLesson]; done[chLesson] = 1; save();
+  chCard.innerHTML = `<div class="won"><div class="big">⭐</div><h3>Great job, Friend!</h3><p>${LESSONS[chLesson].t} ${first ? 'complete. You earned a star!' : 'done again. Superstar!'}</p><button>Continue</button></div>`;
+  chCard.querySelector('button').onclick = () => { ch.classList.remove('open'); render(); requestAnimationFrame(() => scrollToCurrent(true)); };
+}
+
+render(); requestAnimationFrame(() => scrollToCurrent(false));
+</script>
+</body>
+</html>
