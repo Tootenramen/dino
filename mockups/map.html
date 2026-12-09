@@ -35,6 +35,48 @@
   .sec.s3 { background: linear-gradient(135deg, rgba(242,183,5,.95), rgba(254,221,0,.95)); color: var(--ink); box-shadow: 0 6px 0 rgba(170,125,0,.55), 0 20px 40px -18px rgba(1,33,105,.4); }
   .sec.s3 .badge { background: rgba(0,0,0,.1); }
 
+  .pet { margin: 4px 16px 26px; border-radius: 30px; padding: 18px 18px 16px; text-align: center; background: rgba(255,255,255,.78); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,.9); box-shadow: 0 6px 0 rgba(0,0,0,.08), 0 24px 50px -24px rgba(1,33,105,.45); }
+  .pet .mood { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; background: #e6f6ec; color: var(--gd); }
+  .pet .mood.cold { background: #e3ecff; color: var(--blue); }
+  .pet .egg { font-size: 110px; line-height: 1.05; margin: 6px 0 0; cursor: pointer; display: inline-block; filter: drop-shadow(0 16px 14px rgba(0,0,0,.2)); animation: wig 2.6s ease-in-out infinite; transform-origin: 50% 90%; }
+  @keyframes wig { 0%, 60%, 100% { transform: rotate(0); } 66% { transform: rotate(-8deg); } 74% { transform: rotate(8deg); } 82% { transform: rotate(-5deg); } 90% { transform: rotate(0); } }
+  .pet h3 { margin: 2px 0 2px; font-size: 22px; letter-spacing: -.04em; } .pet p { margin: 0 0 10px; font-size: 13px; font-weight: 600; color: #5b615f; }
+  .meter { height: 16px; border-radius: 8px; background: #e5e5e5; overflow: hidden; } .meter i { display: block; height: 100%; border-radius: 8px; background: linear-gradient(90deg, #FEDD00, #22c35e); transition: width .6s; }
+  .stages { display: flex; justify-content: space-between; margin: 10px 4px 14px; font-size: 24px; } .stages span { opacity: .3; filter: grayscale(1); } .stages span.on { opacity: 1; filter: none; }
+  .care { text-align: left; font-weight: 900; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--grey); margin: 6px 2px 6px; display: flex; justify-content: space-between; }
+  .quest { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 18px; background: #fff; border: 2px solid #e5e5e5; box-shadow: 0 4px 0 #e5e5e5; margin-top: 8px; text-align: left; cursor: pointer; width: 100%; font: inherit; color: inherit; }
+  .quest .ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 26px; }
+  .quest b { display: block; font-size: 14px; } .quest small { font-weight: 700; color: #8a8f8d; font-size: 11.5px; }
+  .quest .ck { margin-left: auto; width: 28px; height: 28px; border-radius: 50%; border: 3px solid #d7d3d3; display: grid; place-items: center; font-weight: 900; color: #fff; flex: none; }
+  .quest.dn { background: #f1fbf4; border-color: #bfe9cc; box-shadow: 0 4px 0 #bfe9cc; } .quest.dn .ck { background: var(--accent); border-color: var(--accent); }
+
+  .dev { margin: 4px 14px 26px; padding: 18px 18px 20px; border-radius: 46% 46% 42% 42% / 30% 30% 22% 22%; text-align: center; position: relative;
+    background: radial-gradient(circle at 30% 18%, #fff7a8, #FEDD00 40%, #f2b705); border: 6px solid #fff; box-shadow: 0 8px 0 #b88a00, 0 30px 60px -24px rgba(1,33,105,.55); }
+  .dev .brandline { font-weight: 900; font-size: 11px; letter-spacing: .3em; color: var(--blue); margin: 8px 0 10px; }
+  .lcd { position: relative; margin: 0 auto; width: 100%; aspect-ratio: 5/4; border-radius: 26px; overflow: hidden; border: 6px solid var(--blue); box-shadow: inset 0 0 0 3px rgba(255,255,255,.35), inset 0 10px 30px rgba(0,0,0,.25);
+    background: linear-gradient(180deg, #bfe8a0, #8fd16a 62%, #6ab04c 62%, #5aa03e); }
+  .lcd.night { background: linear-gradient(180deg, #0c2a6e, #012169 62%, #01194f 62%); }
+  .lcd::before { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.05) 0 2px, transparent 2px 4px); }
+  .lcd .sunmoon { position: absolute; right: 12px; top: 8px; font-size: 26px; }
+  .lcd .cloud { position: absolute; font-size: 22px; opacity: .85; animation: drift 14s linear infinite; } @keyframes drift { from { transform: translateX(-30px); } to { transform: translateX(340px); } }
+  .sprite { position: absolute; bottom: 26%; left: 50%; font-size: 84px; line-height: 1; z-index: 3; cursor: pointer; filter: drop-shadow(0 10px 6px rgba(0,0,0,.25)); animation: wander 7s ease-in-out infinite; user-select: none; }
+  @keyframes wander { 0%, 100% { transform: translateX(-90%) scaleX(1); } 45% { transform: translateX(10%) scaleX(1); } 50% { transform: translateX(10%) scaleX(-1); } 95% { transform: translateX(-90%) scaleX(-1); } }
+  .sprite.still { animation: breathe 2.4s ease-in-out infinite; transform: translateX(-50%); } @keyframes breathe { 50% { transform: translateX(-50%) scale(1.06); } }
+  .sprite.hop { animation: hop2 .6s !important; } @keyframes hop2 { 30% { transform: translateX(-50%) translateY(-34px) scale(1.1); } }
+  .bubble { position: absolute; z-index: 5; top: 12%; left: 50%; transform: translateX(-50%); background: #fff; color: var(--ink); font-weight: 800; font-size: 12px; padding: 7px 12px; border-radius: 14px; white-space: nowrap; box-shadow: 0 3px 0 rgba(0,0,0,.15); }
+  .bubble::after { content: ""; position: absolute; left: 50%; top: 100%; margin-left: -6px; border: 6px solid transparent; border-top-color: #fff; }
+  .poop { position: absolute; bottom: 18%; font-size: 26px; z-index: 3; animation: breathe 2s infinite; }
+  .zzz { position: absolute; z-index: 5; top: 26%; left: 58%; font-weight: 900; font-size: 22px; color: #fff; animation: zz 2s ease-in-out infinite; } @keyframes zz { 50% { transform: translateY(-14px); opacity: .4; } }
+  .hud { position: absolute; z-index: 5; left: 8px; right: 8px; bottom: 6px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .st { background: rgba(255,255,255,.88); border-radius: 10px; padding: 3px 6px 5px; font-size: 10px; font-weight: 900; text-align: left; letter-spacing: .02em; }
+  .st i { display: block; margin-top: 3px; height: 6px; border-radius: 3px; background: #ddd; overflow: hidden; } .st i b { display: block; height: 100%; border-radius: 3px; transition: width .5s; }
+  .acts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-top: 16px; }
+  .act { border: 0; border-radius: 20px; padding: 10px 2px 9px; font: 900 11px Archivo, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #fff; cursor: pointer; box-shadow: 0 6px 0 rgba(0,0,0,.25); transition: transform .1s; }
+  .act:active { transform: translateY(5px); box-shadow: 0 1px 0 rgba(0,0,0,.25); } .act span { display: block; font-size: 28px; margin-bottom: 3px; }
+  .act.dis { filter: grayscale(.8); opacity: .6; }
+  .foodline { margin-top: 12px; font-weight: 800; font-size: 13px; color: var(--blue); }
+  .dev .mini { font-size: 12px; font-weight: 700; color: #6b5800; margin-top: 2px; }
+  .daily { margin: 0 16px 26px; padding: 14px 16px 16px; border-radius: 28px; background: rgba(255,255,255,.78); backdrop-filter: blur(16px); border: 1px solid #fff; box-shadow: 0 6px 0 rgba(0,0,0,.08); }
   .row { position: relative; height: 128px; }
   .node { position: absolute; top: 0; left: 50%; width: 84px; margin-left: -42px; text-align: center; }
   .btn { width: 84px; height: 78px; border-radius: 50%; border: 0; cursor: pointer; position: relative; font-size: 34px; display: grid; place-items: center; color: #fff;
@@ -134,6 +176,30 @@ const SECTIONS = [
 const N = LESSONS.length, ROUNDS = 3;
 const done = JSON.parse(localStorage.getItem('dino.academy.done') || '{}');
 const save = () => localStorage.setItem('dino.academy.done', JSON.stringify(done));
+// ---------- the egg: care points hatch it; 3 daily quests keep it warm ----------
+const today = new Date().toISOString().slice(0, 10);
+const day = JSON.parse(localStorage.getItem('dino.academy.day') || '{}');
+if (day.d !== today) { day.d = today; day.played = []; day.pts = 0; localStorage.setItem('dino.academy.day', JSON.stringify(day)); }
+const careRaw = Object.assign({ pts: 0, streak: 0, last: '', food: 2, hunger: 70, fun: 70, energy: 80, clean: 100, poop: 0, asleep: false, ts: Date.now() }, JSON.parse(localStorage.getItem('dino.academy.care') || '{}'));
+const clamp = (v) => Math.max(0, Math.min(100, v));
+function tick() { // real-time life: it gets hungry, bored and sleepy while he is away (never dies, just sad)
+  const hrs = Math.min(24, (Date.now() - careRaw.ts) / 36e5); careRaw.ts = Date.now();
+  careRaw.hunger = clamp(careRaw.hunger - 9 * hrs); careRaw.fun = clamp(careRaw.fun - 11 * hrs);
+  careRaw.energy = clamp(careRaw.energy + (careRaw.asleep ? 28 : -6) * hrs); careRaw.clean = clamp(careRaw.clean - 4 * hrs);
+  if (careRaw.poop < 3 && Math.random() < Math.min(1, hrs / 3)) careRaw.poop++;
+  if (careRaw.asleep && careRaw.energy >= 100) careRaw.asleep = false;
+}
+tick(); setInterval(() => { tick(); saveCare(); renderPet(); }, 60000);
+const saveCare = () => { localStorage.setItem('dino.academy.care', JSON.stringify(careRaw)); localStorage.setItem('dino.academy.day', JSON.stringify(day)); };
+const STAGES = [{ at: 0, e: '🥚', n: 'Egg', say: 'Shh... something is inside!' }, { at: 3, e: '🥚', n: 'Wiggly Egg', say: 'It is wiggling! It feels you.' }, { at: 6, e: '🐣', n: 'Cracking!', say: 'Crack, crack! A tiny snout!' }, { at: 10, e: '🦕', n: 'Baby Dino', say: 'It hatched! Say hello!' }, { at: 15, e: '🦖', n: 'Big Dino', say: 'So big and so brave!' }];
+const stageOf = () => { let s = 0; STAGES.forEach((x, i) => { if (careRaw.pts >= x.at) s = i; }); return s; };
+const dailyIds = () => {
+  const pool = []; const nx = nextIdx(); for (let i = 0; i < N; i++) if (done[i] || i === nx) pool.push(i);
+  const seed = [...today].reduce((a, c) => a * 31 + c.charCodeAt(0), 7); const out = [];
+  for (let k = 0; out.length < Math.min(3, pool.length); k++) { const p = pool[(seed + k * 5) % pool.length]; if (!out.includes(p)) out.push(p); if (k > 30) break; }
+  return out;
+};
+const QUEST_TXT = ['Warm up the egg', 'Feed the egg', 'Sing to the egg', 'Cuddle the egg'];
 const nextIdx = () => { for (let i = 0; i < N; i++) if (!done[i]) return i; return N; };
 
 // ---------- the path ----------
@@ -142,6 +208,7 @@ const toast = (msg) => { const t = document.getElementById('toast'); t.textConte
 function render() {
   const nx = nextIdx(); let k = 0; let html = '';
   document.getElementById('stars').textContent = `⭐ ${Object.keys(done).length}`;
+  html += `<div class="dev" id="dev"></div><div class="daily" id="daily"></div>`;
   for (const s of SECTIONS) {
     const got = Array.from({ length: s.to - s.from }, (_, j) => done[s.from + j]).filter(Boolean).length;
     html += `<div class="sec ${s.cls}"><div><small>Section ${s.n}</small><b>${s.name}</b></div><span class="badge">${got} / ${s.to - s.from}</span></div>`;
@@ -162,13 +229,59 @@ function render() {
     }
   }
   if (nx === N) html += `<div class="sec s3" style="position:relative"><div><small>All done</small><b>You're Kinder Ready, Friend! 🎉</b></div></div>`;
-  path.innerHTML = html;
+  path.innerHTML = html; renderPet();
   path.querySelectorAll('[data-i]').forEach((b) => b.onclick = () => {
     const i = +b.dataset.i;
     if (done[i] || i === nextIdx()) startCh(i);
     else { b.parentElement.classList.remove('shake'); void b.offsetWidth; b.parentElement.classList.add('shake'); toast('🔒 Finish the one before first!'); }
   });
+  path.querySelectorAll('[data-q]').forEach((b) => b.onclick = () => startCh(+b.dataset.q));
   path.querySelectorAll('[data-prize]').forEach((b) => b.onclick = () => toast(b.closest('.lock') ? '🔒 Finish this section to open it!' : '🎉 You opened the prize! Great work!'));
+}
+
+function mood() {
+  const c = careRaw; if (c.asleep) return { f: '😴', t: 'Zzz...' };
+  if (c.poop > 1) return { f: '🤢', t: 'Eww, it is messy!' };
+  if (c.hunger < 25) return { f: '😭', t: 'I am so hungry!' };
+  if (c.energy < 20) return { f: '🥱', t: 'So sleepy...' };
+  if (c.fun < 25) return { f: '😟', t: 'Play with me!' };
+  if (c.hunger > 70 && c.fun > 70) return { f: '🤩', t: 'Best day ever!' };
+  return { f: '😊', t: STAGES[stageOf()].say };
+}
+function renderPet() {
+  const dev = document.getElementById('dev'); if (!dev) return;
+  const c = careRaw, si = stageOf(), S = STAGES[si], nxt = STAGES[si + 1], pct = nxt ? Math.min(100, ((c.pts - S.at) / (nxt.at - S.at)) * 100) : 100, m = mood();
+  const bar = (n, e, v, col) => `<div class="st">${e} ${n}<i><b style="width:${v}%;background:${v < 25 ? '#e5484d' : col}"></b></i></div>`;
+  dev.innerHTML = `<div class="brandline">★ DINO · PAL ★</div>
+    <div class="lcd ${c.asleep ? 'night' : ''}">
+      <div class="sunmoon">${c.asleep ? '🌙' : '☀️'}</div>${c.asleep ? '' : '<div class="cloud" style="top:14%">☁️</div><div class="cloud" style="top:30%;animation-delay:-7s">☁️</div>'}
+      ${c.asleep ? '<div class="zzz">Z z z</div>' : `<div class="bubble">${m.t}</div>`}
+      <div class="sprite ${c.asleep || c.poop || c.hunger < 25 ? 'still' : ''}" id="sprite">${c.asleep && si > 1 ? '😴' : S.e}<span style="position:absolute;right:-10px;top:-8px;font-size:30px">${c.asleep ? '' : m.f}</span></div>
+      ${Array.from({ length: c.poop }, (_, i) => `<div class="poop" style="left:${14 + i * 24}%">💩</div>`).join('')}
+      <div class="hud">${bar('Tummy', '🍖', Math.round(c.hunger), '#009739')}${bar('Fun', '🎈', Math.round(c.fun), '#3a7bd5')}${bar('Energy', '⚡', Math.round(c.energy), '#f2b705')}${bar('Clean', '🧼', Math.round(c.clean), '#22c35e')}</div>
+    </div>
+    <div class="foodline">${S.n} · growing ${Math.round(pct)}% · 🔥 ${c.streak} day${c.streak === 1 ? '' : 's'}</div>
+    <div class="mini">Earn 🍖 food by finishing lessons!</div>
+    <div class="acts">
+      <button class="act ${c.food > 0 && !c.asleep ? '' : 'dis'}" style="background:var(--g)" data-a="feed"><span>🍖</span>Feed ${c.food}</button>
+      <button class="act ${c.asleep ? 'dis' : ''}" style="background:var(--b2)" data-a="play"><span>🎈</span>Play</button>
+      <button class="act ${c.poop ? '' : 'dis'}" style="background:#12a8a0" data-a="clean"><span>🧼</span>Clean</button>
+      <button class="act" style="background:var(--blue)" data-a="sleep"><span>${c.asleep ? '☀️' : '💡'}</span>${c.asleep ? 'Wake' : 'Sleep'}</button>
+    </div>`;
+  const sp = document.getElementById('sprite'); if (sp) sp.onclick = () => { sp.classList.remove('hop'); void sp.offsetWidth; sp.classList.add('hop'); toast(mood().t); };
+  dev.querySelectorAll('[data-a]').forEach((b) => b.onclick = () => act(b.dataset.a));
+  const ids = dailyIds();
+  document.getElementById('daily').innerHTML = `<div class="care"><span>Today's care quests</span><span>⭐ ${Object.keys(done).length}</span></div>` + ids.map((id, j) => { const dn = day.played.includes(id); return `<button class="quest ${dn ? 'dn' : ''}" data-q="${id}"><div class="ic" style="background:${LESSONS[id].c[0]}33">${LESSONS[id].g}</div><div><b>${QUEST_TXT[j % 4]}</b><small>${LESSONS[id].t} · +2 🍖</small></div><div class="ck">${dn ? '✓' : ''}</div></button>`; }).join('');
+  document.querySelectorAll('[data-q]').forEach((b) => b.onclick = () => startCh(+b.dataset.q));
+}
+function act(a) {
+  const c = careRaw;
+  if (a === 'sleep') { c.asleep = !c.asleep; toast(c.asleep ? '🌙 Night night!' : '☀️ Good morning!'); }
+  else if (c.asleep) { toast('😴 Shh, it is sleeping!'); }
+  else if (a === 'feed') { if (c.food < 1) { toast('🍖 No food! Finish a lesson to earn some.'); } else { c.food--; c.hunger = clamp(c.hunger + 35); if (Math.random() < .4) c.poop = Math.min(3, c.poop + 1); toast('😋 Nom nom nom!'); } }
+  else if (a === 'play') { c.fun = clamp(c.fun + 30); c.energy = clamp(c.energy - 6); c.hunger = clamp(c.hunger - 4); toast('🎈 Wheee! So fun!'); }
+  else if (a === 'clean') { if (c.poop) { c.poop = 0; c.clean = 100; toast('✨ Sparkly clean!'); } else toast('🧼 All clean already!'); }
+  saveCare(); renderPet();
 }
 function scrollToCurrent(smooth) {
   const el = path.querySelector('.cur') || path.lastElementChild; if (!el) return;
@@ -192,11 +305,18 @@ function round() {
 }
 function win() {
   const first = !done[chLesson]; done[chLesson] = 1; save();
-  chCard.innerHTML = `<div class="won"><div class="big">⭐</div><h3>Great job, Friend!</h3><p>${LESSONS[chLesson].t} ${first ? 'complete. You earned a star!' : 'done again. Superstar!'}</p><button>Continue</button></div>`;
-  chCard.querySelector('button').onclick = () => { ch.classList.remove('open'); render(); requestAnimationFrame(() => scrollToCurrent(true)); };
+  const before = stageOf(); let gain = 0;
+  const wasQuest = dailyIds().includes(chLesson) && !day.played.includes(chLesson);
+  if (first) gain += 1; if (wasQuest) gain += 2;
+  if (!day.played.includes(chLesson)) day.played.push(chLesson);
+  if (careRaw.last !== today) { const y = new Date(Date.now() - 864e5).toISOString().slice(0, 10); careRaw.streak = careRaw.last === y ? careRaw.streak + 1 : 1; careRaw.last = today; gain += 1; }
+  careRaw.pts += gain; careRaw.food += gain; careRaw.fun = clamp(careRaw.fun + 10); saveCare();
+  const grew = stageOf() > before;
+  chCard.innerHTML = `<div class="won"><div class="big">${grew ? STAGES[stageOf()].e : '⭐'}</div><h3>${grew ? 'Your dino grew! 🎉' : 'Great job, Friend!'}</h3><p>${LESSONS[chLesson].t} ${first ? 'complete.' : 'done again.'} ${gain ? `You earned +${gain} 🍖 food for your dino! 💛` : 'Superstar!'}${grew ? ` It is now: ${STAGES[stageOf()].n}!` : ''}</p><button>Continue</button></div>`;
+  chCard.querySelector('button').onclick = () => { ch.classList.remove('open'); render(); scroller.style.scrollBehavior = "smooth"; scroller.scrollTop = 0; };
 }
 
-render(); requestAnimationFrame(() => scrollToCurrent(false));
+render(); scroller.scrollTop = 0;
 </script>
 </body>
 </html>

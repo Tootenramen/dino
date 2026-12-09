@@ -1,4 +1,7 @@
 # DINO
+n![DINO: learn it, hatch it, love it](docs/hero.png)
+
+The design mockups (home, Duolingo-style lesson path with a hatching Tamagotchi dino, room) live in [`mockups/`](mockups/review.html).
 
 A voice-led dinosaur learning adventure for a young child getting ready for kindergarten.
 DINO, a small green dinosaur, talks the child through short games about letters, numbers,

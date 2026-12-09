@@ -166,6 +166,48 @@ iframe{position:fixed;inset:0;width:100%;height:100dvh;border:0;display:none} if
   .sec.s3 { background: linear-gradient(135deg, rgba(242,183,5,.95), rgba(254,221,0,.95)); color: var(--ink); box-shadow: 0 6px 0 rgba(170,125,0,.55), 0 20px 40px -18px rgba(1,33,105,.4); }
   .sec.s3 .badge { background: rgba(0,0,0,.1); }
 
+  .pet { margin: 4px 16px 26px; border-radius: 30px; padding: 18px 18px 16px; text-align: center; background: rgba(255,255,255,.78); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,.9); box-shadow: 0 6px 0 rgba(0,0,0,.08), 0 24px 50px -24px rgba(1,33,105,.45); }
+  .pet .mood { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; background: #e6f6ec; color: var(--gd); }
+  .pet .mood.cold { background: #e3ecff; color: var(--blue); }
+  .pet .egg { font-size: 110px; line-height: 1.05; margin: 6px 0 0; cursor: pointer; display: inline-block; filter: drop-shadow(0 16px 14px rgba(0,0,0,.2)); animation: wig 2.6s ease-in-out infinite; transform-origin: 50% 90%; }
+  @keyframes wig { 0%, 60%, 100% { transform: rotate(0); } 66% { transform: rotate(-8deg); } 74% { transform: rotate(8deg); } 82% { transform: rotate(-5deg); } 90% { transform: rotate(0); } }
+  .pet h3 { margin: 2px 0 2px; font-size: 22px; letter-spacing: -.04em; } .pet p { margin: 0 0 10px; font-size: 13px; font-weight: 600; color: #5b615f; }
+  .meter { height: 16px; border-radius: 8px; background: #e5e5e5; overflow: hidden; } .meter i { display: block; height: 100%; border-radius: 8px; background: linear-gradient(90deg, #FEDD00, #22c35e); transition: width .6s; }
+  .stages { display: flex; justify-content: space-between; margin: 10px 4px 14px; font-size: 24px; } .stages span { opacity: .3; filter: grayscale(1); } .stages span.on { opacity: 1; filter: none; }
+  .care { text-align: left; font-weight: 900; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--grey); margin: 6px 2px 6px; display: flex; justify-content: space-between; }
+  .quest { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 18px; background: #fff; border: 2px solid #e5e5e5; box-shadow: 0 4px 0 #e5e5e5; margin-top: 8px; text-align: left; cursor: pointer; width: 100%; font: inherit; color: inherit; }
+  .quest .ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 26px; }
+  .quest b { display: block; font-size: 14px; } .quest small { font-weight: 700; color: #8a8f8d; font-size: 11.5px; }
+  .quest .ck { margin-left: auto; width: 28px; height: 28px; border-radius: 50%; border: 3px solid #d7d3d3; display: grid; place-items: center; font-weight: 900; color: #fff; flex: none; }
+  .quest.dn { background: #f1fbf4; border-color: #bfe9cc; box-shadow: 0 4px 0 #bfe9cc; } .quest.dn .ck { background: var(--accent); border-color: var(--accent); }
+
+  .dev { margin: 4px 14px 26px; padding: 18px 18px 20px; border-radius: 46% 46% 42% 42% / 30% 30% 22% 22%; text-align: center; position: relative;
+    background: radial-gradient(circle at 30% 18%, #fff7a8, #FEDD00 40%, #f2b705); border: 6px solid #fff; box-shadow: 0 8px 0 #b88a00, 0 30px 60px -24px rgba(1,33,105,.55); }
+  .dev .brandline { font-weight: 900; font-size: 11px; letter-spacing: .3em; color: var(--blue); margin: 8px 0 10px; }
+  .lcd { position: relative; margin: 0 auto; width: 100%; aspect-ratio: 5/4; border-radius: 26px; overflow: hidden; border: 6px solid var(--blue); box-shadow: inset 0 0 0 3px rgba(255,255,255,.35), inset 0 10px 30px rgba(0,0,0,.25);
+    background: linear-gradient(180deg, #bfe8a0, #8fd16a 62%, #6ab04c 62%, #5aa03e); }
+  .lcd.night { background: linear-gradient(180deg, #0c2a6e, #012169 62%, #01194f 62%); }
+  .lcd::before { content: &quot;&quot;; position: absolute; inset: 0; z-index: 4; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.05) 0 2px, transparent 2px 4px); }
+  .lcd .sunmoon { position: absolute; right: 12px; top: 8px; font-size: 26px; }
+  .lcd .cloud { position: absolute; font-size: 22px; opacity: .85; animation: drift 14s linear infinite; } @keyframes drift { from { transform: translateX(-30px); } to { transform: translateX(340px); } }
+  .sprite { position: absolute; bottom: 26%; left: 50%; font-size: 84px; line-height: 1; z-index: 3; cursor: pointer; filter: drop-shadow(0 10px 6px rgba(0,0,0,.25)); animation: wander 7s ease-in-out infinite; user-select: none; }
+  @keyframes wander { 0%, 100% { transform: translateX(-90%) scaleX(1); } 45% { transform: translateX(10%) scaleX(1); } 50% { transform: translateX(10%) scaleX(-1); } 95% { transform: translateX(-90%) scaleX(-1); } }
+  .sprite.still { animation: breathe 2.4s ease-in-out infinite; transform: translateX(-50%); } @keyframes breathe { 50% { transform: translateX(-50%) scale(1.06); } }
+  .sprite.hop { animation: hop2 .6s !important; } @keyframes hop2 { 30% { transform: translateX(-50%) translateY(-34px) scale(1.1); } }
+  .bubble { position: absolute; z-index: 5; top: 12%; left: 50%; transform: translateX(-50%); background: #fff; color: var(--ink); font-weight: 800; font-size: 12px; padding: 7px 12px; border-radius: 14px; white-space: nowrap; box-shadow: 0 3px 0 rgba(0,0,0,.15); }
+  .bubble::after { content: &quot;&quot;; position: absolute; left: 50%; top: 100%; margin-left: -6px; border: 6px solid transparent; border-top-color: #fff; }
+  .poop { position: absolute; bottom: 18%; font-size: 26px; z-index: 3; animation: breathe 2s infinite; }
+  .zzz { position: absolute; z-index: 5; top: 26%; left: 58%; font-weight: 900; font-size: 22px; color: #fff; animation: zz 2s ease-in-out infinite; } @keyframes zz { 50% { transform: translateY(-14px); opacity: .4; } }
+  .hud { position: absolute; z-index: 5; left: 8px; right: 8px; bottom: 6px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .st { background: rgba(255,255,255,.88); border-radius: 10px; padding: 3px 6px 5px; font-size: 10px; font-weight: 900; text-align: left; letter-spacing: .02em; }
+  .st i { display: block; margin-top: 3px; height: 6px; border-radius: 3px; background: #ddd; overflow: hidden; } .st i b { display: block; height: 100%; border-radius: 3px; transition: width .5s; }
+  .acts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-top: 16px; }
+  .act { border: 0; border-radius: 20px; padding: 10px 2px 9px; font: 900 11px Archivo, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #fff; cursor: pointer; box-shadow: 0 6px 0 rgba(0,0,0,.25); transition: transform .1s; }
+  .act:active { transform: translateY(5px); box-shadow: 0 1px 0 rgba(0,0,0,.25); } .act span { display: block; font-size: 28px; margin-bottom: 3px; }
+  .act.dis { filter: grayscale(.8); opacity: .6; }
+  .foodline { margin-top: 12px; font-weight: 800; font-size: 13px; color: var(--blue); }
+  .dev .mini { font-size: 12px; font-weight: 700; color: #6b5800; margin-top: 2px; }
+  .daily { margin: 0 16px 26px; padding: 14px 16px 16px; border-radius: 28px; background: rgba(255,255,255,.78); backdrop-filter: blur(16px); border: 1px solid #fff; box-shadow: 0 6px 0 rgba(0,0,0,.08); }
   .row { position: relative; height: 128px; }
   .node { position: absolute; top: 0; left: 50%; width: 84px; margin-left: -42px; text-align: center; }
   .btn { width: 84px; height: 78px; border-radius: 50%; border: 0; cursor: pointer; position: relative; font-size: 34px; display: grid; place-items: center; color: #fff;
@@ -318,6 +360,30 @@ const SECTIONS = [
 const N = LESSONS.length, ROUNDS = 3;
 const done = JSON.parse(localStorage.getItem(&#x27;dino.academy.done&#x27;) || &#x27;{}&#x27;);
 const save = () =&gt; localStorage.setItem(&#x27;dino.academy.done&#x27;, JSON.stringify(done));
+// ---------- the egg: care points hatch it; 3 daily quests keep it warm ----------
+const today = new Date().toISOString().slice(0, 10);
+const day = JSON.parse(localStorage.getItem(&#x27;dino.academy.day&#x27;) || &#x27;{}&#x27;);
+if (day.d !== today) { day.d = today; day.played = []; day.pts = 0; localStorage.setItem(&#x27;dino.academy.day&#x27;, JSON.stringify(day)); }
+const careRaw = Object.assign({ pts: 0, streak: 0, last: &#x27;&#x27;, food: 2, hunger: 70, fun: 70, energy: 80, clean: 100, poop: 0, asleep: false, ts: Date.now() }, JSON.parse(localStorage.getItem(&#x27;dino.academy.care&#x27;) || &#x27;{}&#x27;));
+const clamp = (v) =&gt; Math.max(0, Math.min(100, v));
+function tick() { // real-time life: it gets hungry, bored and sleepy while he is away (never dies, just sad)
+  const hrs = Math.min(24, (Date.now() - careRaw.ts) / 36e5); careRaw.ts = Date.now();
+  careRaw.hunger = clamp(careRaw.hunger - 9 * hrs); careRaw.fun = clamp(careRaw.fun - 11 * hrs);
+  careRaw.energy = clamp(careRaw.energy + (careRaw.asleep ? 28 : -6) * hrs); careRaw.clean = clamp(careRaw.clean - 4 * hrs);
+  if (careRaw.poop &lt; 3 &amp;&amp; Math.random() &lt; Math.min(1, hrs / 3)) careRaw.poop++;
+  if (careRaw.asleep &amp;&amp; careRaw.energy &gt;= 100) careRaw.asleep = false;
+}
+tick(); setInterval(() =&gt; { tick(); saveCare(); renderPet(); }, 60000);
+const saveCare = () =&gt; { localStorage.setItem(&#x27;dino.academy.care&#x27;, JSON.stringify(careRaw)); localStorage.setItem(&#x27;dino.academy.day&#x27;, JSON.stringify(day)); };
+const STAGES = [{ at: 0, e: &#x27;🥚&#x27;, n: &#x27;Egg&#x27;, say: &#x27;Shh... something is inside!&#x27; }, { at: 3, e: &#x27;🥚&#x27;, n: &#x27;Wiggly Egg&#x27;, say: &#x27;It is wiggling! It feels you.&#x27; }, { at: 6, e: &#x27;🐣&#x27;, n: &#x27;Cracking!&#x27;, say: &#x27;Crack, crack! A tiny snout!&#x27; }, { at: 10, e: &#x27;🦕&#x27;, n: &#x27;Baby Dino&#x27;, say: &#x27;It hatched! Say hello!&#x27; }, { at: 15, e: &#x27;🦖&#x27;, n: &#x27;Big Dino&#x27;, say: &#x27;So big and so brave!&#x27; }];
+const stageOf = () =&gt; { let s = 0; STAGES.forEach((x, i) =&gt; { if (careRaw.pts &gt;= x.at) s = i; }); return s; };
+const dailyIds = () =&gt; {
+  const pool = []; const nx = nextIdx(); for (let i = 0; i &lt; N; i++) if (done[i] || i === nx) pool.push(i);
+  const seed = [...today].reduce((a, c) =&gt; a * 31 + c.charCodeAt(0), 7); const out = [];
+  for (let k = 0; out.length &lt; Math.min(3, pool.length); k++) { const p = pool[(seed + k * 5) % pool.length]; if (!out.includes(p)) out.push(p); if (k &gt; 30) break; }
+  return out;
+};
+const QUEST_TXT = [&#x27;Warm up the egg&#x27;, &#x27;Feed the egg&#x27;, &#x27;Sing to the egg&#x27;, &#x27;Cuddle the egg&#x27;];
 const nextIdx = () =&gt; { for (let i = 0; i &lt; N; i++) if (!done[i]) return i; return N; };
 
 // ---------- the path ----------
@@ -326,6 +392,7 @@ const toast = (msg) =&gt; { const t = document.getElementById(&#x27;toast&#x27;)
 function render() {
   const nx = nextIdx(); let k = 0; let html = &#x27;&#x27;;
   document.getElementById(&#x27;stars&#x27;).textContent = `⭐ ${Object.keys(done).length}`;
+  html += `&lt;div class=&quot;dev&quot; id=&quot;dev&quot;&gt;&lt;/div&gt;&lt;div class=&quot;daily&quot; id=&quot;daily&quot;&gt;&lt;/div&gt;`;
   for (const s of SECTIONS) {
     const got = Array.from({ length: s.to - s.from }, (_, j) =&gt; done[s.from + j]).filter(Boolean).length;
     html += `&lt;div class=&quot;sec ${s.cls}&quot;&gt;&lt;div&gt;&lt;small&gt;Section ${s.n}&lt;/small&gt;&lt;b&gt;${s.name}&lt;/b&gt;&lt;/div&gt;&lt;span class=&quot;badge&quot;&gt;${got} / ${s.to - s.from}&lt;/span&gt;&lt;/div&gt;`;
@@ -346,13 +413,59 @@ function render() {
     }
   }
   if (nx === N) html += `&lt;div class=&quot;sec s3&quot; style=&quot;position:relative&quot;&gt;&lt;div&gt;&lt;small&gt;All done&lt;/small&gt;&lt;b&gt;You&#x27;re Kinder Ready, Friend! 🎉&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;`;
-  path.innerHTML = html;
+  path.innerHTML = html; renderPet();
   path.querySelectorAll(&#x27;[data-i]&#x27;).forEach((b) =&gt; b.onclick = () =&gt; {
     const i = +b.dataset.i;
     if (done[i] || i === nextIdx()) startCh(i);
     else { b.parentElement.classList.remove(&#x27;shake&#x27;); void b.offsetWidth; b.parentElement.classList.add(&#x27;shake&#x27;); toast(&#x27;🔒 Finish the one before first!&#x27;); }
   });
+  path.querySelectorAll(&#x27;[data-q]&#x27;).forEach((b) =&gt; b.onclick = () =&gt; startCh(+b.dataset.q));
   path.querySelectorAll(&#x27;[data-prize]&#x27;).forEach((b) =&gt; b.onclick = () =&gt; toast(b.closest(&#x27;.lock&#x27;) ? &#x27;🔒 Finish this section to open it!&#x27; : &#x27;🎉 You opened the prize! Great work!&#x27;));
+}
+
+function mood() {
+  const c = careRaw; if (c.asleep) return { f: &#x27;😴&#x27;, t: &#x27;Zzz...&#x27; };
+  if (c.poop &gt; 1) return { f: &#x27;🤢&#x27;, t: &#x27;Eww, it is messy!&#x27; };
+  if (c.hunger &lt; 25) return { f: &#x27;😭&#x27;, t: &#x27;I am so hungry!&#x27; };
+  if (c.energy &lt; 20) return { f: &#x27;🥱&#x27;, t: &#x27;So sleepy...&#x27; };
+  if (c.fun &lt; 25) return { f: &#x27;😟&#x27;, t: &#x27;Play with me!&#x27; };
+  if (c.hunger &gt; 70 &amp;&amp; c.fun &gt; 70) return { f: &#x27;🤩&#x27;, t: &#x27;Best day ever!&#x27; };
+  return { f: &#x27;😊&#x27;, t: STAGES[stageOf()].say };
+}
+function renderPet() {
+  const dev = document.getElementById(&#x27;dev&#x27;); if (!dev) return;
+  const c = careRaw, si = stageOf(), S = STAGES[si], nxt = STAGES[si + 1], pct = nxt ? Math.min(100, ((c.pts - S.at) / (nxt.at - S.at)) * 100) : 100, m = mood();
+  const bar = (n, e, v, col) =&gt; `&lt;div class=&quot;st&quot;&gt;${e} ${n}&lt;i&gt;&lt;b style=&quot;width:${v}%;background:${v &lt; 25 ? &#x27;#e5484d&#x27; : col}&quot;&gt;&lt;/b&gt;&lt;/i&gt;&lt;/div&gt;`;
+  dev.innerHTML = `&lt;div class=&quot;brandline&quot;&gt;★ DINO · PAL ★&lt;/div&gt;
+    &lt;div class=&quot;lcd ${c.asleep ? &#x27;night&#x27; : &#x27;&#x27;}&quot;&gt;
+      &lt;div class=&quot;sunmoon&quot;&gt;${c.asleep ? &#x27;🌙&#x27; : &#x27;☀️&#x27;}&lt;/div&gt;${c.asleep ? &#x27;&#x27; : &#x27;&lt;div class=&quot;cloud&quot; style=&quot;top:14%&quot;&gt;☁️&lt;/div&gt;&lt;div class=&quot;cloud&quot; style=&quot;top:30%;animation-delay:-7s&quot;&gt;☁️&lt;/div&gt;&#x27;}
+      ${c.asleep ? &#x27;&lt;div class=&quot;zzz&quot;&gt;Z z z&lt;/div&gt;&#x27; : `&lt;div class=&quot;bubble&quot;&gt;${m.t}&lt;/div&gt;`}
+      &lt;div class=&quot;sprite ${c.asleep || c.poop || c.hunger &lt; 25 ? &#x27;still&#x27; : &#x27;&#x27;}&quot; id=&quot;sprite&quot;&gt;${c.asleep &amp;&amp; si &gt; 1 ? &#x27;😴&#x27; : S.e}&lt;span style=&quot;position:absolute;right:-10px;top:-8px;font-size:30px&quot;&gt;${c.asleep ? &#x27;&#x27; : m.f}&lt;/span&gt;&lt;/div&gt;
+      ${Array.from({ length: c.poop }, (_, i) =&gt; `&lt;div class=&quot;poop&quot; style=&quot;left:${14 + i * 24}%&quot;&gt;💩&lt;/div&gt;`).join(&#x27;&#x27;)}
+      &lt;div class=&quot;hud&quot;&gt;${bar(&#x27;Tummy&#x27;, &#x27;🍖&#x27;, Math.round(c.hunger), &#x27;#009739&#x27;)}${bar(&#x27;Fun&#x27;, &#x27;🎈&#x27;, Math.round(c.fun), &#x27;#3a7bd5&#x27;)}${bar(&#x27;Energy&#x27;, &#x27;⚡&#x27;, Math.round(c.energy), &#x27;#f2b705&#x27;)}${bar(&#x27;Clean&#x27;, &#x27;🧼&#x27;, Math.round(c.clean), &#x27;#22c35e&#x27;)}&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;foodline&quot;&gt;${S.n} · growing ${Math.round(pct)}% · 🔥 ${c.streak} day${c.streak === 1 ? &#x27;&#x27; : &#x27;s&#x27;}&lt;/div&gt;
+    &lt;div class=&quot;mini&quot;&gt;Earn 🍖 food by finishing lessons!&lt;/div&gt;
+    &lt;div class=&quot;acts&quot;&gt;
+      &lt;button class=&quot;act ${c.food &gt; 0 &amp;&amp; !c.asleep ? &#x27;&#x27; : &#x27;dis&#x27;}&quot; style=&quot;background:var(--g)&quot; data-a=&quot;feed&quot;&gt;&lt;span&gt;🍖&lt;/span&gt;Feed ${c.food}&lt;/button&gt;
+      &lt;button class=&quot;act ${c.asleep ? &#x27;dis&#x27; : &#x27;&#x27;}&quot; style=&quot;background:var(--b2)&quot; data-a=&quot;play&quot;&gt;&lt;span&gt;🎈&lt;/span&gt;Play&lt;/button&gt;
+      &lt;button class=&quot;act ${c.poop ? &#x27;&#x27; : &#x27;dis&#x27;}&quot; style=&quot;background:#12a8a0&quot; data-a=&quot;clean&quot;&gt;&lt;span&gt;🧼&lt;/span&gt;Clean&lt;/button&gt;
+      &lt;button class=&quot;act&quot; style=&quot;background:var(--blue)&quot; data-a=&quot;sleep&quot;&gt;&lt;span&gt;${c.asleep ? &#x27;☀️&#x27; : &#x27;💡&#x27;}&lt;/span&gt;${c.asleep ? &#x27;Wake&#x27; : &#x27;Sleep&#x27;}&lt;/button&gt;
+    &lt;/div&gt;`;
+  const sp = document.getElementById(&#x27;sprite&#x27;); if (sp) sp.onclick = () =&gt; { sp.classList.remove(&#x27;hop&#x27;); void sp.offsetWidth; sp.classList.add(&#x27;hop&#x27;); toast(mood().t); };
+  dev.querySelectorAll(&#x27;[data-a]&#x27;).forEach((b) =&gt; b.onclick = () =&gt; act(b.dataset.a));
+  const ids = dailyIds();
+  document.getElementById(&#x27;daily&#x27;).innerHTML = `&lt;div class=&quot;care&quot;&gt;&lt;span&gt;Today&#x27;s care quests&lt;/span&gt;&lt;span&gt;⭐ ${Object.keys(done).length}&lt;/span&gt;&lt;/div&gt;` + ids.map((id, j) =&gt; { const dn = day.played.includes(id); return `&lt;button class=&quot;quest ${dn ? &#x27;dn&#x27; : &#x27;&#x27;}&quot; data-q=&quot;${id}&quot;&gt;&lt;div class=&quot;ic&quot; style=&quot;background:${LESSONS[id].c[0]}33&quot;&gt;${LESSONS[id].g}&lt;/div&gt;&lt;div&gt;&lt;b&gt;${QUEST_TXT[j % 4]}&lt;/b&gt;&lt;small&gt;${LESSONS[id].t} · +2 🍖&lt;/small&gt;&lt;/div&gt;&lt;div class=&quot;ck&quot;&gt;${dn ? &#x27;✓&#x27; : &#x27;&#x27;}&lt;/div&gt;&lt;/button&gt;`; }).join(&#x27;&#x27;);
+  document.querySelectorAll(&#x27;[data-q]&#x27;).forEach((b) =&gt; b.onclick = () =&gt; startCh(+b.dataset.q));
+}
+function act(a) {
+  const c = careRaw;
+  if (a === &#x27;sleep&#x27;) { c.asleep = !c.asleep; toast(c.asleep ? &#x27;🌙 Night night!&#x27; : &#x27;☀️ Good morning!&#x27;); }
+  else if (c.asleep) { toast(&#x27;😴 Shh, it is sleeping!&#x27;); }
+  else if (a === &#x27;feed&#x27;) { if (c.food &lt; 1) { toast(&#x27;🍖 No food! Finish a lesson to earn some.&#x27;); } else { c.food--; c.hunger = clamp(c.hunger + 35); if (Math.random() &lt; .4) c.poop = Math.min(3, c.poop + 1); toast(&#x27;😋 Nom nom nom!&#x27;); } }
+  else if (a === &#x27;play&#x27;) { c.fun = clamp(c.fun + 30); c.energy = clamp(c.energy - 6); c.hunger = clamp(c.hunger - 4); toast(&#x27;🎈 Wheee! So fun!&#x27;); }
+  else if (a === &#x27;clean&#x27;) { if (c.poop) { c.poop = 0; c.clean = 100; toast(&#x27;✨ Sparkly clean!&#x27;); } else toast(&#x27;🧼 All clean already!&#x27;); }
+  saveCare(); renderPet();
 }
 function scrollToCurrent(smooth) {
   const el = path.querySelector(&#x27;.cur&#x27;) || path.lastElementChild; if (!el) return;
@@ -376,11 +489,18 @@ function round() {
 }
 function win() {
   const first = !done[chLesson]; done[chLesson] = 1; save();
-  chCard.innerHTML = `&lt;div class=&quot;won&quot;&gt;&lt;div class=&quot;big&quot;&gt;⭐&lt;/div&gt;&lt;h3&gt;Great job, Friend!&lt;/h3&gt;&lt;p&gt;${LESSONS[chLesson].t} ${first ? &#x27;complete. You earned a star!&#x27; : &#x27;done again. Superstar!&#x27;}&lt;/p&gt;&lt;button&gt;Continue&lt;/button&gt;&lt;/div&gt;`;
-  chCard.querySelector(&#x27;button&#x27;).onclick = () =&gt; { ch.classList.remove(&#x27;open&#x27;); render(); requestAnimationFrame(() =&gt; scrollToCurrent(true)); };
+  const before = stageOf(); let gain = 0;
+  const wasQuest = dailyIds().includes(chLesson) &amp;&amp; !day.played.includes(chLesson);
+  if (first) gain += 1; if (wasQuest) gain += 2;
+  if (!day.played.includes(chLesson)) day.played.push(chLesson);
+  if (careRaw.last !== today) { const y = new Date(Date.now() - 864e5).toISOString().slice(0, 10); careRaw.streak = careRaw.last === y ? careRaw.streak + 1 : 1; careRaw.last = today; gain += 1; }
+  careRaw.pts += gain; careRaw.food += gain; careRaw.fun = clamp(careRaw.fun + 10); saveCare();
+  const grew = stageOf() &gt; before;
+  chCard.innerHTML = `&lt;div class=&quot;won&quot;&gt;&lt;div class=&quot;big&quot;&gt;${grew ? STAGES[stageOf()].e : &#x27;⭐&#x27;}&lt;/div&gt;&lt;h3&gt;${grew ? &#x27;Your dino grew! 🎉&#x27; : &#x27;Great job, Friend!&#x27;}&lt;/h3&gt;&lt;p&gt;${LESSONS[chLesson].t} ${first ? &#x27;complete.&#x27; : &#x27;done again.&#x27;} ${gain ? `You earned +${gain} 🍖 food for your dino! 💛` : &#x27;Superstar!&#x27;}${grew ? ` It is now: ${STAGES[stageOf()].n}!` : &#x27;&#x27;}&lt;/p&gt;&lt;button&gt;Continue&lt;/button&gt;&lt;/div&gt;`;
+  chCard.querySelector(&#x27;button&#x27;).onclick = () =&gt; { ch.classList.remove(&#x27;open&#x27;); render(); scroller.style.scrollBehavior = &quot;smooth&quot;; scroller.scrollTop = 0; };
 }
 
-render(); requestAnimationFrame(() =&gt; scrollToCurrent(false));
+render(); scroller.scrollTop = 0;
 &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;
