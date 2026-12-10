@@ -1,8 +1,8 @@
 # DINO
 
-[![DINO: learn it, hatch it, love it](docs/hero.png)](https://tootenramen.github.io/dino/)
+[![DINO: learn it, hatch it, love it](docs/hero.png)](https://tootenramen.github.io/dino/play/)
 
-**[▶ Play DINO](https://tootenramen.github.io/dino/)**
+**[▶ Play DINO Academy](https://tootenramen.github.io/dino/play/)** (lesson path, hatching dino, room, trips) · [the original voice-led game](https://tootenramen.github.io/dino/)
 
 The design mockups (home, Duolingo-style lesson path with a hatching Tamagotchi dino, room) live in [`mockups/`](mockups/review.html).
 
