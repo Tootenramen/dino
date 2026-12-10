@@ -150,4 +150,5 @@
   setInterval(() => { const e = document.getElementById('tleft'); if (page === 'trips' && X.trip) { const r = X.trip.end - Date.now(); if (r <= 0) { drawNav(); drawPage(); } else { e.textContent = mmss(r); const b = document.getElementById('tbar'); if (b) b.style.width = Math.min(100, ((Date.now() - (X.trip.end - TRIP_MS)) / TRIP_MS) * 100) + '%'; } } else if (X.trip && r0()) drawNav(); }, 1000);
   const r0 = () => X.trip && Date.now() >= X.trip.end;
   renderPet();
+  if (location.hash === '#room') go('room');
 })();

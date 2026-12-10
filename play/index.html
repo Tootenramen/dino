@@ -2,324 +2,68 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DINO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friend</title>
+<script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Playfair Display', 'serif'] } } } };
+</script>
 <style>
-  :root { --ink: #201E1D; --grey: #9B9797; --tick: #D7D3D3; --pill: #F1F0F0; --accent: #009739; --gold: #FEDD00; --blue: #012169; }
-  html, body { margin: 0; height: 100%; -webkit-font-smoothing: antialiased; }
-  body { font-family: "Archivo", system-ui, sans-serif; color: var(--ink); background: #e9efee; overflow: hidden; }
-  a { color: var(--ink); text-decoration: none; }
-  #bg { position: fixed; inset: 0; overflow: hidden; z-index: 0; background: #eef1f0; }
-  #bg video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; z-index: 1; }
-  #bg::after { content: ""; position: absolute; inset: 0; z-index: 3; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); background: rgba(140,140,140,.06);
-    -webkit-mask: linear-gradient(90deg,#000,transparent 5%,transparent 95%,#000), linear-gradient(#000,transparent 5%,transparent 95%,#000);
-    mask: linear-gradient(90deg,#000,transparent 5%,transparent 95%,#000), linear-gradient(#000,transparent 5%,transparent 95%,#000); }
-
-  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; padding: 16px clamp(14px, 4vw, 48px); }
-  .glass { background: rgba(255,255,255,.66); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.85); }
-  .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 18px; letter-spacing: -.02em; padding: 8px 14px 8px 10px; border-radius: 999px; }
-  .chips { display: flex; gap: 8px; }
-  .chip { height: 40px; display: inline-flex; align-items: center; gap: 6px; padding: 0 16px; border-radius: 999px; font-weight: 800; font-size: 13px; box-sizing: border-box; }
-  .chip.room { background: var(--ink); color: #fff; border: 0; }
-
-  #scroll { position: fixed; inset: 0; z-index: 10; overflow-y: auto; overflow-x: hidden; scroll-behavior: smooth; padding: 92px 0 120px; box-sizing: border-box; }
-  #path { position: relative; width: min(440px, 100%); margin: 0 auto; }
-  .sec { position: sticky; top: 8px; z-index: 5; margin: 8px 16px 34px; padding: 14px 20px; border-radius: 22px; color: #fff; display: flex; align-items: center; justify-content: space-between;
-    background: linear-gradient(135deg, rgba(0,151,57,.92), rgba(0,120,60,.92)); backdrop-filter: blur(12px); box-shadow: 0 6px 0 rgba(0,90,40,.55), 0 20px 40px -18px rgba(1,33,105,.4); }
-  .sec small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
-  .sec b { font-size: 20px; letter-spacing: -.03em; }
-  .sec .badge { font-size: 13px; font-weight: 800; background: rgba(255,255,255,.22); padding: 7px 12px; border-radius: 999px; }
-  .sec.s2 { background: linear-gradient(135deg, rgba(1,33,105,.92), rgba(58,123,213,.92)); box-shadow: 0 6px 0 rgba(1,20,70,.6), 0 20px 40px -18px rgba(1,33,105,.4); }
-  .sec.s3 { background: linear-gradient(135deg, rgba(242,183,5,.95), rgba(254,221,0,.95)); color: var(--ink); box-shadow: 0 6px 0 rgba(170,125,0,.55), 0 20px 40px -18px rgba(1,33,105,.4); }
-  .sec.s3 .badge { background: rgba(0,0,0,.1); }
-
-  .pet { margin: 4px 16px 26px; border-radius: 30px; padding: 18px 18px 16px; text-align: center; background: rgba(255,255,255,.78); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,.9); box-shadow: 0 6px 0 rgba(0,0,0,.08), 0 24px 50px -24px rgba(1,33,105,.45); }
-  .pet .mood { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; background: #e6f6ec; color: var(--gd); }
-  .pet .mood.cold { background: #e3ecff; color: var(--blue); }
-  .pet .egg { font-size: 110px; line-height: 1.05; margin: 6px 0 0; cursor: pointer; display: inline-block; filter: drop-shadow(0 16px 14px rgba(0,0,0,.2)); animation: wig 2.6s ease-in-out infinite; transform-origin: 50% 90%; }
-  @keyframes wig { 0%, 60%, 100% { transform: rotate(0); } 66% { transform: rotate(-8deg); } 74% { transform: rotate(8deg); } 82% { transform: rotate(-5deg); } 90% { transform: rotate(0); } }
-  .pet h3 { margin: 2px 0 2px; font-size: 22px; letter-spacing: -.04em; } .pet p { margin: 0 0 10px; font-size: 13px; font-weight: 600; color: #5b615f; }
-  .meter { height: 16px; border-radius: 8px; background: #e5e5e5; overflow: hidden; } .meter i { display: block; height: 100%; border-radius: 8px; background: linear-gradient(90deg, #FEDD00, #22c35e); transition: width .6s; }
-  .stages { display: flex; justify-content: space-between; margin: 10px 4px 14px; font-size: 24px; } .stages span { opacity: .3; filter: grayscale(1); } .stages span.on { opacity: 1; filter: none; }
-  .care { text-align: left; font-weight: 900; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--grey); margin: 6px 2px 6px; display: flex; justify-content: space-between; }
-  .quest { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 18px; background: #fff; border: 2px solid #e5e5e5; box-shadow: 0 4px 0 #e5e5e5; margin-top: 8px; text-align: left; cursor: pointer; width: 100%; font: inherit; color: inherit; }
-  .quest .ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 26px; }
-  .quest b { display: block; font-size: 14px; } .quest small { font-weight: 700; color: #8a8f8d; font-size: 11.5px; }
-  .quest .ck { margin-left: auto; width: 28px; height: 28px; border-radius: 50%; border: 3px solid #d7d3d3; display: grid; place-items: center; font-weight: 900; color: #fff; flex: none; }
-  .quest.dn { background: #f1fbf4; border-color: #bfe9cc; box-shadow: 0 4px 0 #bfe9cc; } .quest.dn .ck { background: var(--accent); border-color: var(--accent); }
-
-  .dev { margin: 4px 14px 26px; padding: 18px 18px 20px; border-radius: 46% 46% 42% 42% / 30% 30% 22% 22%; text-align: center; position: relative;
-    background: radial-gradient(circle at 30% 18%, #fff7a8, #FEDD00 40%, #f2b705); border: 6px solid #fff; box-shadow: 0 8px 0 #b88a00, 0 30px 60px -24px rgba(1,33,105,.55); }
-  .dev .brandline { font-weight: 900; font-size: 11px; letter-spacing: .3em; color: var(--blue); margin: 8px 0 10px; }
-  .lcd { position: relative; margin: 0 auto; width: 100%; aspect-ratio: 5/4; border-radius: 26px; overflow: hidden; border: 6px solid var(--blue); box-shadow: inset 0 0 0 3px rgba(255,255,255,.35), inset 0 10px 30px rgba(0,0,0,.25);
-    background: linear-gradient(180deg, #bfe8a0, #8fd16a 62%, #6ab04c 62%, #5aa03e); }
-  .lcd.night { background: linear-gradient(180deg, #0c2a6e, #012169 62%, #01194f 62%); }
-  .lcd::before { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.05) 0 2px, transparent 2px 4px); }
-  .lcd .sunmoon { position: absolute; right: 12px; top: 8px; font-size: 26px; }
-  .lcd .cloud { position: absolute; font-size: 22px; opacity: .85; animation: drift 14s linear infinite; } @keyframes drift { from { transform: translateX(-30px); } to { transform: translateX(340px); } }
-  .sprite { position: absolute; bottom: 26%; left: 50%; font-size: 84px; line-height: 1; z-index: 3; cursor: pointer; filter: drop-shadow(0 10px 6px rgba(0,0,0,.25)); animation: wander 7s ease-in-out infinite; user-select: none; }
-  @keyframes wander { 0%, 100% { transform: translateX(-90%) scaleX(1); } 45% { transform: translateX(10%) scaleX(1); } 50% { transform: translateX(10%) scaleX(-1); } 95% { transform: translateX(-90%) scaleX(-1); } }
-  .sprite.still { animation: breathe 2.4s ease-in-out infinite; transform: translateX(-50%); } @keyframes breathe { 50% { transform: translateX(-50%) scale(1.06); } }
-  .sprite.hop { animation: hop2 .6s !important; } @keyframes hop2 { 30% { transform: translateX(-50%) translateY(-34px) scale(1.1); } }
-  .bubble { position: absolute; z-index: 5; top: 12%; left: 50%; transform: translateX(-50%); background: #fff; color: var(--ink); font-weight: 800; font-size: 12px; padding: 7px 12px; border-radius: 14px; white-space: nowrap; box-shadow: 0 3px 0 rgba(0,0,0,.15); }
-  .bubble::after { content: ""; position: absolute; left: 50%; top: 100%; margin-left: -6px; border: 6px solid transparent; border-top-color: #fff; }
-  .poop { position: absolute; bottom: 18%; font-size: 26px; z-index: 3; animation: breathe 2s infinite; }
-  .zzz { position: absolute; z-index: 5; top: 26%; left: 58%; font-weight: 900; font-size: 22px; color: #fff; animation: zz 2s ease-in-out infinite; } @keyframes zz { 50% { transform: translateY(-14px); opacity: .4; } }
-  .hud { position: absolute; z-index: 5; left: 8px; right: 8px; bottom: 6px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-  .st { background: rgba(255,255,255,.88); border-radius: 10px; padding: 3px 6px 5px; font-size: 10px; font-weight: 900; text-align: left; letter-spacing: .02em; }
-  .st i { display: block; margin-top: 3px; height: 6px; border-radius: 3px; background: #ddd; overflow: hidden; } .st i b { display: block; height: 100%; border-radius: 3px; transition: width .5s; }
-  .acts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-top: 16px; }
-  .act { border: 0; border-radius: 20px; padding: 10px 2px 9px; font: 900 11px Archivo, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #fff; cursor: pointer; box-shadow: 0 6px 0 rgba(0,0,0,.25); transition: transform .1s; }
-  .act:active { transform: translateY(5px); box-shadow: 0 1px 0 rgba(0,0,0,.25); } .act span { display: block; font-size: 28px; margin-bottom: 3px; }
-  .act.dis { filter: grayscale(.8); opacity: .6; }
-  .foodline { margin-top: 12px; font-weight: 800; font-size: 13px; color: var(--blue); }
-  .dev .mini { font-size: 12px; font-weight: 700; color: #6b5800; margin-top: 2px; }
-  .daily { margin: 0 16px 26px; padding: 14px 16px 16px; border-radius: 28px; background: rgba(255,255,255,.78); backdrop-filter: blur(16px); border: 1px solid #fff; box-shadow: 0 6px 0 rgba(0,0,0,.08); }
-  .row { position: relative; height: 128px; }
-  .node { position: absolute; top: 0; left: 50%; width: 84px; margin-left: -42px; text-align: center; }
-  .btn { width: 84px; height: 78px; border-radius: 50%; border: 0; cursor: pointer; position: relative; font-size: 34px; display: grid; place-items: center; color: #fff;
-    transition: transform .12s; font-family: inherit; -webkit-tap-highlight-color: transparent; }
-  .btn:active { transform: translateY(6px); }
-  .btn .face { position: absolute; inset: 0; border-radius: 50%; display: grid; place-items: center; }
-  .btn .face::after { content: ""; position: absolute; left: 18%; right: 34%; top: 10%; height: 18%; border-radius: 50%; background: rgba(255,255,255,.35); }
-  .lbl { margin-top: 12px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; text-shadow: 0 1px 10px rgba(255,255,255,.95); }
-  .stars { font-size: 12px; margin-top: 2px; letter-spacing: 1px; }
-  .done .btn { box-shadow: 0 8px 0 #00692a; } .done .face { background: linear-gradient(160deg, #22c35e, #009739); }
-  .done .face span.ck { position: absolute; right: -4px; top: -4px; width: 28px; height: 28px; border-radius: 50%; background: var(--gold); color: var(--ink); font-size: 16px; font-weight: 900; display: grid; place-items: center; box-shadow: 0 2px 0 #b89800; }
-  .cur .btn { box-shadow: 0 8px 0 rgba(0,0,0,.25); }
-  .cur .ring { position: absolute; left: 50%; top: 39px; width: 112px; height: 112px; margin: -56px 0 0 -56px; border-radius: 50%; border: 7px solid rgba(255,255,255,.75); box-sizing: border-box; animation: pulse 1.8s ease-in-out infinite; pointer-events: none; }
-  @keyframes pulse { 50% { transform: scale(1.07); border-color: rgba(254,221,0,.9); } }
-  .start { position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, -14px); background: #fff; color: var(--accent); font-weight: 900; font-size: 15px; letter-spacing: .08em; padding: 10px 16px; border-radius: 14px;
-    border: 2px solid #e5e5e5; box-shadow: 0 4px 0 #e5e5e5; white-space: nowrap; animation: bob 1.4s ease-in-out infinite; pointer-events: none; }
-  .start::after { content: ""; position: absolute; left: 50%; top: 100%; margin-left: -9px; border: 9px solid transparent; border-top-color: #fff; }
-  @keyframes bob { 50% { transform: translate(-50%, -20px); } }
-  .lock .btn { background: #d9dcdb; box-shadow: 0 8px 0 #b3b7b6; color: #a3a8a6; cursor: not-allowed; } .lock .face { filter: grayscale(1); opacity: .5; }
-  .lock .lbl { color: #6c716f; }
-  .extra .btn { font-size: 40px; border-radius: 22px; }
-  .extra.lock .btn { opacity: .85; }
-  .shake { animation: shake .4s; } @keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
-  .mascot { position: absolute; top: -6px; font-size: 64px; animation: hop 2.4s ease-in-out infinite; filter: drop-shadow(0 10px 10px rgba(0,0,0,.18)); pointer-events: none; }
-  @keyframes hop { 0%, 70%, 100% { transform: translateY(0); } 80% { transform: translateY(-16px); } }
-  .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 30px); z-index: 60; padding: 14px 22px; border-radius: 999px; font-weight: 800; opacity: 0; transition: all .35s; pointer-events: none; }
-  .toast.on { opacity: 1; transform: translate(-50%, 0); }
-
-  #ch { position: fixed; inset: 0; z-index: 50; display: none; place-items: center; background: rgba(1, 33, 105, .3); backdrop-filter: blur(10px); }
-  #ch.open { display: grid; }
-  .card { width: min(640px, 92vw); box-sizing: border-box; border-radius: 34px; padding: clamp(20px, 4vw, 36px); background: rgba(255,255,255,.94); box-shadow: 0 40px 90px -30px rgba(1,33,105,.5); text-align: center; animation: up .5s cubic-bezier(.2,.7,.2,1); }
-  @keyframes up { from { opacity: 0; transform: translateY(14px); } }
-  .bar { height: 16px; border-radius: 8px; background: #e5e5e5; overflow: hidden; margin-bottom: 18px; }
-  .bar i { display: block; height: 100%; background: linear-gradient(90deg, #22c35e, #009739); border-radius: 8px; transition: width .5s; }
-  .q { font-weight: 800; letter-spacing: -.04em; font-size: clamp(24px, 3.4vw, 34px); line-height: 1.1; }
-  .show { font-size: clamp(34px, 6vw, 56px); margin: 16px 0 4px; letter-spacing: .08em; line-height: 1.2; }
-  .opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 20px; }
-  .opts button { min-height: clamp(84px, 14vh, 120px); border-radius: 24px; border: 2px solid #e5e5e5; box-shadow: 0 5px 0 #e5e5e5; background: #fff; font: 800 clamp(30px, 5vw, 48px) "Archivo", system-ui, sans-serif; color: var(--ink); cursor: pointer; transition: transform .15s, background .2s; }
-  .opts button:active { transform: translateY(4px); box-shadow: 0 1px 0 #e5e5e5; }
-  .opts button.ok { background: var(--accent); border-color: #00692a; box-shadow: 0 5px 0 #00692a; color: #fff; animation: pop .45s; }
-  .opts button.no { animation: shake .4s; background: #ffe1dc; border-color: #f3b3a8; box-shadow: 0 5px 0 #f3b3a8; }
-  @keyframes pop { 50% { transform: scale(1.08); } }
-  .won .big { font-size: 90px; animation: pop .8s; } .won h3 { font-size: 34px; letter-spacing: -.05em; margin: 8px 0; } .won p { color: var(--grey); font-weight: 600; }
-  .won button { margin-top: 20px; height: 54px; padding: 0 34px; border-radius: 18px; border: 0; background: var(--accent); box-shadow: 0 5px 0 #00692a; color: #fff; font: 900 16px "Archivo", sans-serif; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
-  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .animate-fade-in-up { opacity: 0; animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .organic-text-shadow { filter: drop-shadow(0 2px 12px rgba(0, 0, 0, 0.45)) drop-shadow(0 8px 30px rgba(0, 0, 0, 0.35)); }
+  .organic-button-shadow { filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.08)) drop-shadow(0 1px 3px rgba(0, 0, 0, 0.08)); }
+  .active\:scale-98:active { transform: scale(.98); }
 </style>
 </head>
-<body>
-<div id="bg"><video id="v" class="amb-video" autoplay loop muted playsinline src="https://cdn.sceneai.art/Hero%20Section%20Video/aa476a86-3c53-4229-b946-84f699108e53.mp4"></video></div>
-<nav>
-  <div class="brand glass"><svg viewBox="0 0 40 48" height="22"><path d="m27.6627 4h-15.3253l-12.3374 12.3373v15.3253l12.3374 12.3374h15.3253l12.3373-12.3374v-15.3253zm-13.2049 27.8554-7.90357-7.9036 7.90357-7.9036c2.988-2.988 7.9037-2.988 10.8916 0l7.9036 7.9036-7.9036 7.9036c-2.9879 2.988-7.8072 2.988-10.8916 0z" fill="#009739"/></svg>DINO Academy</div>
-  <div class="chips"><span class="chip glass" id="stars">⭐ 0</span><a class="chip room" href="#" id="roomlink">🏠 My Room</a></div>
-</nav>
-<div id="scroll"><div id="path"></div></div>
-<div id="ch"><div class="card" id="chCard"></div></div>
-<div class="toast glass" id="toast"></div>
+<body class="font-sans">
+<div class="relative min-h-[100dvh] w-full bg-[#030303] overflow-x-hidden flex flex-col">
+  <div class="fixed inset-0 overflow-hidden" style="z-index:0;transform:scaleX(-1)">
+    <video id="v" class="amb-video absolute inset-0 w-full h-full object-contain z-[1]" autoplay loop muted playsinline preload="auto" src="hero_brasil.mp4"></video>
+  </div>
+  <!-- edge bloom: soft blur + faint haze on the outer 5% only, same as the map -->
+  <div class="fixed inset-0 pointer-events-none" style="z-index:2;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);background:rgba(140,140,140,.06);
+    -webkit-mask:linear-gradient(90deg,#000,transparent 5%,transparent 95%,#000),linear-gradient(#000,transparent 5%,transparent 95%,#000);
+    mask:linear-gradient(90deg,#000,transparent 5%,transparent 95%,#000),linear-gradient(#000,transparent 5%,transparent 95%,#000)"></div>
 
-<a href="../toys.html" aria-label="Dinosaur toy shelf in 3D" style="position:fixed;right:14px;bottom:92px;z-index:25;padding:12px 16px;border-radius:22px;background:#ffdd57;color:#1d3b2a;font:700 1rem system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 0 #0003">🦖 My Toys</a>
-<script src="ambient.js"></script>
-<script>
-ambient(document.getElementById('v'), document.getElementById('bg'));
-
-// ---------- lessons ----------
-const pick = (a) => a[Math.floor(Math.random() * a.length)];
-const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const others = (pool, ans, n = 3) => shuffle(pool.filter((x) => x !== ans)).slice(0, n);
-const mk = (q, ans, wrong, show = '') => ({ q, show, opts: shuffle([ans, ...wrong]), ans });
-const AZ = 'ABCDEFGHIJKLMNOPRSTW'.split('');
-const SOUNDS = { A: '🍎', B: '🐻', C: '🐱', D: '🐶', F: '🐟', M: '🌙', S: '☀️', T: '🐢', P: '🐷', H: '🎩' };
-const COLORS = { red: '🔴', blue: '🔵', green: '🟢', yellow: '🟡', purple: '🟣', orange: '🟠' };
-const SHAPES = { circle: '●', square: '■', triangle: '▲', star: '★', heart: '♥' };
-const RHYME = [['cat', '🎩'], ['dog', '🐸'], ['bee', '🌳'], ['car', '⭐'], ['moon', '🥄'], ['bug', '☕']];
-const FEEL = { happy: '😀', sad: '😢', angry: '😠', surprised: '😮', sleepy: '😴', scared: '😨' };
-const OPP = [['hot', '🔥', '❄️'], ['big', '🐘', '🐭'], ['day', '☀️', '🌙'], ['up', '⬆️', '⬇️'], ['fast', '🐆', '🐢'], ['wet', '🌊', '🏜️']];
-const FRUIT = ['🍌', '🍎', '🍓', '🍇', '🍉', '🍐'], NOT_FRUIT = ['🚗', '🐶', '🪑', '⚽', '👟', '📚', '🧸'];
-const SAFE = [['stop sign', '🛑'], ['police officer', '👮'], ['fire truck', '🚒'], ['doctor', '🧑‍⚕️']];
-const LESSONS = [
-  { t: 'Letters', g: '🔤', c: ['#22c35e', '#009739', '#00692a'], gen: () => { const a = pick(AZ); return mk(`Tap the letter ${a}`, a, others(AZ, a)); } },
-  { t: 'Letter Sounds', g: '🐻', c: ['#3a7bd5', '#012169', '#00133f'], gen: () => { const k = pick(Object.keys(SOUNDS)); return mk(`Which one starts with ${k}?`, SOUNDS[k], others(Object.values(SOUNDS), SOUNDS[k])); } },
-  { t: 'Counting', g: '🔢', c: ['#FEDD00', '#f2b705', '#b88a00'], gen: () => { const n = 2 + Math.floor(Math.random() * 8); return mk('How many dinos?', String(n), others(['1','2','3','4','5','6','7','8','9','10'], String(n)), '🦕'.repeat(n)); } },
-  { t: 'Numbers', g: '7️⃣', c: ['#22c35e', '#009739', '#00692a'], gen: () => { const n = String(1 + Math.floor(Math.random() * 20)); return mk(`Tap the number ${n}`, n, others(Array.from({ length: 20 }, (_, i) => String(i + 1)), n)); } },
-  { t: 'Shapes', g: '🔺', c: ['#3a7bd5', '#012169', '#00133f'], gen: () => { const k = pick(Object.keys(SHAPES)); return mk(`Tap the ${k}`, SHAPES[k], others(Object.values(SHAPES), SHAPES[k])); } },
-  { t: 'Colors', g: '🎨', c: ['#FEDD00', '#f2b705', '#b88a00'], gen: () => { const k = pick(Object.keys(COLORS)); return mk(`Tap ${k}`, COLORS[k], others(Object.values(COLORS), COLORS[k])); } },
-  { t: 'Patterns', g: '🟢', c: ['#22c35e', '#009739', '#00692a'], gen: () => { const [a, b] = shuffle(Object.values(COLORS)).slice(0, 2); return mk('What comes next?', a, others(Object.values(COLORS), a), `${a}${b}${a}${b}❔`); } },
-  { t: 'More or Less', g: '⚖️', c: ['#3a7bd5', '#012169', '#00133f'], gen: () => { const a = 2 + Math.floor(Math.random() * 3), b = a + 2 + Math.floor(Math.random() * 3); const m = '🍎'.repeat(b), l = '🍎'.repeat(a); return { q: 'Which has MORE?', show: '', opts: shuffle([m, l]), ans: m, small: 1 }; } },
-  { t: 'Rhymes', g: '🎩', c: ['#FEDD00', '#f2b705', '#b88a00'], gen: () => { const r = pick(RHYME); return mk(`What rhymes with ${r[0]}?`, r[1], others(RHYME.map((x) => x[1]), r[1])); } },
-  { t: 'Feelings', g: '😀', c: ['#22c35e', '#009739', '#00692a'], gen: () => { const k = pick(Object.keys(FEEL)); return mk(`Who feels ${k}?`, FEEL[k], others(Object.values(FEEL), FEEL[k])); } },
-  { t: 'Opposites', g: '🔥', c: ['#3a7bd5', '#012169', '#00133f'], gen: () => { const o = pick(OPP); return mk(`What is the opposite of ${o[0]}?`, o[2], others(OPP.map((x) => x[2]), o[2]), o[1]); } },
-  { t: 'Sorting', g: '🍌', c: ['#FEDD00', '#f2b705', '#b88a00'], gen: () => { const f = pick(FRUIT); return mk('Which one is a FRUIT?', f, others(NOT_FRUIT, null)); } },
-  { t: 'Big & Small', g: '🐘', c: ['#22c35e', '#009739', '#00692a'], gen: () => { const big = Math.random() < .5; const ans = big ? '🐘' : '🐭'; return mk(`Which animal is ${big ? 'BIG' : 'SMALL'}?`, ans, big ? ['🐭', '🐞', '🐤'] : ['🐘', '🦒', '🐋']); } },
-  { t: 'Stay Safe', g: '🛑', c: ['#3a7bd5', '#012169', '#00133f'], gen: () => { const s = pick(SAFE); return mk(`Tap the ${s[0]}`, s[1], others(SAFE.map((x) => x[1]), s[1])); } },
-];
-const SECTIONS = [
-  { n: 1, name: 'Rookie', cls: '', from: 0, to: 5, prize: '🎁' },
-  { n: 2, name: 'Explorer', cls: 's2', from: 5, to: 10, prize: '🎁' },
-  { n: 3, name: 'Kinder Ready', cls: 's3', from: 10, to: 14, prize: '🏆' },
-];
-const N = LESSONS.length, ROUNDS = 3;
-const done = JSON.parse(localStorage.getItem('dino.academy.done') || '{}');
-const save = () => localStorage.setItem('dino.academy.done', JSON.stringify(done));
-// ---------- the egg: care points hatch it; 3 daily quests keep it warm ----------
-const today = new Date().toISOString().slice(0, 10);
-const day = JSON.parse(localStorage.getItem('dino.academy.day') || '{}');
-if (day.d !== today) { day.d = today; day.played = []; day.pts = 0; localStorage.setItem('dino.academy.day', JSON.stringify(day)); }
-const careRaw = Object.assign({ pts: 0, streak: 0, last: '', food: 2, hunger: 70, fun: 70, energy: 80, clean: 100, poop: 0, asleep: false, ts: Date.now() }, JSON.parse(localStorage.getItem('dino.academy.care') || '{}'));
-const clamp = (v) => Math.max(0, Math.min(100, v));
-function tick() { // real-time life: it gets hungry, bored and sleepy while he is away (never dies, just sad)
-  const hrs = Math.min(24, (Date.now() - careRaw.ts) / 36e5); careRaw.ts = Date.now();
-  careRaw.hunger = clamp(careRaw.hunger - 9 * hrs); careRaw.fun = clamp(careRaw.fun - 11 * hrs);
-  careRaw.energy = clamp(careRaw.energy + (careRaw.asleep ? 28 : -6) * hrs); careRaw.clean = clamp(careRaw.clean - 4 * hrs);
-  if (careRaw.poop < 3 && Math.random() < Math.min(1, hrs / 3)) careRaw.poop++;
-  if (careRaw.asleep && careRaw.energy >= 100) careRaw.asleep = false;
-}
-tick(); setInterval(() => { tick(); saveCare(); renderPet(); }, 60000);
-const saveCare = () => { localStorage.setItem('dino.academy.care', JSON.stringify(careRaw)); localStorage.setItem('dino.academy.day', JSON.stringify(day)); };
-const STAGES = [{ at: 0, e: '🥚', n: 'Egg', say: 'Shh... something is inside!' }, { at: 3, e: '🥚', n: 'Wiggly Egg', say: 'It is wiggling! It feels you.' }, { at: 6, e: '🐣', n: 'Cracking!', say: 'Crack, crack! A tiny snout!' }, { at: 10, e: '🦕', n: 'Baby Dino', say: 'It hatched! Say hello!' }, { at: 15, e: '🦖', n: 'Big Dino', say: 'So big and so brave!' }];
-const stageOf = () => { let s = 0; STAGES.forEach((x, i) => { if (careRaw.pts >= x.at) s = i; }); return s; };
-const dailyIds = () => {
-  const pool = []; const nx = nextIdx(); for (let i = 0; i < N; i++) if (done[i] || i === nx) pool.push(i);
-  const seed = [...today].reduce((a, c) => a * 31 + c.charCodeAt(0), 7); const out = [];
-  for (let k = 0; out.length < Math.min(3, pool.length); k++) { const p = pool[(seed + k * 5) % pool.length]; if (!out.includes(p)) out.push(p); if (k > 30) break; }
-  return out;
-};
-const QUEST_TXT = ['Warm up the egg', 'Feed the egg', 'Sing to the egg', 'Cuddle the egg'];
-const nextIdx = () => { for (let i = 0; i < N; i++) if (!done[i]) return i; return N; };
-
-// ---------- the path ----------
-const path = document.getElementById('path'), scroller = document.getElementById('scroll');
-const toast = (msg) => { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 1800); };
-function render() {
-  const nx = nextIdx(); let k = 0; let html = '';
-  document.getElementById('stars').textContent = `⭐ ${Object.keys(done).length}`;
-  html += `<div class="dev" id="dev"></div><div class="daily" id="daily"></div>`;
-  for (const s of SECTIONS) {
-    const got = Array.from({ length: s.to - s.from }, (_, j) => done[s.from + j]).filter(Boolean).length;
-    html += `<div class="sec ${s.cls}"><div><small>Section ${s.n}</small><b>${s.name}</b></div><span class="badge">${got} / ${s.to - s.from}</span></div>`;
-    const items = []; for (let i = s.from; i < s.to; i++) items.push(i); items.push('prize');
-    for (const it of items) {
-      const x = Math.round(Math.sin(k * .85) * 92); k++;
-      if (it === 'prize') {
-        const open = got === s.to - s.from;
-        html += `<div class="row"><div class="node extra ${open ? 'done' : 'lock'}" style="transform:translateX(${x}px)"><button class="btn" data-prize="${s.n}" aria-label="Prize"><span class="face">${open ? s.prize : '🔒'}</span></button><div class="lbl">${open ? 'Prize!' : 'Prize'}</div></div></div>`;
-        continue;
-      }
-      const L = LESSONS[it], st = done[it] ? 'done' : it === nx ? 'cur' : 'lock';
-      const face = st === 'lock' ? `<span class="face">${L.g}</span>` : `<span class="face" style="background:linear-gradient(160deg,${L.c[0]},${L.c[1]})">${L.g}${st === 'done' ? '<span class="ck">✓</span>' : ''}</span>`;
-      const shadow = st === 'cur' ? `style="box-shadow:0 8px 0 ${L.c[2]}"` : '';
-      html += `<div class="row"><div class="node ${st}" style="transform:translateX(${x}px)">${st === 'cur' ? '<div class="ring"></div><div class="start">START</div>' : ''}
-        <button class="btn" data-i="${it}" ${shadow} aria-label="${L.t}">${face}</button><div class="lbl">${L.t}</div>${st === 'done' ? '<div class="stars">⭐⭐⭐</div>' : ''}</div>
-        ${st === 'cur' ? `<div class="mascot" style="left:calc(50% + ${x > 0 ? x - 150 : x + 80}px)">🦕</div>` : ''}</div>`;
-    }
-  }
-  if (nx === N) html += `<div class="sec s3" style="position:relative"><div><small>All done</small><b>You're Kinder Ready, Friend! 🎉</b></div></div>`;
-  path.innerHTML = html; renderPet();
-  path.querySelectorAll('[data-i]').forEach((b) => b.onclick = () => {
-    const i = +b.dataset.i;
-    if (done[i] || i === nextIdx()) startCh(i);
-    else { b.parentElement.classList.remove('shake'); void b.offsetWidth; b.parentElement.classList.add('shake'); toast('🔒 Finish the one before first!'); }
-  });
-  path.querySelectorAll('[data-q]').forEach((b) => b.onclick = () => startCh(+b.dataset.q));
-  path.querySelectorAll('[data-prize]').forEach((b) => b.onclick = () => toast(b.closest('.lock') ? '🔒 Finish this section to open it!' : '🎉 You opened the prize! Great work!'));
-}
-
-function mood() {
-  const c = careRaw; if (c.asleep) return { f: '😴', t: 'Zzz...' };
-  if (c.poop > 1) return { f: '🤢', t: 'Eww, it is messy!' };
-  if (c.hunger < 25) return { f: '😭', t: 'I am so hungry!' };
-  if (c.energy < 20) return { f: '🥱', t: 'So sleepy...' };
-  if (c.fun < 25) return { f: '😟', t: 'Play with me!' };
-  if (c.hunger > 70 && c.fun > 70) return { f: '🤩', t: 'Best day ever!' };
-  return { f: '😊', t: STAGES[stageOf()].say };
-}
-function renderPet() {
-  const dev = document.getElementById('dev'); if (!dev) return;
-  const c = careRaw, si = stageOf(), S = STAGES[si], nxt = STAGES[si + 1], pct = nxt ? Math.min(100, ((c.pts - S.at) / (nxt.at - S.at)) * 100) : 100, m = mood();
-  const bar = (n, e, v, col) => `<div class="st">${e} ${n}<i><b style="width:${v}%;background:${v < 25 ? '#e5484d' : col}"></b></i></div>`;
-  dev.innerHTML = `<div class="brandline">★ DINO · PAL ★</div>
-    <div class="lcd ${c.asleep ? 'night' : ''}">
-      <div class="sunmoon">${c.asleep ? '🌙' : '☀️'}</div>${c.asleep ? '' : '<div class="cloud" style="top:14%">☁️</div><div class="cloud" style="top:30%;animation-delay:-7s">☁️</div>'}
-      ${c.asleep ? '<div class="zzz">Z z z</div>' : `<div class="bubble">${m.t}</div>`}
-      <div class="sprite ${c.asleep || c.poop || c.hunger < 25 ? 'still' : ''}" id="sprite">${c.asleep && si > 1 ? '😴' : S.e}<span style="position:absolute;right:-10px;top:-8px;font-size:30px">${c.asleep ? '' : m.f}</span></div>
-      ${Array.from({ length: c.poop }, (_, i) => `<div class="poop" style="left:${14 + i * 24}%">💩</div>`).join('')}
-      <div class="hud">${bar('Tummy', '🍖', Math.round(c.hunger), '#009739')}${bar('Fun', '🎈', Math.round(c.fun), '#3a7bd5')}${bar('Energy', '⚡', Math.round(c.energy), '#f2b705')}${bar('Clean', '🧼', Math.round(c.clean), '#22c35e')}</div>
+  <header class="relative z-10 flex items-center justify-between px-6 md:px-16 lg:px-24 pt-8">
+    <div class="text-white text-xl md:text-2xl font-light tracking-widest flex items-center gap-1.5 font-sans organic-text-shadow animate-fade-in-up">
+      <span class="text-white font-medium text-lg">+</span>Friend
     </div>
-    <div class="foodline">${S.n} · growing ${Math.round(pct)}% · 🔥 ${c.streak} day${c.streak === 1 ? '' : 's'}</div>
-    <div class="mini">Earn 🍖 food by finishing lessons!</div>
-    <div class="acts">
-      <button class="act ${c.food > 0 && !c.asleep ? '' : 'dis'}" style="background:var(--g)" data-a="feed"><span>🍖</span>Feed ${c.food}</button>
-      <button class="act ${c.asleep ? 'dis' : ''}" style="background:var(--b2)" data-a="play"><span>🎈</span>Play</button>
-      <button class="act ${c.poop ? '' : 'dis'}" style="background:#12a8a0" data-a="clean"><span>🧼</span>Clean</button>
-      <button class="act" style="background:var(--blue)" data-a="sleep"><span>${c.asleep ? '☀️' : '💡'}</span>${c.asleep ? 'Wake' : 'Sleep'}</button>
-    </div>`;
-  const sp = document.getElementById('sprite'); if (sp) sp.onclick = () => { sp.classList.remove('hop'); void sp.offsetWidth; sp.classList.add('hop'); toast(mood().t); };
-  dev.querySelectorAll('[data-a]').forEach((b) => b.onclick = () => act(b.dataset.a));
-  const ids = dailyIds();
-  document.getElementById('daily').innerHTML = `<div class="care"><span>Today's care quests</span><span>⭐ ${Object.keys(done).length}</span></div>` + ids.map((id, j) => { const dn = day.played.includes(id); return `<button class="quest ${dn ? 'dn' : ''}" data-q="${id}"><div class="ic" style="background:${LESSONS[id].c[0]}33">${LESSONS[id].g}</div><div><b>${QUEST_TXT[j % 4]}</b><small>${LESSONS[id].t} · +2 🍖</small></div><div class="ck">${dn ? '✓' : ''}</div></button>`; }).join('');
-  document.querySelectorAll('[data-q]').forEach((b) => b.onclick = () => startCh(+b.dataset.q));
-  if (window.extras) window.extras();
-}
-function act(a) {
-  const c = careRaw;
-  if (a === 'sleep') { c.asleep = !c.asleep; toast(c.asleep ? '🌙 Night night!' : '☀️ Good morning!'); }
-  else if (c.asleep) { toast('😴 Shh, it is sleeping!'); }
-  else if (a === 'feed') { if (c.food < 1) { toast('🍖 No food! Finish a lesson to earn some.'); } else { c.food--; c.hunger = clamp(c.hunger + 35); if (Math.random() < .4) c.poop = Math.min(3, c.poop + 1); toast('😋 Nom nom nom!'); } }
-  else if (a === 'play') { c.fun = clamp(c.fun + 30); c.energy = clamp(c.energy - 6); c.hunger = clamp(c.hunger - 4); toast('🎈 Wheee! So fun!'); }
-  else if (a === 'clean') { if (c.poop) { c.poop = 0; c.clean = 100; toast('✨ Sparkly clean!'); } else toast('🧼 All clean already!'); }
-  saveCare(); renderPet();
-}
-function scrollToCurrent(smooth) {
-  const el = path.querySelector('.cur') || path.lastElementChild; if (!el) return;
-  scroller.style.scrollBehavior = smooth ? 'smooth' : 'auto';
-  scroller.scrollTop = el.getBoundingClientRect().top + scroller.scrollTop - innerHeight * .45;
-}
+    <nav class="hidden md:flex items-center gap-10 animate-fade-in-up">
+      <a href="#" class="text-xs font-medium text-white tracking-[0.15em] uppercase hover:opacity-75 transition-opacity duration-300 organic-text-shadow">🏠 Home</a>
+      <a href="#" class="text-xs font-medium text-white tracking-[0.15em] uppercase hover:opacity-75 transition-opacity duration-300 organic-text-shadow">🦕 Dinos</a>
+      <a href="#" class="text-xs font-medium text-white tracking-[0.15em] uppercase hover:opacity-75 transition-opacity duration-300 organic-text-shadow">🎮 Games</a>
+      <a href="#" class="text-xs font-medium text-white tracking-[0.15em] uppercase hover:opacity-75 transition-opacity duration-300 organic-text-shadow">📚 Stories</a>
+      <a href="#" class="text-xs font-medium text-white tracking-[0.15em] uppercase hover:opacity-75 transition-opacity duration-300 organic-text-shadow">⭐ Stars</a>
+    </nav>
+    <button class="rounded-full px-5 py-2.5 text-xs md:text-sm font-medium tracking-wide text-white bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/20 hover:border-white/35 organic-button-shadow active:scale-95 transition-all duration-300 ease-out animate-fade-in-up">Let's Play! 🦖</button>
+  </header>
 
-// ---------- challenge: no way out until it's finished ----------
-const ch = document.getElementById('ch'), chCard = document.getElementById('chCard');
-let chLesson = 0, chRound = 0;
-function startCh(i) { chLesson = i; chRound = 0; ch.classList.add('open'); round(); }
-function round() {
-  const r = LESSONS[chLesson].gen();
-  chCard.innerHTML = `<div class="bar"><i style="width:${(chRound / ROUNDS) * 100}%"></i></div>
-    <div class="q">${r.q}</div>${r.show ? `<div class="show">${r.show}</div>` : ''}
-    <div class="opts">${r.opts.map((o) => `<button style="${r.small ? 'font-size:28px;letter-spacing:.05em' : ''}">${o}</button>`).join('')}</div>`;
-  chCard.querySelectorAll('.opts button').forEach((b, j) => b.onclick = () => {
-    if (r.opts[j] === r.ans) { b.classList.add('ok'); chCard.querySelector('.bar i').style.width = `${((chRound + 1) / ROUNDS) * 100}%`; setTimeout(() => { chRound++; if (chRound < ROUNDS) round(); else win(); }, 650); }
-    else { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); }
-  });
-}
-function win() {
-  const first = !done[chLesson]; done[chLesson] = 1; save();
-  const before = stageOf(); let gain = 0;
-  const wasQuest = dailyIds().includes(chLesson) && !day.played.includes(chLesson);
-  if (first) gain += 1; if (wasQuest) gain += 2;
-  if (!day.played.includes(chLesson)) day.played.push(chLesson);
-  if (careRaw.last !== today) { const y = new Date(Date.now() - 864e5).toISOString().slice(0, 10); careRaw.streak = careRaw.last === y ? careRaw.streak + 1 : 1; careRaw.last = today; gain += 1; }
-  careRaw.pts += gain; careRaw.food += gain; careRaw.fun = clamp(careRaw.fun + 10); saveCare();
-  const grew = stageOf() > before;
-  chCard.innerHTML = `<div class="won"><div class="big">${grew ? STAGES[stageOf()].e : '⭐'}</div><h3>${grew ? 'Your dino grew! 🎉' : 'Great job, Friend!'}</h3><p>${LESSONS[chLesson].t} ${first ? 'complete.' : 'done again.'} ${gain ? `You earned +${gain} 🍖 food for your dino! 💛` : 'Superstar!'}${grew ? ` It is now: ${STAGES[stageOf()].n}!` : ''}</p><button>Continue</button></div>`;
-  chCard.querySelector('button').onclick = () => { ch.classList.remove('open'); render(); scroller.style.scrollBehavior = "smooth"; scroller.scrollTop = 0; };
-}
-
-render(); scroller.scrollTop = 0;
-</script>
-<script src="merged.js"></script>
+  <main class="relative z-10 flex-1 flex flex-col justify-end items-end text-right px-6 md:px-16 lg:px-24" style="padding-bottom:clamp(40px,14vh,160px)"><div class="w-[min(40vw,420px)] min-w-[240px] flex flex-col items-end">
+    <div class="flex flex-row-reverse items-center gap-3 mb-3 animate-fade-in-up organic-text-shadow">
+      <span class="h-[1px] w-5 bg-white"></span>
+      <span class="text-white text-[8px] md:text-[9.5px] font-semibold tracking-[0.28em] uppercase">Hey Explorer! 🦕 Roarrr!</span>
+    </div>
+    <h1 class="text-[clamp(20px,2.5vw,32px)] font-medium font-serif tracking-tight leading-[1.2] text-white mb-3 md:mb-4 animate-fade-in-up delay-100 organic-text-shadow">
+      Big adventures<br class="hidden sm:inline"> for little dino<br class="hidden sm:inline"> explorers! 🌟
+    </h1>
+    <p class="text-white text-[clamp(10px,1vw,12.5px)] font-normal leading-relaxed mb-5 md:mb-6 animate-fade-in-up delay-200 organic-text-shadow">
+      Stomp through letters, count with dinos, collect shiny stars and get kindergarten ready. Your dino buddies are waiting!
+    </p>
+    <div class="flex flex-wrap justify-end items-center gap-3.5 animate-fade-in-up delay-300">
+      <button onclick="location.href='map.html'" class="bg-white hover:bg-neutral-200 text-black px-6 py-3 rounded-full text-xs font-medium tracking-wide active:scale-98 transition-all duration-300 organic-button-shadow">🦖 Start Adventure</button>
+      <button onclick="location.href='room.html'" class="bg-white/5 hover:bg-white/10 border border-white/25 hover:border-white/40 text-white px-6 py-3 rounded-full text-xs font-medium tracking-wide backdrop-blur-sm active:scale-98 transition-all duration-300 organic-button-shadow">🏠 My Room</button>
+    </div>
+  </div></main>
+  <div class="relative z-10 h-16 md:h-24"></div>
+</div>
+<script src="ambient.js"></script>
+<script>ambient(document.getElementById("v"), document.getElementById("v").parentElement);</script>
 </body>
 </html>
