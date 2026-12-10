@@ -32,9 +32,9 @@
   .hatx{position:absolute;left:50%;top:-30px;transform:translateX(-50%);font-size:44px;z-index:6;pointer-events:none}
   .wave{position:absolute;left:0;right:0;bottom:46px;display:flex;justify-content:center;gap:4px;align-items:center;height:34px;z-index:6}
   .wave i{width:5px;height:30px;border-radius:3px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.15);animation:wv 1s ease-in-out infinite} @keyframes wv{50%{transform:scaleY(.25)}} .wave i:nth-child(2n){animation-delay:.2s}.wave i:nth-child(3n){animation-delay:.4s}
-  .room{position:relative;height:440px;border-radius:30px;overflow:hidden;border:6px solid #fff;background:linear-gradient(180deg,#cfeaff 0 38%,#e9d9b0 38% 40%,#f7efd9 40%);box-shadow:0 24px 50px -24px rgba(1,33,105,.5)}
-  .room .shelf{position:absolute;height:9px;border-radius:4px;background:#b9884f;box-shadow:0 6px 0 rgba(0,0,0,.12)}
-  .room .it{position:absolute;font-size:38px;line-height:1} .room .it.gh{filter:grayscale(1);opacity:.3} .rex{position:absolute;left:50%;top:34%;transform:translateX(-50%);font-size:110px;line-height:1;animation:hop 2.4s ease-in-out infinite;cursor:pointer}
+  .rroom{position:relative;height:440px;border-radius:30px;overflow:hidden;border:6px solid #fff;background:linear-gradient(180deg,#cfeaff 0 38%,#e9d9b0 38% 40%,#f7efd9 40%);box-shadow:0 24px 50px -24px rgba(1,33,105,.5)}
+  .rroom .shelf{position:absolute;height:9px;border-radius:4px;background:#b9884f;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+  .rroom .it{position:absolute;font-size:38px;line-height:1} .rroom .it.gh{filter:grayscale(1);opacity:.3} .rex{position:absolute;left:50%;top:34%;transform:translateX(-50%);font-size:110px;line-height:1;animation:hop 2.4s ease-in-out infinite;cursor:pointer}
   .routeMap{position:relative;height:280px;border-radius:30px;overflow:hidden;border:6px solid #fff;background:linear-gradient(180deg,#7ec8ff,#b9e4ff 36%,#2a8fe8 37%,#1b6fd0);box-shadow:0 24px 50px -24px rgba(1,33,105,.5)}
   .isle{position:absolute;width:76px;height:62px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#7ad151,#009739 62%,#e2c46c 63%);display:grid;place-items:center;font-size:28px;box-shadow:0 7px 0 rgba(0,0,0,.14);border:0;cursor:pointer}
   .isle em{position:absolute;top:100%;margin-top:6px;font-style:normal;font-size:10px;font-weight:900;background:#fff;padding:2px 7px;border-radius:8px;white-space:nowrap}
@@ -85,11 +85,8 @@
   function drawPage() {
     if (page === 'learn') return; let h = '';
     if (page === 'room') {
-      h = `<div class="hdr"><b>🏠 ${NAME}'s Room</b><span class="chip glass">⭐ ${coins()}</span></div>
-        <div class="room"><div class="shelf" style="left:6%;width:42%;top:33%"></div><div class="shelf" style="left:58%;width:36%;top:30%"></div>
-        ${FURN.map((f) => `<div class="it ${X.owned.includes(f.e) ? '' : 'gh'}" style="left:${f.at[0]}%;top:${f.at[1]}%">${f.e}</div>`).join('')}
-        <div class="rex" id="rex">${STAGES[stageOf()].e === '🥚' || STAGES[stageOf()].e === '🐣' ? STAGES[stageOf()].e : STAGES[stageOf()].e}<span class="hatx" style="top:-22px;font-size:46px">${X.hat}</span></div></div>
-        <div class="xp"><h4><b>🛋️ Furniture</b><span>tap to buy</span></h4><div class="grid4">${FURN.map((f) => { const own = X.owned.includes(f.e); return `<button class="itm ${own ? 'on' : coins() < f.p ? 'no' : ''}" data-f="${f.e}"><span>${f.e}</span><small>${own ? 'Placed' : '⭐ ' + f.p}</small></button>`; }).join('')}</div></div>
+      h = `<div class="hdr"><b>🏠 My Room</b><span class="chip glass">⭐ ${coins()}</span></div>
+        <iframe src="room.html" title="My room" style="display:block;width:100%;height:min(66vh,620px);border:6px solid #fff;border-radius:30px;background:#0b0f2a;box-sizing:border-box"></iframe>
         <div class="xp"><h4><b>👕 Outfits</b><span>tap to wear</span></h4><div class="grid3">${HATS.map((x) => { const own = X.owned.includes(x.e); return `<button class="itm ${X.hat === x.e ? 'on' : !own && coins() < x.p ? 'no' : ''}" data-hat="${x.e}"><span>${x.e}</span><small>${X.hat === x.e ? 'Wearing' : own ? 'Wear' : '⭐ ' + x.p}</small></button>`; }).join('')}</div></div>`;
     } else if (page === 'trips') {
       const t = X.trip, st = tripState(), pick = t ? ISLES[t.i] : null;
@@ -118,7 +115,7 @@
         <button class="xbtn y" data-dip>${n === N ? '🖨️ Print my diploma' : '👀 See it in print'}</button></div>
         <div class="xp"><h4><b>Live events</b><span>follow the real calendar</span></h4><div class="ev"><div>${se[0]}<small>${se[1].toUpperCase()}</small></div><div>🌙<small>BEDTIME SKY</small></div><div>🏆<small>SEASON 2</small></div></div></div>`;
     }
-    pg.innerHTML = `<div class="pgin">${h}</div>`; pg.scrollTop = 0; wire();
+    pg.innerHTML = `<div class="pgin" style="${page === 'room' ? 'width:min(1000px,100%)' : ''}">${h}</div>`; pg.scrollTop = 0; wire();
   }
   function wire() {
     const q = (s, f) => pg.querySelectorAll(s).forEach(f);

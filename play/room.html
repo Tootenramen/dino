@@ -2395,4 +2395,6 @@ addEventListener('resize', fit); fit();
 document.querySelectorAll('.hot').forEach(el => el.addEventListener('click', () => document.getElementById(el.dataset.go).classList.add('on')));
 document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m || e.target.tagName === 'BUTTON') m.classList.remove('on'); }));
 </script><a href="map.html" style="position:fixed;left:14px;top:14px;z-index:99;padding:10px 16px;border-radius:999px;background:#009739;color:#fff;font:800 13px system-ui;text-decoration:none">🦕 Back to DINO</a>
+<script src="name.js"></script>
+<script>if(window.top!==window)document.querySelector('a[href="map.html"]').remove();</script>
 </body></html>
