@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>DINO · Toy Shelf</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,sans-serif;color:#1d3b2a}
+  body{display:flex;flex-direction:column;background:linear-gradient(#bfe8ff,#e9f9d8 70%,#bfe39a)}
+  header{display:flex;align-items:center;gap:10px;padding:10px 12px}
+  h1{flex:1;margin:0;font-size:clamp(1.3rem,5vw,2rem);text-align:center}
+  button,a.b{border:0;border-radius:22px;background:#fff;color:inherit;font:700 1.1rem system-ui,sans-serif;padding:14px 18px;box-shadow:0 4px 0 #0002;text-decoration:none;cursor:pointer}
+  button:active{transform:translateY(3px);box-shadow:0 1px 0 #0002}
+  #view{flex:1;min-height:0;width:100%;touch-action:none;display:block}
+  #say{margin:0 12px;padding:12px;border-radius:18px;background:#fffc;text-align:center;font-size:1.15rem;min-height:2.6em}
+  #acts,#shelf{display:flex;gap:10px;padding:10px 12px;justify-content:safe center;overflow-x:auto;flex-shrink:0}
+  #shelf{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+  #shelf button{flex:0 0 auto;font-size:.95rem}
+  #shelf button[aria-pressed=true]{background:#ffdd57;outline:4px solid #1d3b2a}
+</style>
+</head>
+<body>
+<header><a class="b" href="index.html" aria-label="Back to DINO">⬅️</a><h1 id="name">Toy Shelf</h1><button id="again" aria-label="Say it again">🔊</button></header>
+<canvas id="view" aria-label="3D dinosaur. Drag to turn it."></canvas>
+<p id="say">Pick up a dinosaur toy. Can you find it down here?</p>
+<div id="acts"><button id="fact">🧠 Tell me</button><button id="play">🎯 Play with my toy</button><button id="roar">🦖 Roar!</button></div>
+<div id="shelf"></div>
+<script src="js/toys3d.js"></script>
+</body>
+</html>

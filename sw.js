@@ -1,6 +1,6 @@
 // DINO service worker: offline-first, cache-first, subpath-safe.
 // Bump VERSION whenever any file in PRECACHE changes.
-const VERSION = 'dino-cache-v4';
+const VERSION = 'dino-cache-v5';
 const PRECACHE = [
   './',
   './index.html',
@@ -8,6 +8,8 @@ const PRECACHE = [
   './theme.css',
   './life.css',
   './manifest.json',
+  './toys.html',
+  './js/toys3d.js',
   './assets/icons/icon.svg',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
