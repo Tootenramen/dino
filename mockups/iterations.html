@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DINO: 5 iterations built on the current app</title>
+<style>
+/* Same tokens as the live app (play/map.html): Brasil green / gold / navy, Archivo, glass chips, yellow Rexy device */
+:root{--ink:#201E1D;--grey:#9B9797;--pill:#F1F0F0;--accent:#009739;--g2:#22c35e;--gd:#00692a;--gold:#FEDD00;--gold-d:#b88a00;--blue:#012169;--b2:#3a7bd5;
+font-family:Archivo,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:#0b1220;color:#fff;line-height:1.45}
+nav{position:sticky;top:0;z-index:60;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px;background:rgba(11,18,32,.9);backdrop-filter:blur(12px);border-bottom:1px solid #ffffff18}
+nav a{color:#cfe0ff;text-decoration:none;font-weight:800;font-size:13px;padding:8px 14px;border-radius:99px;background:#ffffff12}
+nav a:hover{background:#ffffff28}
+header{text-align:center;padding:46px 20px 6px}
+header h1{font-size:clamp(32px,5.5vw,58px);letter-spacing:-.04em}
+header h1 b{color:var(--gold)}
+header p{color:#9fb3d6;max-width:680px;margin:10px auto 0}
+section.it{max-width:1200px;margin:0 auto;padding:54px 20px 20px;display:grid;grid-template-columns:minmax(250px,1fr) minmax(0,2fr);gap:34px;align-items:center}
+section.it.r{grid-template-columns:minmax(0,2fr) minmax(250px,1fr)}
+section.it.r .copy{order:2}
+@media(max-width:880px){section.it,section.it.r{grid-template-columns:1fr}section.it.r .copy{order:0}}
+.copy .n{display:inline-block;background:var(--gold);color:var(--ink);font-weight:900;border-radius:99px;padding:4px 14px;font-size:12px;letter-spacing:.12em}
+.copy h2{font-size:30px;margin:12px 0 8px;letter-spacing:-.04em}
+.copy p{color:#b6c6e3}
+.copy ul{margin:14px 0 0 18px;color:#d5e1f7}.copy li{margin:5px 0}
+.copy .keep{margin-top:14px;font-size:13px;color:#7fe0a3;font-weight:700}
+.copy .hint{margin-top:6px;font-size:13px;color:#7f94bb}
+
+.dev{aspect-ratio:4/3;width:100%;border-radius:30px;background:#05080f;padding:11px;box-shadow:0 30px 70px #000a,0 0 0 2px #ffffff22 inset}
+.scr{width:100%;height:100%;border-radius:21px;overflow:hidden;position:relative;color:var(--ink);container-type:size;background:#e9efee}
+iframe.live{border:0;width:100%;height:100%;background:#e9efee}
+/* the live app's hill backdrop, approximated */
+.bg{position:absolute;inset:0;background:linear-gradient(180deg,#b8d4ea 0%,#dce9f1 40%,#a7c58a 41%,#7fa86a 70%,#5e8c52 100%)}
+.bg:before{content:"";position:absolute;left:-20%;right:-20%;top:36%;height:60%;border-radius:50% 50% 0 0;background:#8fb775}
+.bg:after{content:"";position:absolute;left:30%;right:-30%;top:46%;height:60%;border-radius:50% 50% 0 0;background:#6f9e5b}
+.top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:2.4cqh 2.4cqw;z-index:6;gap:1cqw}
+.chip{display:inline-flex;align-items:center;gap:.7cqw;background:#ffffffd9;backdrop-filter:blur(14px);border:1px solid #fff;border-radius:99px;padding:1cqh 1.7cqw;font-weight:800;font-size:2.4cqh;box-shadow:0 .5cqh 2cqh #01216926;white-space:nowrap}
+.chip.dark{background:var(--ink);color:#fff;border:0}
+.chip.logo b{display:inline-grid;place-items:center;width:3.4cqh;height:3.4cqh;border-radius:50%;background:var(--accent);color:#fff;font-size:2cqh}
+.glass{background:#ffffffd0;backdrop-filter:blur(16px);border:1px solid #fff;box-shadow:0 .6cqh 0 #0000001a,0 3cqh 6cqh -3cqh #01216980}
+.btn{border:0;cursor:pointer;font:inherit;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--accent);border-radius:2.4cqh;padding:2cqh 3.4cqw;font-size:2.7cqh;box-shadow:0 .8cqh 0 var(--gd);transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translateY(.6cqh);box-shadow:0 .2cqh 0 var(--gd)}
+.btn.y{background:var(--gold);color:var(--ink);box-shadow:0 .8cqh 0 var(--gold-d)}
+.btn.b{background:var(--blue);box-shadow:0 .8cqh 0 #00133f}
+.bob{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-1.2cqh)}}
+.pulse{animation:pulse 1.5s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.06)}}
+.abs{position:absolute}
+.nav5{position:absolute;left:50%;bottom:2cqh;transform:translateX(-50%);z-index:8;display:flex;gap:.5cqw;padding:.8cqh .8cqw;border-radius:99px;background:#ffffffd1;backdrop-filter:blur(16px);border:1px solid #fff;box-shadow:0 2cqh 4cqh -2cqh #012169a0}
+.nav5 span{display:grid;justify-items:center;border-radius:99px;padding:.9cqh 1.4cqw;font-weight:800;font-size:1.8cqh;letter-spacing:.04em;color:#5b615f}
+.nav5 span i{font-style:normal;font-size:3.4cqh;line-height:1}
+.nav5 span.on{background:var(--accent);color:#fff;box-shadow:0 .6cqh 0 var(--gd)}
+
+/* the yellow Rexy device (same shape as the live app) */
+.devc{background:linear-gradient(135deg,#f2b705,#FEDD00);border-radius:5cqh;padding:2cqh 2cqw;box-shadow:0 1cqh 0 rgba(170,125,0,.55),0 4cqh 6cqh -3cqh #012169a0;text-align:center}
+.brandl{font-weight:900;font-size:1.7cqh;letter-spacing:.3em;color:var(--blue);margin-bottom:1.2cqh}
+.lcd{position:relative;border-radius:3.4cqh;border:.9cqh solid var(--blue);overflow:hidden;background:linear-gradient(180deg,#bfe3ff 0 62%,#6fbf5a 62% 100%);box-shadow:inset 0 0 0 .4cqh #ffffff59}
+.stat{display:flex;gap:.5cqw;position:absolute;left:1cqw;right:1cqw;bottom:1cqh}
+.stat div{flex:1;background:#fffffff0;border-radius:1.2cqh;padding:.4cqh .6cqw;font-size:1.5cqh;font-weight:800;text-align:left}
+.stat div i{display:block;height:.7cqh;border-radius:9px;background:#e5e5e5;margin-top:.3cqh;overflow:hidden}
+.stat div i b{display:block;height:100%;background:var(--accent)}
+.acts{display:flex;gap:1cqw;margin-top:1.6cqh}
+.acts button{flex:1;border:0;border-radius:2cqh;padding:1.2cqh 0;color:#fff;font:900 1.7cqh Archivo,system-ui,sans-serif;letter-spacing:.06em;cursor:pointer;display:grid;justify-items:center;box-shadow:0 .6cqh 0 rgba(0,0,0,.25)}
+.acts button span{font-size:3.4cqh}
+.bubble{position:absolute;left:50%;transform:translateX(-50%);background:#fff;font-weight:800;font-size:1.9cqh;padding:.8cqh 1.4cqw;border-radius:1.8cqh;white-space:nowrap;box-shadow:0 .4cqh 0 #00000026;z-index:3}
+
+/* quest rows */
+.q{display:flex;align-items:center;gap:1.2cqw;padding:1.3cqh 1.2cqw;border-radius:2.2cqh;background:#fff;border:.3cqh solid #e5e5e5;box-shadow:0 .5cqh 0 #e5e5e5;font-weight:800;font-size:2.2cqh}
+.q .ck{margin-left:auto;width:3.6cqh;height:3.6cqh;border-radius:50%;border:.4cqh solid #d7d3d3;display:grid;place-items:center;color:#fff;font-size:2.2cqh}
+.q.dn{background:#f1fbf4;border-color:#bfe9cc;box-shadow:0 .5cqh 0 #bfe9cc}.q.dn .ck{background:var(--accent);border-color:var(--accent)}
+.q.now{border-color:var(--accent);box-shadow:0 .5cqh 0 var(--gd)}
+.q .face{width:5.4cqh;height:5.4cqh;border-radius:50%;display:grid;place-items:center;font-size:3.2cqh;background:var(--pill)}
+
+/* ring */
+.ring{--p:60;width:20cqh;height:20cqh;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p)*1%),#e5e5e5 0);display:grid;place-items:center;position:relative}
+.ring:before{content:"";position:absolute;inset:2.4cqh;border-radius:50%;background:#fff}
+.ring span{position:relative;font-weight:900;font-size:5cqh;letter-spacing:-.04em}
+
+/* drag */
+.zone{position:absolute;display:grid;place-items:center;border-radius:3cqh;border:.6cqh dashed #8fb6a0;background:#ffffffa8;font-size:12cqh;font-weight:900;color:#c3d6ca;transition:.2s}
+.zone.over{background:#dff6e6;border-color:var(--accent);transform:scale(1.05)}
+.zone.ok{background:var(--accent);border:.6cqh solid var(--gd);color:#fff;box-shadow:0 1cqh 0 var(--gd);animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.14)}}
+.chip2{position:absolute;width:17cqh;height:17cqh;border-radius:3cqh;background:#fff;border:.3cqh solid #e5e5e5;box-shadow:0 .8cqh 0 #e5e5e5,0 2cqh 3cqh #0002;display:grid;place-items:center;font-size:10cqh;font-weight:900;cursor:grab;touch-action:none;user-select:none;z-index:7}
+.chip2.drag{cursor:grabbing;transform:scale(1.1) rotate(-4deg);box-shadow:0 3cqh 5cqh #0005;z-index:25}
+.chip2.gone{display:none}
+.seg{display:flex;gap:.6cqw;flex:1;margin:0 1.6cqw}.seg i{flex:1;height:1.8cqh;border-radius:9px;background:#ffffff80}.seg i.on{background:var(--accent)}
+.confetti{position:absolute;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.confetti i{position:absolute;top:-5%;width:1.4cqh;height:2.2cqh;animation:fall 1.7s ease-in forwards}
+@keyframes fall{to{transform:translateY(120cqh) rotate(720deg)}}
+.wave{display:flex;gap:.3cqw;align-items:center;height:3cqh}.wave i{width:.5cqw;min-width:4px;height:100%;border-radius:3px;background:var(--accent);animation:wv 1s ease-in-out infinite}
+@keyframes wv{50%{transform:scaleY(.25)}}.wave i:nth-child(2n){animation-delay:.2s}.wave i:nth-child(3n){animation-delay:.4s}
+
+/* room */
+.wall{position:absolute;inset:0 0 34% 0;background:linear-gradient(180deg,#cfeaff,#e8f4ff)}
+.floor{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,#f7efd9,#e9d9b0)}
+.shelf{position:absolute;height:1.2cqh;border-radius:4px;background:#b9884f;box-shadow:0 1cqh 0 #0000001f}
+.stk{background:#fff;border:.3cqh solid #e5e5e5;border-radius:2cqh;display:grid;place-items:center;font-size:6cqh;aspect-ratio:1;box-shadow:0 .6cqh 0 #e5e5e5;cursor:pointer;transition:transform .2s;position:relative}
+.stk:hover{transform:rotate(-6deg) scale(1.07)}
+.stk.lk{filter:grayscale(1);opacity:.45}
+.stk.lk:after{content:"?";position:absolute;font-size:4cqh;font-weight:900;color:#6b726f}
+
+/* parent */
+.pc{padding:2cqh 1.6cqw;border-radius:2.6cqh;background:#ffffffe6;border:1px solid #fff;box-shadow:0 .6cqh 0 #0000001a,0 3cqh 6cqh -3cqh #01216966}
+.pc h4{font-size:1.7cqh;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-bottom:1cqh;display:flex;justify-content:space-between}
+.pc h4 b{color:var(--ink)}
+.row{display:grid;grid-template-columns:14cqw 1fr 5cqw;gap:1cqw;align-items:center;font-size:2.1cqh;font-weight:800;margin:.7cqh 0}
+.dots{display:flex;gap:.5cqw}.dots s{flex:1;height:1.7cqh;border-radius:9px;background:#e5e5e5;text-decoration:none}.dots s.on{background:linear-gradient(90deg,var(--gold),var(--g2))}
+.chk{display:flex;gap:1cqw;align-items:center;font-size:2.1cqh;font-weight:800;margin:.8cqh 0;cursor:pointer}
+.chk u{width:3.2cqh;height:3.2cqh;border-radius:1cqh;border:.4cqh solid #d7d3d3;display:grid;place-items:center;text-decoration:none;color:#fff;font-size:2cqh;flex:none}
+.chk u.on{background:var(--accent);border-color:var(--accent)}
+.live-tag{position:absolute;left:12px;bottom:12px;z-index:9;background:var(--gold);color:var(--ink);font-weight:900;font-size:11px;letter-spacing:.1em;padding:4px 10px;border-radius:99px}
+.foot{max-width:1000px;margin:0 auto;padding:30px 20px 70px;color:#7f94bb;text-align:center;font-size:14px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1><b>DINO</b> · 5 iterations on the real app</h1>
+  <p>Iteration 0 is the app running live from your folder. Iterations 1 to 5 keep its exact look (Brasil green, gold and navy, the yellow Rexy device, glass chips, bottom nav) and add one upgrade at a time.</p>
+</header>
+<nav>
+  <a href="#i0">0 Today</a><a href="#i1">1 Dino Day home</a><a href="#i2">2 Drag-to-feed</a><a href="#i3">3 Lesson v2</a><a href="#i4">4 Room + stickers</a><a href="#i5">5 Grown-up view</a>
+</nav>
+
+<!-- ITERATION 0: the real app -->
+<section class="it" id="i0">
+  <div class="copy">
+    <span class="n">ITERATION 0 · TODAY</span>
+    <h2>The current app, live</h2>
+    <p>This is <code>play/map.html</code> embedded as it is today. Scroll and tap inside it. Everything below is built from this, not from scratch.</p>
+    <ul>
+      <li>Rexy device with Feed, Play, Clean, Sleep</li>
+      <li>Today's quests, lesson path, bottom nav</li>
+      <li>Room, Trips, Family and Diploma pages</li>
+    </ul>
+    <p class="keep">Kept in every iteration: colors, Archivo type, glass chips, chunky 3D buttons, Rexy.</p>
+    <p class="hint">If the frame is blank, open this page from the web address.</p>
+  </div>
+  <div class="dev"><div class="scr"><iframe class="live" src="../play/map.html" title="Current DINO app"></iframe><span class="live-tag">LIVE</span></div></div>
+</section>
+
+<!-- ITERATION 1: Dino Day home -->
+<section class="it r" id="i1">
+  <div class="dev"><div class="scr">
+    <div class="bg"></div>
+    <div class="top"><span class="chip logo"><b>●</b>DINO Academy</span><span style="display:flex;gap:.8cqw"><span class="chip">🔥 4</span><span class="chip">⭐ 36</span><span class="chip dark">🏠 My Room</span></span></div>
+    <div class="abs devc" style="left:3cqw;top:12cqh;width:34cqw">
+      <div class="brandl">★ REXY · DINO PAL ★</div>
+      <div class="lcd" style="aspect-ratio:5/4"><div class="bubble" style="top:8%">Ready for Dino Day?</div>
+        <div class="abs bob" style="left:0;right:0;top:30%;text-align:center;font-size:15cqh;line-height:1">🦖</div>
+        <div class="stat"><div>🍖<i><b style="width:80%"></b></i></div><div>🎈<i><b style="width:60%"></b></i></div><div>⚡<i><b style="width:90%"></b></i></div><div>🫧<i><b style="width:70%"></b></i></div></div></div>
+      <div style="font-weight:800;font-size:2cqh;color:var(--blue);margin-top:1.2cqh">Baby · growing 40% · 🔥 4 days</div>
+    </div>
+    <div class="abs glass" style="left:40cqw;right:3cqw;top:12cqh;border-radius:3.6cqh;padding:2.4cqh 2cqw;display:grid;grid-template-columns:auto 1fr;gap:2cqw;align-items:center">
+      <div class="ring" style="--p:60"><span>3/5</span></div>
+      <div><div style="font-size:1.7cqh;font-weight:900;letter-spacing:.14em;color:var(--grey)">TODAY'S DINO DAY</div>
+        <div style="font-size:3.4cqh;font-weight:900;letter-spacing:-.04em;line-height:1.1;margin:.4cqh 0 1cqh">Three games down!</div>
+        <div style="display:flex;gap:.8cqw;font-size:3.6cqh"><span>🔤</span><span>🔢</span><span>🎨</span><span style="opacity:.35">🌲</span><span style="opacity:.35">🏆</span></div></div>
+    </div>
+    <div class="abs" style="left:40cqw;right:3cqw;top:46cqh;display:grid;gap:1.4cqh">
+      <div class="q dn"><div class="face">🔤</div>Find the letter A<div class="ck">✓</div></div>
+      <div class="q now"><div class="face">🔢</div>Count the bananas<div class="ck"></div></div>
+      <div class="q"><div class="face">🌲</div>Name the animal<div class="ck"></div></div>
+    </div>
+    <div class="abs" style="left:40cqw;right:3cqw;bottom:13cqh"><button class="btn pulse" style="width:100%;font-size:3.2cqh;padding:2.2cqh">▶ Keep going</button></div>
+    <div class="nav5"><span class="on"><i>📚</i>Learn</span><span><i>🏠</i>Room</span><span><i>⛵</i>Trips</span><span><i>💌</i>Family</span><span><i>🎓</i>Diploma</span></div>
+  </div></div>
+  <div class="copy">
+    <span class="n">ITERATION 1</span>
+    <h2>Dino Day home</h2>
+    <p>Today the home screen is a scroll of device plus quest list. Make it one glance: a progress ring and a single "Keep going" button.</p>
+    <ul>
+      <li>Rexy and today's progress side by side, no scrolling on a tablet</li>
+      <li>Five icons for the five Dino Day games, finished ones in color</li>
+      <li>Only the next quest is highlighted, so a 4-year-old has one choice</li>
+      <li>Streak and stars stay as the same glass chips</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ITERATION 2: drag to feed -->
+<section class="it" id="i2">
+  <div class="copy">
+    <span class="n">ITERATION 2</span>
+    <h2>Drag-to-feed Rexy</h2>
+    <p>The care buttons become real dragging, the first time the app responds to a finger instead of a tap. It also teaches the motion used in later games.</p>
+    <ul>
+      <li>Drag the food, ball or soap onto Rexy</li>
+      <li>He opens his mouth as the food nears him</li>
+      <li>Wrong target? It floats back, no scolding</li>
+      <li>Same device, same stats, same colors</li>
+    </ul>
+    <p class="hint">Drag the 🍖 or 🥭 onto Rexy.</p>
+  </div>
+  <div class="dev"><div class="scr" id="feedscr">
+    <div class="bg"></div>
+    <div class="top"><span class="chip logo"><b>●</b>DINO Academy</span><span class="chip" id="feedcnt">🍖 Tummy 40%</span></div>
+    <div class="abs devc" style="left:50%;transform:translateX(-50%);top:11cqh;width:50cqw">
+      <div class="brandl">★ REXY · DINO PAL ★</div>
+      <div class="lcd" style="aspect-ratio:2/1"><div class="bubble" id="feedb" style="top:6%">I'm hungry! Feed me!</div>
+        <div class="abs bob" id="rexf" style="left:0;right:0;top:26%;text-align:center;font-size:19cqh;line-height:1">🦖</div>
+        <div class="stat"><div>🍖 Tummy<i><b id="tumb" style="width:40%"></b></i></div><div>🎈 Fun<i><b style="width:60%"></b></i></div><div>⚡ Energy<i><b style="width:90%"></b></i></div><div>🫧 Clean<i><b style="width:70%"></b></i></div></div></div>
+    </div>
+    <div class="chip2" data-f="🍖" data-x="12" data-y="72" style="width:15cqh;height:15cqh;font-size:8cqh">🍖</div>
+    <div class="chip2" data-f="🥭" data-x="30" data-y="76" style="width:15cqh;height:15cqh;font-size:8cqh">🥭</div>
+    <div class="chip2" data-f="🍌" data-x="68" data-y="72" style="width:15cqh;height:15cqh;font-size:8cqh">🍌</div>
+    <div class="chip2" data-f="🥕" data-x="84" data-y="76" style="width:15cqh;height:15cqh;font-size:8cqh">🥕</div>
+  </div></div>
+</section>
+
+<!-- ITERATION 3: lesson v2 -->
+<section class="it r" id="i3">
+  <div class="dev"><div class="scr" id="dragscr" style="background:linear-gradient(180deg,#dff1e6,#f1f8f1)">
+    <div class="top"><span class="chip" style="font-size:2.8cqh">✕</span><div class="seg"><i class="on"></i><i class="on"></i><i class="on" id="sg3"></i><i></i><i></i></div><span class="chip" id="dgcount">⭐ 0 / 3</span></div>
+    <div class="abs" style="left:3cqw;top:14cqh;display:flex;align-items:center;gap:1.4cqw">
+      <div style="font-size:15cqh" class="bob">🦖</div>
+      <div class="glass" style="border-radius:2.6cqh;padding:1.6cqh 1.6cqw;font-weight:900;font-size:3cqh;display:flex;gap:1cqw;align-items:center"><span>Put each letter in its home!</span><span class="wave"><i></i><i></i><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="zone" data-k="A" style="left:12%;top:47%;width:22cqw;height:26cqh">A</div>
+    <div class="zone" data-k="B" style="left:39%;top:47%;width:22cqw;height:26cqh">B</div>
+    <div class="zone" data-k="C" style="left:66%;top:47%;width:22cqw;height:26cqh">C</div>
+    <div class="chip2" data-k="B" data-x="20" data-y="80">B</div>
+    <div class="chip2" data-k="C" data-x="43" data-y="80">C</div>
+    <div class="chip2" data-k="A" data-x="66" data-y="80">A</div>
+    <div class="abs" style="right:2.4cqw;bottom:2.4cqh;z-index:9"><span class="chip" style="font-size:2.6cqh">💡 Hint</span></div>
+  </div></div>
+  <div class="copy">
+    <span class="n">ITERATION 3</span>
+    <h2>Lesson screen v2</h2>
+    <p>Same lesson content, but a real drag-and-drop engine (the one gap the handoff lists). Rexy coaches with a speaking wave, and progress is five chunky segments.</p>
+    <ul>
+      <li>Big 17% tiles with the same raised 3D look as today's answer buttons</li>
+      <li>Targets light up green under a dragged tile</li>
+      <li>Wrong drop slides home, right drop pops and confetti fires</li>
+      <li>One tap Hint hand, nothing to read</li>
+    </ul>
+    <p class="hint">Drag A, B and C into their boxes.</p>
+  </div>
+</section>
+
+<!-- ITERATION 4: room + stickers -->
+<section class="it" id="i4">
+  <div class="copy">
+    <span class="n">ITERATION 4</span>
+    <h2>Room + sticker book</h2>
+    <p>Merge Room, Trips and souvenirs into one place he loves visiting. Everything he earns (hats, furniture, trip finds) appears somewhere he can see it.</p>
+    <ul>
+      <li>Souvenirs from trips go on the shelf automatically</li>
+      <li>Sticker book panel with mystery silhouettes</li>
+      <li>Outfit chips use today's glass style, ⭐ prices stay</li>
+      <li>Only additions, never losses</li>
+    </ul>
+    <p class="hint">Tap a locked sticker to unlock it.</p>
+  </div>
+  <div class="dev"><div class="scr">
+    <div class="wall"></div><div class="floor"></div>
+    <div class="top"><span class="chip">⬅ Learn</span><span class="chip dark">🏠 My Room</span><span class="chip">⭐ 36</span></div>
+    <div class="shelf" style="left:6%;top:30%;width:34%"></div><div class="abs" style="left:8%;top:18%;font-size:7cqh">🐚🥭🌋</div>
+    <div class="abs" style="left:46%;top:14%;font-size:9cqh">🖼️</div>
+    <div class="abs bob" style="left:19%;top:42%;font-size:30cqh;line-height:1">🦖</div>
+    <div class="abs" style="left:17%;top:40%;font-size:10cqh">🎩</div>
+    <div class="abs" style="left:6%;top:70%;font-size:10cqh">🧸</div><div class="abs" style="left:38%;top:72%;font-size:9cqh">🪴</div>
+    <div class="abs glass" style="right:2.4cqw;top:11cqh;bottom:3cqh;width:34cqw;border-radius:3cqh;padding:1.8cqh 1.4cqw">
+      <div style="font-size:1.7cqh;font-weight:900;letter-spacing:.14em;color:var(--grey);display:flex;justify-content:space-between">STICKER BOOK <b style="color:var(--ink)"><span id="stkc">4</span> / 9</b></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.9cqw;margin-top:1.2cqh" id="stkgrid">
+        <div class="stk">🦖</div><div class="stk">🌋</div><div class="stk">🥚</div><div class="stk">🐚</div>
+        <div class="stk lk">⭐</div><div class="stk lk">🦴</div><div class="stk lk">🌈</div><div class="stk lk">🚀</div><div class="stk lk">👑</div>
+      </div>
+      <div style="display:flex;gap:.8cqw;margin-top:1.6cqh;font-size:3.6cqh"><span class="chip" style="font-size:2.6cqh;padding:.6cqh 1cqw">🎩</span><span class="chip" style="font-size:2.6cqh;padding:.6cqh 1cqw">🕶️</span><span class="chip" style="font-size:2.6cqh;padding:.6cqh 1cqw">👑</span></div>
+    </div>
+    <div class="nav5" style="left:36%"><span><i>📚</i>Learn</span><span class="on"><i>🏠</i>Room</span><span><i>⛵</i>Trips</span></div>
+  </div></div>
+</section>
+
+<!-- ITERATION 5: grown-up view -->
+<section class="it r" id="i5">
+  <div class="dev"><div class="scr" style="background:linear-gradient(180deg,#eef3f2,#e3ebe9)">
+    <div class="top"><span class="chip">⬅ Back</span><span class="chip dark">🔒 Grown-up view</span><span class="chip">✅ Offline ready</span></div>
+    <div class="abs" style="inset:11cqh 2.4cqw 2cqh;display:grid;grid-template-columns:1.25fr 1fr;gap:1.8cqw">
+      <div class="pc">
+        <h4><b>Skill map</b><span>Discover · Practice · Apply</span></h4>
+        <div class="row">🔤 Letters<div class="dots"><s class="on"></s><s class="on"></s><s></s></div><span>62%</span></div>
+        <div class="row">🔢 Numbers<div class="dots"><s class="on"></s><s class="on"></s><s class="on"></s></div><span>88%</span></div>
+        <div class="row">🌲 World<div class="dots"><s class="on"></s><s></s><s></s></div><span>30%</span></div>
+        <div class="row">💛 Feelings<div class="dots"><s class="on"></s><s></s><s></s></div><span>25%</span></div>
+        <div class="row">✋ Hands<div class="dots"><s></s><s></s><s></s></div><span>0%</span></div>
+        <div style="margin-top:1.4cqh;font-size:2cqh;font-weight:700;color:#5b615f">Today: practiced the letter A and counted to 5. 🔥 4-day streak · about 12 min.</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1.6cqh;min-height:0">
+        <div class="pc" style="flex:1"><h4><b>This week at home</b></h4>
+          <div class="chk"><u class="on">✓</u>Find letter A on a cereal box</div>
+          <div class="chk"><u>✓</u>Count stairs out loud</div>
+          <div class="chk"><u>✓</u>Name how a friend feels</div></div>
+        <div class="pc"><h4><b>Kinder Ready</b><span>14 / 36</span></h4>
+          <div style="height:1.8cqh;border-radius:9px;background:#e5e5e5;overflow:hidden"><div style="width:39%;height:100%;background:linear-gradient(90deg,var(--gold),var(--g2))"></div></div>
+          <div style="display:flex;gap:.8cqw;margin-top:1.4cqh;flex-wrap:wrap"><span class="chip" style="font-size:1.9cqh">⏱ 10 min</span><span class="chip" style="font-size:1.9cqh">💾 Backup</span><span class="chip" style="font-size:1.9cqh">🖨 Diploma</span></div></div>
+      </div>
+    </div>
+  </div></div>
+  <div class="copy">
+    <span class="n">ITERATION 5</span>
+    <h2>Grown-up view</h2>
+    <p>Today's grown-up screen is a list of mastered or not. Make it tell a story: a skill map, home activities and the road to the Kinder Ready diploma.</p>
+    <ul>
+      <li>Three bars per skill match the real mastery rules</li>
+      <li>"This week at home" gives three real-life activities to tick off</li>
+      <li>Diploma progress, backup and offline status in one place</li>
+      <li>Still behind the sum gate, still no data leaves the device</li>
+    </ul>
+    <p class="hint">Tick the checklist.</p>
+  </div>
+</section>
+
+<div class="foot">Iterations 1 to 5 are mockups only, nothing is wired in yet. Iteration 0 is the real running app. The name rule holds: the placeholder is "Friend".</div>
+
+<script>
+/* it2: drag food onto Rexy */
+(function(){var s=document.getElementById('feedscr'),rex=document.getElementById('rexf'),b=document.getElementById('feedb'),bar=document.getElementById('tumb'),cnt=document.getElementById('feedcnt'),t=40;
+s.querySelectorAll('.chip2').forEach(function(c){place(c);var ox,oy;
+ c.addEventListener('pointerdown',function(e){c.setPointerCapture(e.pointerId);c.classList.add('drag');c.style.transition='none';var cr=c.getBoundingClientRect();ox=e.clientX-cr.left;oy=e.clientY-cr.top;});
+ c.addEventListener('pointermove',function(e){if(!c.classList.contains('drag'))return;var r=s.getBoundingClientRect();c.style.left=(e.clientX-r.left-ox)+'px';c.style.top=(e.clientY-r.top-oy)+'px';
+  rex.style.transform=near(c)?'scale(1.15)':'';if(near(c))b.textContent='Ahhh! Yum yum…';});
+ c.addEventListener('pointerup',function(){c.classList.remove('drag');rex.style.transform='';
+  if(near(c)){t=Math.min(100,t+20);bar.style.width=t+'%';cnt.textContent='🍖 Tummy '+t+'%';b.textContent=t>=100?'I am so full! Thank you! 💚':'Yum! More please!';c.classList.add('gone');rex.animate([{transform:'scale(1)'},{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:400});if(t>=100)boom(s);}
+  else{c.style.transition='left .35s cubic-bezier(.34,1.56,.64,1),top .35s cubic-bezier(.34,1.56,.64,1)';place(c);b.textContent="I'm hungry! Feed me!";}});});
+function place(c){c.style.left=c.dataset.x+'%';c.style.top=c.dataset.y+'%';}
+function near(c){var a=c.getBoundingClientRect(),r=rex.getBoundingClientRect(),cx=a.left+a.width/2,cy=a.top+a.height/2;return cx>r.left-30&&cx<r.right+30&&cy>r.top-30&&cy<r.bottom+30;}})();
+
+/* it3: drag letters */
+(function(){var scr=document.getElementById('dragscr'),cnt=document.getElementById('dgcount'),done=0;
+function pos(c){c.style.left=c.dataset.x+'%';c.style.top=c.dataset.y+'%';}
+scr.querySelectorAll('.chip2').forEach(function(c){pos(c);var ox,oy;
+ c.addEventListener('pointerdown',function(e){c.setPointerCapture(e.pointerId);c.classList.add('drag');c.style.transition='none';var cr=c.getBoundingClientRect();ox=e.clientX-cr.left;oy=e.clientY-cr.top;});
+ c.addEventListener('pointermove',function(e){if(!c.classList.contains('drag'))return;var r=scr.getBoundingClientRect();c.style.left=(e.clientX-r.left-ox)+'px';c.style.top=(e.clientY-r.top-oy)+'px';
+  var cr=c.getBoundingClientRect();scr.querySelectorAll('.zone').forEach(function(z){z.classList.toggle('over',hit(cr,z)&&!z.classList.contains('ok'));});});
+ c.addEventListener('pointerup',function(){c.classList.remove('drag');var cr=c.getBoundingClientRect(),hz=null;
+  scr.querySelectorAll('.zone').forEach(function(z){z.classList.remove('over');if(hit(cr,z))hz=z;});
+  if(hz&&hz.dataset.k===c.dataset.k&&!hz.classList.contains('ok')){hz.classList.add('ok');c.classList.add('gone');done++;cnt.textContent='⭐ '+done+' / 3';if(done==3){cnt.textContent='🎉 Done!';boom(scr);}}
+  else{c.style.transition='left .35s cubic-bezier(.34,1.56,.64,1),top .35s cubic-bezier(.34,1.56,.64,1)';pos(c);}});});
+function hit(cr,z){var zr=z.getBoundingClientRect(),x=cr.left+cr.width/2,y=cr.top+cr.height/2;return x>zr.left&&x<zr.right&&y>zr.top&&y<zr.bottom;}})();
+
+function boom(host){var d=document.createElement('div');d.className='confetti';var cols=['#FEDD00','#009739','#012169','#22c35e','#fff'];
+ for(var i=0;i<60;i++){var p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=cols[i%5];p.style.animationDelay=Math.random()*.5+'s';d.appendChild(p);}
+ host.appendChild(d);setTimeout(function(){d.remove()},2600);}
+
+/* it4 stickers */
+(function(){var c=document.getElementById('stkc'),n=4;document.querySelectorAll('#stkgrid .stk.lk').forEach(function(s){s.addEventListener('click',function(){s.classList.remove('lk');n++;c.textContent=n;});});})();
+/* it5 checklist */
+document.querySelectorAll('.chk').forEach(function(r){r.addEventListener('click',function(){r.querySelector('u').classList.toggle('on')});});
+</script>
+<script>
+/* dinosaur play stays locked until the day's lessons are done */
+(function(){var cards=['#i2 .scr','#i4 .scr'].map(function(q){var h=document.querySelector(q),d=document.createElement('div');
+ d.style.cssText='position:absolute;inset:0;z-index:50;display:grid;place-items:center;align-content:center;gap:2cqh;text-align:center;background:#012169cc;color:#fff;font-weight:900;font-size:3.4cqh;padding:4cqw';
+ d.innerHTML='<div style="font-size:12cqh">🔒</div><div>Finish today’s lessons, then play with Rexy!</div><button class="btn y">Demo: finish lessons</button>';
+ h.appendChild(d);d.querySelector('button').onclick=function(){cards.forEach(function(c){c.remove();});};return d;});})();
+</script>
+</body>
+</html>

@@ -6,6 +6,8 @@
 
 The design mockups (home, Duolingo-style lesson path with a hatching Tamagotchi dino, room) live in [`mockups/`](mockups/review.html).
 
+Latest prototypes (Rexy playtime unlocks after the day's lessons): [clickable evolution 15](https://tootenramen.github.io/dino/mockups/evolution-15.html) · [evolutions 6-15](https://tootenramen.github.io/dino/mockups/evolutions-6-15.html) · [evolutions 1-5](https://tootenramen.github.io/dino/mockups/evolutions-1-5.html) · [first iterations](https://tootenramen.github.io/dino/mockups/iterations.html)
+
 A voice-led dinosaur learning adventure for a young child getting ready for kindergarten.
 DINO, a small green dinosaur, talks the child through short games about letters, numbers,
 feelings, the world and busy hands. The child never has to read.
