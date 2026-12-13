@@ -138,6 +138,7 @@
 
 <a href="../toys.html" aria-label="Dinosaur toy shelf in 3D" style="position:fixed;right:14px;bottom:92px;z-index:25;padding:12px 16px;border-radius:22px;background:#ffdd57;color:#1d3b2a;font:700 1rem system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 0 #0003">🦖 My Toys</a>
 <script src="ambient.js"></script>
+<script src="../js/lock.js"></script>
 <script>
 ambient(document.getElementById('v'), document.getElementById('bg'));
 
@@ -180,7 +181,7 @@ const N = LESSONS.length, ROUNDS = 3;
 const done = JSON.parse(localStorage.getItem('dino.academy.done') || '{}');
 const save = () => localStorage.setItem('dino.academy.done', JSON.stringify(done));
 // ---------- the egg: care points hatch it; 3 daily quests keep it warm ----------
-const today = new Date().toISOString().slice(0, 10);
+const today = dinoPlay.today(); // local day, so it never resets in the evening
 const day = JSON.parse(localStorage.getItem('dino.academy.day') || '{}');
 if (day.d !== today) { day.d = today; day.played = []; day.pts = 0; localStorage.setItem('dino.academy.day', JSON.stringify(day)); }
 const careRaw = Object.assign({ pts: 0, streak: 0, last: '', food: 2, hunger: 70, fun: 70, energy: 80, clean: 100, poop: 0, asleep: false, ts: Date.now() }, JSON.parse(localStorage.getItem('dino.academy.care') || '{}'));
@@ -253,7 +254,7 @@ function mood() {
 }
 function renderPet() {
   const dev = document.getElementById('dev'); if (!dev) return;
-  const c = careRaw, si = stageOf(), S = STAGES[si], nxt = STAGES[si + 1], pct = nxt ? Math.min(100, ((c.pts - S.at) / (nxt.at - S.at)) * 100) : 100, m = mood();
+  const c = careRaw, si = stageOf(), S = STAGES[si], nxt = STAGES[si + 1], pct = nxt ? Math.min(100, ((c.pts - S.at) / (nxt.at - S.at)) * 100) : 100, playOpen = dinoPlay.open(), m = playOpen ? mood() : { f: mood().f, t: 'Lessons first, then we play!' };
   const bar = (n, e, v, col) => `<div class="st">${e} ${n}<i><b style="width:${v}%;background:${v < 25 ? '#e5484d' : col}"></b></i></div>`;
   dev.innerHTML = `<div class="brandline">★ DINO · PAL ★</div>
     <div class="lcd ${c.asleep ? 'night' : ''}">
@@ -264,14 +265,14 @@ function renderPet() {
       <div class="hud">${bar('Tummy', '🍖', Math.round(c.hunger), '#009739')}${bar('Fun', '🎈', Math.round(c.fun), '#3a7bd5')}${bar('Energy', '⚡', Math.round(c.energy), '#f2b705')}${bar('Clean', '🧼', Math.round(c.clean), '#22c35e')}</div>
     </div>
     <div class="foodline">${S.n} · growing ${Math.round(pct)}% · 🔥 ${c.streak} day${c.streak === 1 ? '' : 's'}</div>
-    <div class="mini">Earn 🍖 food by finishing lessons!</div>
-    <div class="acts">
+    <div class="mini">${playOpen ? '🎉 Play time! Earn 🍖 food with more lessons.' : dinoPlay.msg()}</div>
+    ${playOpen ? `<div class="acts">
       <button class="act ${c.food > 0 && !c.asleep ? '' : 'dis'}" style="background:var(--g)" data-a="feed"><span>🍖</span>Feed ${c.food}</button>
       <button class="act ${c.asleep ? 'dis' : ''}" style="background:var(--b2)" data-a="play"><span>🎈</span>Play</button>
       <button class="act ${c.poop ? '' : 'dis'}" style="background:#12a8a0" data-a="clean"><span>🧼</span>Clean</button>
       <button class="act" style="background:var(--blue)" data-a="sleep"><span>${c.asleep ? '☀️' : '💡'}</span>${c.asleep ? 'Wake' : 'Sleep'}</button>
-    </div>`;
-  const sp = document.getElementById('sprite'); if (sp) sp.onclick = () => { sp.classList.remove('hop'); void sp.offsetWidth; sp.classList.add('hop'); toast(mood().t); };
+    </div>` : ''}`;
+  const sp = document.getElementById('sprite'); if (sp) sp.onclick = () => { sp.classList.remove('hop'); void sp.offsetWidth; sp.classList.add('hop'); toast(dinoPlay.open() ? mood().t : dinoPlay.msg()); };
   dev.querySelectorAll('[data-a]').forEach((b) => b.onclick = () => act(b.dataset.a));
   const ids = dailyIds();
   document.getElementById('daily').innerHTML = `<div class="care"><span>Today's care quests</span><span>⭐ ${Object.keys(done).length}</span></div>` + ids.map((id, j) => { const dn = day.played.includes(id); return `<button class="quest ${dn ? 'dn' : ''}" data-q="${id}"><div class="ic" style="background:${LESSONS[id].c[0]}33">${LESSONS[id].g}</div><div><b>${QUEST_TXT[j % 4]}</b><small>${LESSONS[id].t} · +2 🍖</small></div><div class="ck">${dn ? '✓' : ''}</div></button>`; }).join('');
@@ -279,6 +280,7 @@ function renderPet() {
   if (window.extras) window.extras();
 }
 function act(a) {
+  if (!dinoPlay.open()) return toast(dinoPlay.msg());
   const c = careRaw;
   if (a === 'sleep') { c.asleep = !c.asleep; toast(c.asleep ? '🌙 Night night!' : '☀️ Good morning!'); }
   else if (c.asleep) { toast('😴 Shh, it is sleeping!'); }
@@ -313,9 +315,10 @@ function win() {
   const wasQuest = dailyIds().includes(chLesson) && !day.played.includes(chLesson);
   if (first) gain += 1; if (wasQuest) gain += 2;
   if (!day.played.includes(chLesson)) day.played.push(chLesson);
-  if (careRaw.last !== today) { const y = new Date(Date.now() - 864e5).toISOString().slice(0, 10); careRaw.streak = careRaw.last === y ? careRaw.streak + 1 : 1; careRaw.last = today; gain += 1; }
+  if (careRaw.last !== today) { const yd = new Date(); yd.setDate(yd.getDate() - 1); const y = yd.toLocaleDateString('en-CA'); careRaw.streak = careRaw.last === y ? careRaw.streak + 1 : 1; careRaw.last = today; gain += 1; }
   careRaw.pts += gain; careRaw.food += gain; careRaw.fun = clamp(careRaw.fun + 10); saveCare();
   const grew = stageOf() > before;
+  if (wasQuest || dinoPlay.count() === dinoPlay.need) setTimeout(() => { if (dinoPlay.count() === dinoPlay.need) toast('🎉 Play time is open!'); }, 700);
   chCard.innerHTML = `<div class="won"><div class="big">${grew ? STAGES[stageOf()].e : '⭐'}</div><h3>${grew ? 'Your dino grew! 🎉' : 'Great job, Friend!'}</h3><p>${LESSONS[chLesson].t} ${first ? 'complete.' : 'done again.'} ${gain ? `You earned +${gain} 🍖 food for your dino! 💛` : 'Superstar!'}${grew ? ` It is now: ${STAGES[stageOf()].n}!` : ''}</p><button>Continue</button></div>`;
   chCard.querySelector('button').onclick = () => { ch.classList.remove('open'); render(); scroller.style.scrollBehavior = "smooth"; scroller.scrollTop = 0; };
 }

@@ -76,9 +76,9 @@
   const paintV = () => { vchip.textContent = X.voice ? '🔊 Rexy talks' : '🔇 Quiet'; }; paintV();
   vchip.onclick = () => { X.voice = !X.voice; if (!X.voice) speechSynthesis.cancel(); sv(); paintV(); };
   document.getElementById('roomlink').onclick = (e) => { e.preventDefault(); go('room'); };
-  function go(p) { page = p; pg.classList.toggle('on', p !== 'learn'); document.getElementById('scroll').style.visibility = p === 'learn' ? '' : 'hidden'; drawNav(); drawPage(); if (p === 'learn') renderPet(); }
+  function go(p) { if ((p === 'room' || p === 'trips') && !dinoPlay.open()) return toast(dinoPlay.msg()); page = p; pg.classList.toggle('on', p !== 'learn'); document.getElementById('scroll').style.visibility = p === 'learn' ? '' : 'hidden'; drawNav(); drawPage(); if (p === 'learn') renderPet(); }
   function drawNav() { const newMail = !X.mail.dad || !X.mail.gran, home = tripState() === 'home';
-    nav.innerHTML = NAV.map(([k, e, n]) => `<button class="${page === k ? 'on' : ''}" data-p="${k}"><span>${e}</span>${n}${(k === 'family' && newMail) || (k === 'trips' && home) ? '<i></i>' : ''}</button>`).join('');
+    nav.innerHTML = NAV.map(([k, e, n]) => `<button class="${page === k ? 'on' : ''}" data-p="${k}"><span>${(k === 'room' || k === 'trips') && !dinoPlay.open() ? '🔒' : e}</span>${n}${(k === 'family' && newMail) || (k === 'trips' && home) ? '<i></i>' : ''}</button>`).join('');
     nav.querySelectorAll('[data-p]').forEach((b) => b.onclick = () => go(b.dataset.p)); }
 
   // ---------- pages ----------
@@ -140,7 +140,7 @@
     const sp = document.getElementById('sprite'), lcd = document.querySelector('.lcd'), dev = document.getElementById('dev');
     if (sp && X.hat) { const h = document.createElement('span'); h.className = 'hatx'; h.textContent = X.hat; sp.append(h); }
     if (lcd && speaking) lcd.insertAdjacentHTML('beforeend', '<div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>');
-    if (sp) sp.onclick = () => { sp.classList.remove('hop'); void sp.offsetWidth; sp.classList.add('hop'); const m = mood(); toast(m.t); speak(`Hi Friend! ${m.t}`); };
+    if (sp) sp.onclick = () => { sp.classList.remove('hop'); void sp.offsetWidth; sp.classList.add('hop'); if (!dinoPlay.open()) { toast(dinoPlay.msg()); return speak('Lessons first, then we play!'); } const m = mood(); toast(m.t); speak(`Hi Friend! ${m.t}`); };
     if (dev) { const t = dev.querySelector('.brandline'); if (t) t.textContent = '★ REXY · DINO PAL ★'; }
     drawNav();
   };
